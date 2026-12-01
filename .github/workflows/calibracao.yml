@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: '22'
       # Arquivos anuais fechados do INMET não mudam: ficam em cache entre execuções.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .cache-inmet
           key: inmet-zip-${{ github.run_id }}

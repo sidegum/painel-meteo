@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-11-30T23:43:49.387Z",
+ "geradoEm": "2026-12-01T05:01:52.731Z",
  "estacao": {
   "id": "A884",
   "nome": "Campo Bom",
@@ -29,33 +29,33 @@
  "cobertura": {
   "ecmwf_ifs": {
    "ini": "2022-01-01",
-   "fim": "2026-11-29",
-   "dias": 1794
+   "fim": "2026-11-30",
+   "dias": 1795
   },
   "ecmwf_aifs025_single": {
    "ini": "2025-02-18",
-   "fim": "2026-11-29",
-   "dias": 650
+   "fim": "2026-11-30",
+   "dias": 651
   },
   "ukmo_global_deterministic_10km": {
    "ini": "2022-03-01",
-   "fim": "2026-11-29",
-   "dias": 1735
+   "fim": "2026-11-30",
+   "dias": 1736
   },
   "ecmwf_ifs025": {
    "ini": "2024-02-04",
-   "fim": "2026-11-29",
-   "dias": 1030
+   "fim": "2026-11-30",
+   "dias": 1031
   },
   "ncep_gfs_seamless": {
    "ini": "2021-03-24",
-   "fim": "2026-11-29",
-   "dias": 2077
+   "fim": "2026-11-30",
+   "dias": 2078
   },
   "dwd_icon_global": {
    "ini": "2022-11-17",
-   "fim": "2026-11-29",
-   "dias": 1474
+   "fim": "2026-11-30",
+   "dias": 1475
   }
  },
  "pesos": {
@@ -409,8 +409,8 @@
    },
    "periodo": {
     "ini": "2021-03-01",
-    "fim": "2026-11-29",
-    "diasComMedicao": 2100
+    "fim": "2026-11-30",
+    "diasComMedicao": 2101
    },
    "fontes": {
     "medicoes": "METAR SBCO Canoas, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
@@ -429,28 +429,28 @@
       "n": 384,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.4,
+      "maeTmax": 1.41,
       "maeRajada": null
      },
      "3": {
       "n": 378,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.5,
+      "maeTmax": 1.51,
       "maeRajada": null
      },
      "4": {
       "n": 396,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.66,
+      "maeTmax": 1.67,
       "maeRajada": null
      },
      "5": {
       "n": 374,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.83,
+      "maeTmax": 1.84,
       "maeRajada": null
      }
     },
@@ -511,7 +511,7 @@
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.51,
-      "maeRajada": 25.31
+      "maeRajada": 25.3
      },
      "4": {
       "n": 606,
@@ -525,7 +525,7 @@
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.91,
-      "maeRajada": 21.86
+      "maeRajada": 21.85
      }
     }
    }
@@ -540,8 +540,8 @@
    },
    "periodo": {
     "ini": "2021-03-01",
-    "fim": "2026-11-29",
-    "diasComMedicao": 1943
+    "fim": "2026-11-30",
+    "diasComMedicao": 1944
    },
    "fontes": {
     "medicoes": "METAR SBPA Porto Alegre aeroporto, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
@@ -553,14 +553,14 @@
       "n": 383,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.21,
+      "maeTmax": 1.22,
       "maeRajada": null
      },
      "2": {
       "n": 385,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.3,
+      "maeTmax": 1.31,
       "maeRajada": null
      },
      "3": {
@@ -574,7 +574,7 @@
       "n": 397,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.57,
+      "maeTmax": 1.58,
       "maeRajada": null
      },
      "5": {
@@ -628,28 +628,28 @@
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.18,
-      "maeRajada": 12.72
+      "maeRajada": 12.7
      },
      "2": {
       "n": 647,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.34,
-      "maeRajada": 12.42
+      "maeRajada": 12.4
      },
      "3": {
       "n": 574,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.43,
-      "maeRajada": 12.76
+      "maeTmax": 1.44,
+      "maeRajada": 12.74
      },
      "4": {
       "n": 567,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.58,
-      "maeRajada": 13.11
+      "maeRajada": 13.12
      },
      "5": {
       "n": 569,
