@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-11-30T23:43:49.387Z",
+ "geradoEm": "2026-12-02T08:21:57.368Z",
  "estacao": {
   "id": "A884",
   "nome": "Campo Bom",
@@ -29,33 +29,33 @@
  "cobertura": {
   "ecmwf_ifs": {
    "ini": "2022-01-01",
-   "fim": "2026-11-29",
-   "dias": 1794
+   "fim": "2026-12-01",
+   "dias": 1796
   },
   "ecmwf_aifs025_single": {
    "ini": "2025-02-18",
-   "fim": "2026-11-29",
-   "dias": 650
+   "fim": "2026-12-01",
+   "dias": 652
   },
   "ukmo_global_deterministic_10km": {
    "ini": "2022-03-01",
-   "fim": "2026-11-29",
-   "dias": 1735
+   "fim": "2026-12-01",
+   "dias": 1737
   },
   "ecmwf_ifs025": {
    "ini": "2024-02-04",
-   "fim": "2026-11-29",
-   "dias": 1030
+   "fim": "2026-12-01",
+   "dias": 1032
   },
   "ncep_gfs_seamless": {
    "ini": "2021-03-24",
-   "fim": "2026-11-29",
-   "dias": 2077
+   "fim": "2026-12-01",
+   "dias": 2079
   },
   "dwd_icon_global": {
    "ini": "2022-11-17",
-   "fim": "2026-11-29",
-   "dias": 1474
+   "fim": "2026-12-01",
+   "dias": 1476
   }
  },
  "pesos": {
@@ -409,8 +409,8 @@
    },
    "periodo": {
     "ini": "2021-03-01",
-    "fim": "2026-11-29",
-    "diasComMedicao": 2100
+    "fim": "2026-12-01",
+    "diasComMedicao": 2102
    },
    "fontes": {
     "medicoes": "METAR SBCO Canoas, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
@@ -419,72 +419,72 @@
    "modelos": {
     "ecmwf_ifs": {
      "1": {
-      "n": 382,
+      "n": 383,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.28,
       "maeRajada": null
      },
      "2": {
-      "n": 384,
+      "n": 385,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.4,
+      "maeTmax": 1.41,
       "maeRajada": null
      },
      "3": {
-      "n": 378,
+      "n": 379,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.5,
+      "maeTmax": 1.51,
       "maeRajada": null
      },
      "4": {
-      "n": 396,
+      "n": 397,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.66,
+      "maeTmax": 1.67,
       "maeRajada": null
      },
      "5": {
-      "n": 374,
+      "n": 375,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.83,
+      "maeTmax": 1.84,
       "maeRajada": null
      }
     },
     "ecmwf_aifs025_single": {
      "1": {
-      "n": 622,
+      "n": 623,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.33,
       "maeRajada": null
      },
      "2": {
-      "n": 621,
+      "n": 622,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.39,
       "maeRajada": null
      },
      "3": {
-      "n": 620,
+      "n": 621,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.4,
       "maeRajada": null
      },
      "4": {
-      "n": 605,
+      "n": 606,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.51,
       "maeRajada": null
      },
      "5": {
-      "n": 604,
+      "n": 605,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.7,
@@ -493,39 +493,39 @@
     },
     "ukmo_global_deterministic_10km": {
      "1": {
-      "n": 622,
+      "n": 623,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.29,
-      "maeRajada": 22.15
+      "maeRajada": 22.12
      },
      "2": {
-      "n": 698,
+      "n": 699,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.43,
-      "maeRajada": 11.23
+      "maeRajada": 11.21
      },
      "3": {
-      "n": 658,
+      "n": 659,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.51,
-      "maeRajada": 25.31
+      "maeRajada": 25.28
      },
      "4": {
-      "n": 606,
+      "n": 607,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.68,
-      "maeRajada": 11.85
+      "maeTmax": 1.67,
+      "maeRajada": 11.86
      },
      "5": {
-      "n": 652,
+      "n": 653,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.91,
-      "maeRajada": 21.86
+      "maeTmax": 1.9,
+      "maeRajada": 21.84
      }
     }
    }
@@ -540,8 +540,8 @@
    },
    "periodo": {
     "ini": "2021-03-01",
-    "fim": "2026-11-29",
-    "diasComMedicao": 1943
+    "fim": "2026-12-01",
+    "diasComMedicao": 1945
    },
    "fontes": {
     "medicoes": "METAR SBPA Porto Alegre aeroporto, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
@@ -550,72 +550,72 @@
    "modelos": {
     "ecmwf_ifs": {
      "1": {
-      "n": 383,
+      "n": 384,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.21,
+      "maeTmax": 1.22,
       "maeRajada": null
      },
      "2": {
-      "n": 385,
+      "n": 386,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.3,
+      "maeTmax": 1.31,
       "maeRajada": null
      },
      "3": {
-      "n": 379,
+      "n": 380,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.46,
+      "maeTmax": 1.47,
       "maeRajada": null
      },
      "4": {
-      "n": 397,
+      "n": 398,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.57,
+      "maeTmax": 1.58,
       "maeRajada": null
      },
      "5": {
-      "n": 375,
+      "n": 376,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.7,
+      "maeTmax": 1.71,
       "maeRajada": null
      }
     },
     "ecmwf_aifs025_single": {
      "1": {
-      "n": 623,
+      "n": 624,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.27,
       "maeRajada": null
      },
      "2": {
-      "n": 622,
+      "n": 623,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.33,
       "maeRajada": null
      },
      "3": {
-      "n": 621,
+      "n": 622,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.34,
       "maeRajada": null
      },
      "4": {
-      "n": 606,
+      "n": 607,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.45,
       "maeRajada": null
      },
      "5": {
-      "n": 605,
+      "n": 606,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.62,
@@ -624,38 +624,38 @@
     },
     "ukmo_global_deterministic_10km": {
      "1": {
-      "n": 572,
+      "n": 573,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.18,
-      "maeRajada": 12.72
+      "maeRajada": 12.69
      },
      "2": {
-      "n": 647,
+      "n": 648,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.34,
-      "maeRajada": 12.42
+      "maeRajada": 12.39
      },
      "3": {
-      "n": 574,
+      "n": 575,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.43,
-      "maeRajada": 12.76
+      "maeRajada": 12.74
      },
      "4": {
-      "n": 567,
+      "n": 568,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.58,
-      "maeRajada": 13.11
+      "maeTmax": 1.57,
+      "maeRajada": 13.12
      },
      "5": {
-      "n": 569,
+      "n": 570,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.85,
+      "maeTmax": 1.84,
       "maeRajada": 12.98
      }
     }
