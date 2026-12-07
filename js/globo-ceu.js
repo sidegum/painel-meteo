@@ -120,7 +120,7 @@ export function cartaoAstro(corpo, estadoApp, t = Date.now()) {
   const titulo = C.CORPOS[corpo].nome;
   return {
     titulo, frase, numeros, fonte,
-    detalhes: () => mostrarInfo(titulo, lugarDaFoto(ob.id, titulo), el('table', { class: 'tabela-detalhe' }, el('tbody', {}, ...linhas)),
+    detalhes: () => mostrarInfo(titulo, el('table', { class: 'tabela-detalhe' }, el('tbody', {}, ...linhas)),
       el('p', { class: 'nota', text: `Posições do Astronomy Engine 2.1.19 (validado contra o JPL Horizons, erro menor que 1′), vistas de ${local.nome} (${latLon(local.lat, local.lon)}), com refração atmosférica. Horários no fuso do local.` })),
   };
 }
@@ -212,7 +212,7 @@ export function cartaoEstrela(e, constelacao, estadoApp, t = Date.now()) {
   ];
   return {
     titulo, frase, numeros, fonte,
-    detalhes: () => mostrarInfo(titulo, lugarDaFoto(ob.id, titulo), el('table', { class: 'tabela-detalhe' }, el('tbody', {}, ...linhas)),
+    detalhes: () => mostrarInfo(titulo, el('table', { class: 'tabela-detalhe' }, el('tbody', {}, ...linhas)),
       el('p', { class: 'nota', text: e.gaia
         ? `Gaia DR3 (ESA, época 2016): posição e brilho; magnitude V e cor B−V convertidas da fotometria G e BP−RP do Gaia (Riello et al. 2021); distância geométrica de Bailer-Jones et al. (2021). Posição de agora pelo Astronomy Engine 2.1.19, vista de ${local.nome}. Horários no fuso do local.`
         : `Catálogo HYG v4.1 (Hipparcos, Yale Bright Star e Gliese), com movimento próprio até 2026; posição de agora com precessão, nutação, aberração e refração pelo Astronomy Engine 2.1.19, vista de ${local.nome}. Horários no fuso do local.` })),
