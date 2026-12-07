@@ -31,4 +31,4 @@ Todas com versão fixa, baixadas do registro npm em 2026-11-03. Para atualizar, 
 
 Texturas da Terra (NASA, domínio público): ver `vendor/texturas/LICENCA.md`. Baixadas em 2026-11-05.
 
-Ferramenta de publicação do Worker: wrangler 4.155.0 (só desenvolvimento, `npm audit` sem vulnerabilidades em 2026-11-03).
+Ferramenta de publicação do Worker: wrangler 4.171.1 (só desenvolvimento, `npm audit` sem vulnerabilidades em 2026-11-03).

@@ -11,7 +11,9 @@
     "configurar": "node scripts/configurar.mjs"
   },
   "devDependencies": {
-    "wrangler": "4.155.0"
+    "wrangler": "4.171.1"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
