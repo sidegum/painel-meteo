@@ -79,6 +79,29 @@ for (const tela of TELAS) {
       if (larg > 1) problemas.push(`${tela.nome}/${aba}: rolagem horizontal de ${larg} px`);
       if (capturas) await pag.screenshot({ path: join(capturas, `${tela.nome}-${tema}-${aba}.png`), fullPage: true });
     }
+    // Observatório (aba Globo): abre sem a cena 3D, lista alvos, abre a ficha de um alvo com a carta de busca e fecha.
+    const obsv = await pag.evaluate(async () => {
+      const { abrirObservatorio } = await import('./js/globo-observar.js');
+      const { localDoObservador, fusoS, previsaoMediana } = await import('./js/globo-ceu.js');
+      const e = window.__painel.estado, espera = (ms) => new Promise((r) => setTimeout(r, ms));
+      abrirObservatorio(e, { local: localDoObservador(e), off: fusoS(e), previsao: (v) => previsaoMediana(e, v) });
+      await espera(2500);
+      const d = document.querySelector('dialog.obs'), r = { aberto: d.open, textos: [] };
+      for (const aba of ['noite', 'alvos', 'palco']) { d.querySelector(`.obs-abas [data-aba="${aba}"]`).click(); await espera(300); r.textos.push(d.innerText); }
+      r.alvos = d.querySelectorAll('.obs-alvo').length; r.condicoes = d.querySelectorAll('.obs-grade tbody tr').length; r.noites = d.querySelectorAll('.obs-noite-item').length;
+      r.cartaCeu = d.querySelector('canvas.obs-carta')?.width || 0;
+      d.querySelector('.obs-alvo').click(); await espera(900);
+      r.textos.push(d.innerText); r.cartaBusca = d.querySelector('canvas.busca')?.width || 0; r.grafico = !!d.querySelector('.obs-grafico path');
+      r.larg = Math.max(...[...d.querySelectorAll('.obs-col')].map((c) => c.scrollWidth - c.clientWidth)); r.saida = !!d.querySelector('.obs-fechar')?.offsetWidth;
+      d.querySelector('.obs-fechar').click(); r.fechou = !d.open;
+      return r;
+    });
+    const ruimObs = obsv.textos.join(' ').match(/\b(null|undefined|NaN)\b/g);
+    if (ruimObs) problemas.push(`${tela.nome}/observatório: aparece ${[...new Set(ruimObs)].join(', ')}`);
+    if (!obsv.aberto || !obsv.fechou || !obsv.saida) problemas.push(`${tela.nome}/observatório: não abriu, não fechou ou ficou sem botão de saída`);
+    if (obsv.alvos < 5 || obsv.noites < 5 || obsv.condicoes < 3) problemas.push(`${tela.nome}/observatório: lista de alvos (${obsv.alvos}), próximas noites (${obsv.noites}) ou tempo da noite (${obsv.condicoes}) incompletos`);
+    if (!obsv.cartaCeu || !obsv.cartaBusca || !obsv.grafico) problemas.push(`${tela.nome}/observatório: carta do céu, carta de busca ou gráfico de altura não foram desenhados`);
+    if (obsv.larg > 1) problemas.push(`${tela.nome}/observatório: rolagem horizontal de ${obsv.larg} px numa coluna`);
     // El Niño: a tela aberta dá uma resposta só, separa Pacífico, RS e local, e não mostra porcentagem (a chance
     // de "estar em El Niño" lida como chance de chuva era a contradição). Nada além da janela de dias aparece.
     const enso = await pag.evaluate(async () => {

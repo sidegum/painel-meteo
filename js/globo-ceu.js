@@ -11,6 +11,7 @@ import * as CORPOS_EXTRA from './globo-corpos.js';
 import * as A from '../vendor/astronomy/astronomy.min.js';
 import { TIPOS_OBJETO } from './globo-estrelas.js';
 import { fisicaEstelar } from './globo-estrela-perto.js';
+import { abrirObservatorio } from './globo-observar.js';
 
 /** Número em pt-BR com separador de milhar a partir de 10.000 (regra do CLDR para o português). */
 const num = (v, casas = 0) => (Number.isFinite(v) ? v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }) : null);
@@ -41,16 +42,20 @@ const linha = (k, v) => el('tr', {}, el('th', { text: k }), el('td', { text: v ?
 // ------------------------------------------------------------------ nuvens previstas (mesma fonte do painel)
 
 /**
- * Cobertura de nuvens prevista para um instante, pela mediana dos modelos ativos (a mesma que a aba Hoje usa).
- * @returns {(ms:number)=>number|null}
+ * Leitor de uma variável horária da previsão pela mediana dos modelos ativos (a mesma conta da aba Hoje).
+ * @param {string} variavel nome da variável da Open-Meteo (cloud_cover, dew_point_2m, wind_gusts_10m...)
+ * @returns {(ms:number)=>number|null} valor previsto para a hora que contém o instante, ou null sem previsão
  */
-export function nuvensPrevistas(estadoApp) {
+export function previsaoMediana(estadoApp, variavel) {
   const p = estadoApp?.prev;
   if (!p?.horas?.length) return () => null;
   const mods = Object.keys(MODELOS).filter((m) => p.modelos?.[m]);
-  const med = consensoHorario(p, 'cloud_cover', mods).med;
+  const med = consensoHorario(p, variavel, mods).med;
   return (ms) => { const i = p.horas.findIndex((h) => ms >= h && ms < h + 3600000); return i < 0 || !valido(med[i]) ? null : med[i]; };
 }
+
+/** Cobertura de nuvens prevista para um instante (mediana dos modelos ativos). */
+export const nuvensPrevistas = (estadoApp) => previsaoMediana(estadoApp, 'cloud_cover');
 
 // ------------------------------------------------------------------ cartões de astros
 
@@ -372,7 +377,9 @@ export function criarBlocoCeu(pai, estadoApp, estacoes, aoMudarAltura) {
   const lista = el('div', { class: 'ceu-hoje-lista', role: 'list' });
   const titulo = el('span', { class: 'ceu-hoje-titulo', text: 'Céu de hoje' });
   const tudo = el('button', { type: 'button', class: 'ceu-hoje-tudo', text: 'Ver tudo', onclick: () => abrirLista() });
-  const raiz = el('section', { class: 'ceu-hoje', 'aria-label': 'O que dá para ver no céu hoje' }, el('div', { class: 'ceu-hoje-topo' }, titulo, tudo), lista);
+  const observatorio = el('button', { type: 'button', class: 'ceu-hoje-tudo', text: 'Observatório', 'aria-label': 'Observatório: planejar a observação com telescópio e a astrofotografia',
+    onclick: () => { const e = estadoApp(); abrirObservatorio(e, { local: localDoObservador(e), off: fusoS(e), previsao: (variavel) => previsaoMediana(e, variavel) }); } });
+  const raiz = el('section', { class: 'ceu-hoje', 'aria-label': 'O que dá para ver no céu hoje' }, el('div', { class: 'ceu-hoje-topo' }, titulo, el('div', { class: 'ceu-hoje-botoes' }, observatorio, tudo)), lista);
   pai.prepend(raiz);
   let ultimo = null, calculadoEm = 0, chave = '';
 
