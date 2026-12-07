@@ -28,9 +28,10 @@ export async function blocoFoto(id, nome) {
   const cheia = new Image();
   cheia.onload = () => { img.src = cheia.src; };
   cheia.src = new URL(`${id}.jpg`, PASTA).href;
-  const autor = (f.autor || f.credito || 'autor não informado').replace(/\s+/g, ' ').slice(0, 90);
+  const autor = (f.autor || f.credito || 'autor não informado').replace(/\s+/g, ' ').replace(/^(image\s+)?credit:\s*|^image:\s*/i, '');
+  const curto = autor.length > 110 ? `${autor.slice(0, 110).replace(/\s+\S*$/, '')}…` : autor;
   return el('figure', { class: 'foto-ceu' }, img,
-    el('figcaption', {}, 'Foto: ', autor, ' · ', f.licenca, ' · ', linkExterno(f.pagina, 'Wikimedia Commons')));
+    el('figcaption', {}, 'Foto: ', curto, ' · ', f.licenca, ' · ', linkExterno(f.pagina, 'Wikimedia Commons')));
 }
 
 /**

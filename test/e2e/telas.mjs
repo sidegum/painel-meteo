@@ -94,6 +94,8 @@ for (const tela of TELAS) {
       r.textos.push(d.innerText); r.cartaBusca = d.querySelector('canvas.busca')?.width || 0; r.grafico = !!d.querySelector('.obs-grafico path');
       r.larg = Math.max(...[...d.querySelectorAll('.obs-col')].map((c) => c.scrollWidth - c.clientWidth)); r.saida = !!d.querySelector('.obs-fechar')?.offsetWidth;
       d.querySelector('.obs-fechar').click(); r.fechou = !d.open;
+      const { blocoFoto } = await import('./js/globo-fotos.js');
+      const foto = await blocoFoto('M42', 'Nebulosa de Órion'); r.foto = !!foto?.querySelector('img') && /Wikimedia Commons/.test(foto.textContent);
       return r;
     });
     const ruimObs = obsv.textos.join(' ').match(/\b(null|undefined|NaN)\b/g);
@@ -101,6 +103,7 @@ for (const tela of TELAS) {
     if (!obsv.aberto || !obsv.fechou || !obsv.saida) problemas.push(`${tela.nome}/observatório: não abriu, não fechou ou ficou sem botão de saída`);
     if (obsv.alvos < 5 || obsv.noites < 5 || obsv.condicoes < 3) problemas.push(`${tela.nome}/observatório: lista de alvos (${obsv.alvos}), próximas noites (${obsv.noites}) ou tempo da noite (${obsv.condicoes}) incompletos`);
     if (!obsv.cartaCeu || !obsv.cartaBusca || !obsv.grafico) problemas.push(`${tela.nome}/observatório: carta do céu, carta de busca ou gráfico de altura não foram desenhados`);
+    if (!obsv.foto) problemas.push(`${tela.nome}/observatório: a fotografia de M 42 não veio com autor, licença e origem`);
     if (obsv.larg > 1) problemas.push(`${tela.nome}/observatório: rolagem horizontal de ${obsv.larg} px numa coluna`);
     // El Niño: a tela aberta dá uma resposta só, separa Pacífico, RS e local, e não mostra porcentagem (a chance
     // de "estar em El Niño" lida como chance de chuva era a contradição). Nada além da janela de dias aparece.

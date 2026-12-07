@@ -4,9 +4,6 @@ name: Fotografias do céu profundo
 # e grava em vendor/ceu-fotos no branch em que rodou. Só sob demanda (workflow_dispatch no branch desejado).
 on:
   workflow_dispatch:
-  push:  # provisório: o disparo manual só existe depois que o arquivo chega à main
-    branches: ['claude/project-thread-cjy99g']
-    paths: ['scripts/globo/fotos-ceu.json', 'scripts/globo/baixar-fotos-ceu.py', '.github/workflows/fotos-ceu.yml']
 
 permissions:
   contents: write

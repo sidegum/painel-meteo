@@ -753,7 +753,7 @@ button.globo-rotulo { cursor: pointer; }
 .obs-sub { margin: 0 0 8px; font-size: 13.5px; color: var(--o-fraco); }
 /* Fotografia real de um objeto de céu profundo (ficha do Observatório e cartão do Globo) */
 .foto-ceu { margin: 10px 0 4px; }
-.foto-ceu-img { display: block; width: 100%; height: auto; max-height: 56vh; object-fit: contain; border-radius: 10px; background: #000; }
+.foto-ceu-img { display: block; width: 100%; height: auto; max-height: 40vh; object-fit: contain; border-radius: 10px; background: #000; }
 .foto-ceu figcaption { margin-top: 5px; font-size: 11px; line-height: 1.4; color: var(--fraco); overflow-wrap: anywhere; }
 .foto-ceu figcaption a { color: inherit; }
 .obs .foto-ceu figcaption { color: var(--o-fraco); }
