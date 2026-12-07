@@ -26,7 +26,7 @@ Nenhum sistema tem risco zero. Este documento lista o que foi feito, como foi ve
 | CSP restritiva por `<meta>` | feito | `default-src 'none'`, scripts e estilos só do próprio site; testes de tela sem nenhuma violação de CSP no console |
 | Links externos com `noopener noreferrer` | feito | `linkExterno` e rodapé |
 | Bibliotecas e fontes no projeto, versões fixas | feito | `docs/VENDOR.md` com SHA-256 |
-| Auditoria de dependências | feito | `npm audit`: 0 vulnerabilidades (wrangler 4.155.0); também roda no CI |
+| Auditoria de dependências | feito | `npm audit`: 0 vulnerabilidades (wrangler 4.171.1); também roda no CI |
 | Service worker só com arquivos do app | feito | `sw.js` só intercepta GET do mesmo domínio; dados públicos ficam num cache separado gravado pelo app |
 | Respeito aos provedores | feito | cache, espera crescente após 429/5xx (2 a 60 min), radar carregado aos poucos (limite RainViewer de 100/min), atribuições no rodapé |
 | 2FA no GitHub e na Cloudflare, secret scanning, Dependabot | depende do Gustavo | instruções no README |

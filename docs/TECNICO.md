@@ -814,6 +814,8 @@ Módulos, todos ES modules carregados só quando a aba abre:
 | `globo-naves.js` | modelos 3D de sondas, telescópios e satélites (1.14.0): peças em metros, uma malha por nave, material único |
 | `globo-planetas.js` | material dos planetas, das luas e dos anéis de Saturno (1.14.0): achatamento, terminador, sombras e borda suavizada |
 | `globo-estrela-perto.js` | estrelas vistas de perto (1.16.0): esfera com fotosfera, cor e raio medidos ou estimados |
+| `observacao.js` | Observatório (1.17.0): cálculo puro de noite, alvos, apontamento, Lua, óptica e astrofoto; testado em `test/observacao.test.mjs` |
+| `globo-observar.js` | Observatório (1.17.0): tela (noite, alvos, carta do céu, ficha do alvo, equipamento) |
 | `globo-pos.js` | pós-processamento da cena do universo: alvo de alta faixa dinâmica, halo de luz e curva de tom (1.12.3) |
 | `cosmologia.js` | cálculo puro (testado em `test/cosmologia.test.mjs`): ΛCDM plano do Planck 2018, distância comóvel, tempo da luz, idade e horizonte |
 | `globo-universo.js` | escala do universo (1.12.0): Volume Local, teia cósmica, aglomerados, superaglomerados, vazios, quasares, radiação cósmica de fundo |
@@ -1223,3 +1225,52 @@ pela roda e por pinça do sistema solar ao Grupo Local e de volta; luas com mapa
 Titânia, Caronte) e Plutão; Sirius, Betelgeuse, Arcturus e Rigel de perto. Não testado em aparelho real: a fluidez
 da ponte (duas cenas no mesmo quadro) e o custo das esferas no iPhone.
 
+
+### 12.v Observatório: planejamento para telescópio e astrofotografia (1.17.0)
+
+Botão **Observatório** no bloco "Céu de hoje" (`criarBlocoCeu` em `globo-ceu.js`). Abre um `<dialog class="obs">` em
+tela inteira, sempre escuro nos dois temas, com saída sempre visível (`×`). É a parte técnica do app: os textos usam
+a terminologia de quem observa (ascensão reta, ângulo horário, massa de ar). No celular há três abas (Noite, Alvos,
+Carta/Alvo); a partir de 1100 px as três partes ficam lado a lado.
+
+**Separação.** `js/observacao.js` só calcula (sem DOM) e `js/globo-observar.js` só monta a tela. A previsão do tempo
+entra por `previsaoMediana(estadoApp, variavel)` (`globo-ceu.js`), a mesma mediana dos modelos da aba Hoje;
+`nuvensPrevistas` passou a ser um caso dela. Nenhuma chamada nova de rede: os catálogos são os do Globo
+(`vendor/ceu/estrelas.json` e `objetos.json`).
+
+**Constantes.** Tudo em `OBS` (`observacao.js`): alturas do Sol nos crepúsculos (−6°, −12°, −18°), altura mínima do
+alvo (30° para céu profundo, 15° para planetas e Lua), extinção (0,25 mag por massa de ar), seeing típico (2,5″),
+tabela de Bortle (limite a olho nu e brilho do fundo do céu por classe, valores típicos) e os pesos da nota (`OBS.nota`).
+
+| Função | O que faz |
+|---|---|
+| `noiteDe(obs, refMs)` | Noite em curso ou a próxima: pôr e nascer do Sol, fim e início dos três crepúsculos (altura geométrica do centro do Sol, `SearchAltitude`), janela escura (`escuro.tipo` cai de astronômica para náutica e civil em latitude alta), nascer e pôr da Lua dentro da noite e os trechos de céu escuro sem Lua (`semLua`). |
+| `proximasNoites`, `nivelDaNoite` | Dez noites seguintes com horas sem Lua, fração da Lua e mediana das nuvens nas horas escuras; nível ótima, boa, regular, ruim (limites no JSDoc e na tela). |
+| `janelaFixa(ra, dec, obs, inicio, fim, altMin)` | Janela de um alvo fixo pela trigonometria do ângulo horário (`semiArco`, `altAz`): O(1) por objeto, ordena os 12 mil objetos em ~50 ms. Conferida nos testes contra a curva numérica do Astronomy Engine (diferença de até 4 min, pela refração). |
+| `apontamento(alvo, obs, t)` | Altura e azimute com refração, AR e Dec J2000 e da data, ângulo horário, tempo sideral local, massa de ar (Pickering 2002), ângulo paralático, constelação. |
+| `planoDoAlvo` | Curva de altura do alvo e da Lua a cada 5 min, janela útil, janela útil sem Lua, melhor instante, passagem pelo meridiano, Lua no melhor instante. |
+| `claraoDaLua`, `luaSobreAlvo` | Modelo de Krisciunas e Schaefer (1991): quanto a Lua clareia o fundo do céu (mag/arcsec²) pela fase, alturas e separação (separação mínima de 10°, limite de validade do termo de Mie). |
+| `alvosDaNoite`, `notaDoAlvo` | Nota de 0 a 100 = altura × tempo × alcance × contraste × Lua × fama (visual) ou enquadramento (astrofoto). A regra aparece na tela em "Como a lista é ordenada". |
+| `sistemaSolarDaNoite` | Lua e planetas com janela (Sol abaixo de −6°), magnitude, diâmetro aparente, fração iluminada e abertura dos anéis de Saturno. |
+| `luasDeJupiter(t)` | Deslocamento aparente das luas galileanas em raios de Júpiter (leste e norte), com tempo de luz; trânsito e ocultação pelo disco. |
+| `optica`, `ocular`, `poseSemRastro`, `rotacaoDeCampo` | Campo, escala (206,265 × pixel ÷ focal), amostragem, Dawes e Rayleigh; aumento e pupila de saída; pose máxima no tripé (deriva sideral exata, regra 500, NPF simplificada); rotação de campo altazimutal. |
+| `poloCeleste` | Altura do polo e instante do meio-dia solar (linha norte–sul verdadeira pela sombra). |
+| `rotacaoParaHorizonte`, `horizontalDe` | Uma matriz J2000 → horizonte por instante (`Rotation_EQJ_HOR`) para girar as 8.920 estrelas da carta. |
+| `condicoes` | Nuvens por camada, risco de orvalho (folga T − Td), vento e transparência pelos limites do JSDoc. |
+
+**Tela (`globo-observar.js`).** Estado único `S`. `recalcular()` refaz a noite escolhida e chama `desenharNoite`,
+`desenharAlvos` e `desenharPalco`. O palco mostra a carta do céu inteiro (`desenharCarta` modo `ceu`: zenital
+equidistante, norte em cima, leste à esquerda) ou a ficha de um alvo (`abrirAlvo`): bloco "agora" refeito a cada
+segundo (`atualizarAgora`), gráfico de altura (SVG), carta de busca (`desenharCarta` modo `busca`: estereográfica
+centrada no alvo, zênite para cima, círculos de 0,5°, 2° e 4° e o quadro da câmera girado pelo ângulo paralático em
+montagem equatorial) e os números do equipamento. Os rótulos das cartas passam por um teste de colisão, por ordem de
+importância. Equipamento (`obs:equipamento`), modo (`obs:modo`) e luz vermelha (`obs:vermelho`) ficam em `prefs`. A luz
+vermelha é uma camada `mix-blend-mode: multiply` vermelha sobre o diálogo (zera verde e azul).
+
+**Testado e não testado.** Testes (`test/observacao.test.mjs`, 25): exemplos 12.a e 13.b de Meeus (tempo sideral,
+altura e azimute), ordem e alturas dos crepúsculos, trechos sem Lua, janela analítica contra a numérica, limites do
+modelo da Lua, óptica, pose e rotação de campo. Teste de tela (`test/e2e/telas.mjs`): abre, lista, abre um alvo, fecha,
+sem "null" nem rolagem horizontal, no celular e em 2560×1440. Não conferido contra efemérides externas nesta
+versão (USNO e JPL Horizons são bloqueados no ambiente de desenvolvimento): horários do Sol e da Lua e posição das
+luas de Júpiter dependem do Astronomy Engine, que o autor valida contra o Horizons. A turbulência (seeing) não é
+prevista. Não testado em iPhone real.
