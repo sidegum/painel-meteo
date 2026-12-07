@@ -816,6 +816,7 @@ Módulos, todos ES modules carregados só quando a aba abre:
 | `globo-estrela-perto.js` | estrelas vistas de perto (1.16.0): esfera com fotosfera, cor e raio medidos ou estimados |
 | `observacao.js` | Observatório (1.17.0): cálculo puro de noite, alvos, apontamento, Lua, óptica e astrofoto; testado em `test/observacao.test.mjs` |
 | `globo-observar.js` | Observatório (1.17.0): tela (noite, alvos, carta do céu, ficha do alvo, equipamento) |
+| `globo-fotos.js` | Fotografias reais dos objetos de céu profundo (1.18.0): índice, bloco da foto com autor e licença |
 | `globo-pos.js` | pós-processamento da cena do universo: alvo de alta faixa dinâmica, halo de luz e curva de tom (1.12.3) |
 | `cosmologia.js` | cálculo puro (testado em `test/cosmologia.test.mjs`): ΛCDM plano do Planck 2018, distância comóvel, tempo da luz, idade e horizonte |
 | `globo-universo.js` | escala do universo (1.12.0): Volume Local, teia cósmica, aglomerados, superaglomerados, vazios, quasares, radiação cósmica de fundo |
@@ -1274,3 +1275,26 @@ sem "null" nem rolagem horizontal, no celular e em 2560×1440. Não conferido co
 versão (USNO e JPL Horizons são bloqueados no ambiente de desenvolvimento): horários do Sol e da Lua e posição das
 luas de Júpiter dependem do Astronomy Engine, que o autor valida contra o Horizons. A turbulência (seeing) não é
 prevista. Não testado em iPhone real.
+
+### 12.u Fotografias reais do céu profundo (1.18.0)
+
+**O que é.** A ficha de um alvo no Observatório e o cartão de detalhes de um objeto de céu profundo no Globo abrem
+com a fotografia real do objeto, quando existe: os 110 objetos de Messier e cerca de cem outros (nebulosas,
+aglomerados e galáxias, com peso no céu austral), listados em `scripts/globo/fotos-ceu.json`.
+
+**De onde vêm.** `scripts/globo/baixar-fotos-ceu.py` (workflow `fotos-ceu.yml`, só sob demanda, porque o ambiente
+de desenvolvimento não alcança a Wikimedia) pergunta à Wikipédia em inglês qual é a imagem principal de licença
+livre do artigo do objeto ("Messier N", "NGC N", "IC N" ou o título dado em `artigo`), lê no Wikimedia Commons o
+autor e a licença e só aceita domínio público, CC0, CC BY e CC BY-SA. Grava `vendor/ceu-fotos/<id>.jpg` (até
+1280 px), `<id>-480.jpg` e o índice `fotos.json`. A fotografia não é alterada além do tamanho. `contato.jpg` é a
+folha de conferência visual. Para trocar uma foto: pôr o nome do arquivo do Commons em `arquivos` no manifesto,
+apagar a entrada em `fotos.json` e rodar o workflow.
+
+**No app (`js/globo-fotos.js`).** `lugarDaFoto(id, nome)` devolve um contêiner que recebe a foto quando o índice
+responde; a ficha não espera por ela. A miniatura aparece primeiro e a imagem de 1280 px a substitui. Autor,
+licença e a página de origem acompanham a foto sempre. As fotos não entram na lista de instalação do service
+worker (são cerca de 200 arquivos): ficam no cache conforme são vistas.
+
+**Limites.** A fotografia mostra o que uma pose longa revela, não o que se vê na ocular, e não está na escala nem
+na orientação da carta de busca. Objetos sem imagem livre no artigo ficam sem foto.
+
