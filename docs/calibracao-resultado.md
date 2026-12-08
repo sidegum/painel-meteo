@@ -1,6 +1,6 @@
 # Resultado da calibração (gerado automaticamente)
 
-Gerado em 2026-12-08 00:30 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
+Gerado em 2026-12-08 22:07 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
 
 Estação: INMET A884 Campo Bom. Medições de 2021-03-01 a 2026-10-31 (2071 dias válidos).
 
@@ -10,12 +10,12 @@ Todos os números de "depois" são **fora da amostra**: cada mês foi corrigido 
 
 | Modelo | No painel | De | Até | Dias |
 |---|---|---|---|---|
-| ECMWF IFS | sim | 2022-01-01 | 2026-12-06 | 1801 |
-| ECMWF AIFS | sim | 2025-02-18 | 2026-12-06 | 657 |
-| UKMO 10 km | sim | 2022-03-01 | 2026-12-06 | 1742 |
-| ECMWF IFS 0,25° | referência | 2024-02-04 | 2026-12-06 | 1037 |
-| GFS | referência | 2021-03-24 | 2026-12-06 | 2084 |
-| ICON | referência | 2022-11-17 | 2026-12-06 | 1481 |
+| ECMWF IFS | sim | 2022-01-01 | 2026-12-07 | 1802 |
+| ECMWF AIFS | sim | 2025-02-18 | 2026-12-07 | 658 |
+| UKMO 10 km | sim | 2022-03-01 | 2026-12-07 | 1743 |
+| ECMWF IFS 0,25° | referência | 2024-02-04 | 2026-12-07 | 1038 |
+| GFS | referência | 2021-03-24 | 2026-12-07 | 2085 |
+| ICON | referência | 2022-11-17 | 2026-12-07 | 1482 |
 
 ## Temperatura exibida (ECMWF IFS): erro médio em °C
 
@@ -223,21 +223,21 @@ Antecedências de 1 a 5 dias somadas. Usada quando o acerto sim/não sobe pelo m
 | UKMO 10 km | 3 | 78% | 4,3 | 1,7 | 28,1 | 647 |
 | UKMO 10 km | 5 | 73% | 4,9 | 2,1 | 24,2 | 642 |
 
-## Canoas (SBCO), sem correção: 2107 dias de 2021-03-01 a 2026-12-06
+## Canoas (SBCO), sem correção: 2108 dias de 2021-03-01 a 2026-12-07
 
 | Modelo | Antecedência | Acerto sim/não | Erro chuva (mm) | Erro máxima (°C) | Erro rajada (km/h) | Dias |
 |---|---|---|---|---|---|---|
 | ECMWF IFS | 1 | – | – | 1,3 | – | 383 |
 | ECMWF IFS | 3 | – | – | 1,5 | – | 379 |
-| ECMWF IFS | 5 | – | – | 1,8 | – | 375 |
+| ECMWF IFS | 5 | – | – | 1,9 | – | 375 |
 | ECMWF AIFS | 1 | – | – | 1,3 | – | 623 |
 | ECMWF AIFS | 3 | – | – | 1,4 | – | 621 |
 | ECMWF AIFS | 5 | – | – | 1,7 | – | 605 |
-| UKMO 10 km | 1 | – | – | 1,3 | 22,1 | 623 |
-| UKMO 10 km | 3 | – | – | 1,5 | 25,3 | 659 |
-| UKMO 10 km | 5 | – | – | 1,9 | 21,8 | 653 |
+| UKMO 10 km | 1 | – | – | 1,3 | 22,2 | 623 |
+| UKMO 10 km | 3 | – | – | 1,5 | 25,4 | 659 |
+| UKMO 10 km | 5 | – | – | 1,9 | 21,9 | 653 |
 
-## Porto Alegre aeroporto (SBPA), sem correção: 1950 dias de 2021-03-01 a 2026-12-06
+## Porto Alegre aeroporto (SBPA), sem correção: 1951 dias de 2021-03-01 a 2026-12-07
 
 | Modelo | Antecedência | Acerto sim/não | Erro chuva (mm) | Erro máxima (°C) | Erro rajada (km/h) | Dias |
 |---|---|---|---|---|---|---|
