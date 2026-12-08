@@ -25,6 +25,8 @@ export const OBS = {
   passoMin: 5,              // minutos: passo das curvas de altura e das janelas dos corpos do sistema solar
   taxaSideral: 15.04107,    // graus de ângulo horário por hora de relógio
   diaSideralMs: 86164090.5, // duração do dia sideral
+  anoMs: 365.2422 * 86400000, // ano trópico: passo das doze datas da época do ano de um alvo
+  mosaicoSobreposicao: 0.2, // fração do quadro repetida entre painéis vizinhos de um mosaico
   extincao: 0.25,           // magnitudes por massa de ar no visível, ao nível do mar (0,17 em montanha seca)
   seeingTipico: 2.5,        // segundos de arco: turbulência típica ao nível do mar; ajusta a amostragem ideal
   rastroPx: 1,              // pixels: rastro tolerado numa pose sem acompanhamento
@@ -361,6 +363,58 @@ export function planoDoAlvo(alvo, obs, noite, { altMin, bortle = 6 } = {}) {
     curva, faixa, altMin: minAlt, janela: maior(uteis), janelaSemLua: maior(uteisSemLua),
     minutos: total(uteis), minutosSemLua: total(uteisSemLua), melhor, transito, lua,
   };
+}
+
+/**
+ * Tempo útil de um alvo fixo em cada uma das próximas noites, para planejar a integração de uma astrofoto em
+ * várias sessões: minutos com céu escuro e o alvo acima de `altMin`, e quantos desses sem a Lua no céu.
+ * @param {{ra:number, dec:number}} alvo coordenadas J2000 em graus
+ * @returns {{noite:object, minutos:number, minutosSemLua:number}[]}
+ */
+export function noitesDoAlvo(alvo, obs, refMs, quantas = 10, altMin = OBS.alturaMinAlvo) {
+  return proximasNoites(obs, refMs, quantas).map(({ noite }) => {
+    if (!noite.escuro) return { noite, minutos: 0, minutosSemLua: 0 };
+    const c = paraData(alvo.ra, alvo.dec, rotacaoParaData(noite.meio));
+    const j = janelaFixa(c.ra, c.dec, obs, noite.escuro.inicio, noite.escuro.fim, altMin);
+    return { noite, minutos: j.minutos, minutosSemLua: minutos(intersecao(j.intervalos, noite.semLua)) };
+  });
+}
+
+/**
+ * Época do ano de um alvo fixo: para doze datas a partir de `refMs`, uma a cada 1/12 de ano, os minutos de céu
+ * escuro com o alvo acima de `altMin` (sem considerar a Lua, que muda de um ano para o outro).
+ * @returns {{meses:{ms:number, minutos:number}[], melhor:{ms:number, minutos:number}}}
+ */
+export function epocaDoAlvo(alvo, obs, refMs, altMin = OBS.alturaMinAlvo) {
+  const meses = [];
+  for (let k = 0; k < 12; k++) {
+    const t = refMs + k * OBS.anoMs / 12;
+    const poe = ms(A.SearchRiseSet('Sun', obs, -1, data(t), 1));
+    const fim = poe === null ? null : ms(A.SearchAltitude('Sun', obs, -1, data(poe), 1, OBS.crepusculo.astronomico));
+    const inicio = fim === null ? null : ms(A.SearchAltitude('Sun', obs, +1, data(fim), 1, OBS.crepusculo.astronomico));
+    if (inicio === null) { meses.push({ ms: t, minutos: 0 }); continue; }
+    const c = paraData(alvo.ra, alvo.dec, rotacaoParaData(fim));
+    meses.push({ ms: fim, minutos: janelaFixa(c.ra, c.dec, obs, fim, inicio, altMin).minutos });
+  }
+  return { meses, melhor: meses.reduce((a, b) => (b.minutos > a.minutos ? b : a)) };
+}
+
+/**
+ * Painéis de um mosaico para cobrir um alvo que não cabe no quadro, com sobreposição entre painéis vizinhos.
+ * Testa o quadro deitado e em pé ao longo do eixo maior do alvo e fica com o menor número de painéis.
+ * @param {{maior:number, menor:number}} dim tamanho do alvo em minutos de arco
+ * @param {{largura:number, altura:number}} campo quadro da câmera em graus
+ * @param {number} sobreposicao fração do quadro repetida entre vizinhos (padrão OBS.mosaicoSobreposicao)
+ * @returns {{colunas:number, linhas:number, paineis:number, emPe:boolean}} colunas ao longo do eixo maior do alvo
+ */
+export function mosaico(dim, campo, sobreposicao = OBS.mosaicoSobreposicao) {
+  const n = (alvo, quadro) => Math.max(1, Math.ceil((alvo - quadro * sobreposicao) / (quadro * (1 - sobreposicao)) - 1e-9));
+  const opcoes = [false, true].map((emPe) => {
+    const [ao, atraves] = emPe ? [campo.altura, campo.largura] : [campo.largura, campo.altura];
+    const colunas = n(dim.maior / 60, ao), linhas = n(dim.menor / 60, atraves);
+    return { colunas, linhas, paineis: colunas * linhas, emPe };
+  });
+  return opcoes[1].paineis < opcoes[0].paineis ? opcoes[1] : opcoes[0];
 }
 
 // ------------------------------------------------------------------ 4. Lua: separação e clarão no fundo do céu

@@ -1265,8 +1265,7 @@ equidistante, norte em cima, leste à esquerda) ou a ficha de um alvo (`abrirAlv
 segundo (`atualizarAgora`), gráfico de altura (SVG), carta de busca (`desenharCarta` modo `busca`: estereográfica
 centrada no alvo, zênite para cima, círculos de 0,5°, 2° e 4° e o quadro da câmera girado pelo ângulo paralático em
 montagem equatorial) e os números do equipamento. Os rótulos das cartas passam por um teste de colisão, por ordem de
-importância. Equipamento (`obs:equipamento`), modo (`obs:modo`) e luz vermelha (`obs:vermelho`) ficam em `prefs`. A luz
-vermelha é uma camada `mix-blend-mode: multiply` vermelha sobre o diálogo (zera verde e azul).
+importância. Equipamento (`obs:equipamento`) e modo (`obs:modo`) ficam em `prefs`. A luz vermelha (`obs:vermelho`) é uma camada `mix-blend-mode: multiply` em tom salmão com 80% de opacidade: escurece e avermelha sem apagar as outras cores (na 1.17.0 era vermelho puro; o usuário pediu mais sutil).
 
 **Testado e não testado.** Testes (`test/observacao.test.mjs`, 25): exemplos 12.a e 13.b de Meeus (tempo sideral,
 altura e azimute), ordem e alturas dos crepúsculos, trechos sem Lua, janela analítica contra a numérica, limites do
@@ -1297,4 +1296,24 @@ worker (são cerca de 200 arquivos): ficam no cache conforme são vistas.
 
 **Limites.** A fotografia mostra o que uma pose longa revela, não o que se vê na ocular, e não está na escala nem
 na orientação da carta de busca. Objetos sem imagem livre no artigo ficam sem foto.
+
+### 12.t Observatório para astrofotografia em várias noites (1.19.0)
+
+Pedido de 08/12/2026: deixar o Observatório à altura de quem fotografa céu profundo com refrator apocromático,
+câmera dedicada e filtros de banda estreita, da cidade.
+
+- **Próximas 10 noites do alvo** (`noitesDoAlvo`): minutos de céu escuro com o alvo acima de 30° e a parte sem Lua,
+  por noite, pela janela analítica (`janelaFixa`) cruzada com `noite.semLua`. Não considera nuvens.
+- **Época do ano** (`epocaDoAlvo`): doze datas, uma a cada 1/12 de ano trópico, com os minutos de noite astronômica
+  em que o alvo fica acima de 30°. Sem a Lua.
+- **Mosaico** (`mosaico`): painéis para cobrir o alvo com 20% de sobreposição (`OBS.mosaicoSobreposicao`), testando
+  o quadro deitado e em pé ao longo do eixo maior. Usa só as dimensões do catálogo (não o ângulo de posição).
+- **Equipamento**: telescópios de exemplo (`EXEMPLOS`, medidas típicas de catálogo), redutor ou Barlow (`fator`;
+  `lerEquipamento` devolve `focal` já multiplicada e guarda a do tubo em `focalTubo`) e filtro (`filtro`). Com banda
+  estreita, a ficha de um alvo de emissão (`EMISSAO`) diz que vale o tempo total das noites; nos demais, que o
+  filtro não ajuda. É orientação qualitativa: o app não calcula relação sinal-ruído.
+- **Copiar** as coordenadas J2000 (texto "HHh MMmin SSs ±DD° MM′ SS″"), para colar no programa da montagem.
+- **Tela larga** (≥ 1900 px): a ficha do alvo (`.obs-ficha`) fica em duas colunas.
+
+Testes novos em `test/observacao.test.mjs` (28 no total). Não testado em iPhone real nem com uma montagem de verdade.
 

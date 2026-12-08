@@ -27,16 +27,35 @@ export const SENSORES = {
   'imx462': ['Sony IMX462, 1/2,8" 2,1 MP', 5.61, 3.18, 2.9],
 };
 
+/** Telescópios de exemplo (abertura e distância focal em mm), medidas típicas de catálogo de cada classe. */
+const EXEMPLOS = {
+  'apo-61': ['Refrator apocromático 61 mm f/5,9', 61, 360],
+  'apo-80': ['Refrator apocromático 80 mm f/6', 80, 480],
+  'apo-102': ['Refrator apocromático 102 mm f/7', 102, 714],
+  'apo-127': ['Refrator apocromático 127 mm f/7,5', 127, 952],
+  'newton-150': ['Newtoniano 150 mm f/5', 150, 750],
+  'newton-200': ['Newtoniano 200 mm f/5', 200, 1000],
+  'sct-203': ['Schmidt-Cassegrain 203 mm f/10', 203, 2032],
+  'rc-203': ['Ritchey-Chrétien 203 mm f/8', 203, 1624],
+};
+const FILTROS = { nenhum: 'Sem filtro ou banda larga (cor)', estreita: 'Banda estreita (H-alfa, OIII, SII)' };
+/** Tipos de objeto que emitem em linhas (H-alfa, OIII, SII): os que rendem com filtro de banda estreita. */
+const EMISSAO = ['en', 'sfr', 'pn', 'snr', 'bn'];
 const INSTRUMENTOS = { olho: 'Olho nu', binoculo: 'Binóculo', telescopio: 'Telescópio', lente: 'Câmera com lente' };
 const MONTAGENS = { fixa: 'Tripé fixo (sem acompanhamento)', altaz: 'Altazimutal com acompanhamento', equatorial: 'Equatorial com acompanhamento' };
-const EQUIPAMENTO_PADRAO = { instrumento: 'telescopio', abertura: 150, focal: 750, ocular: 25, campoOcular: 52, sensor: 'imx571', sensorL: 23.5, sensorA: 15.7, pixel: 3.76, montagem: 'equatorial', bortle: 6 };
+const EQUIPAMENTO_PADRAO = { instrumento: 'telescopio', abertura: 150, focal: 750, ocular: 25, campoOcular: 52, sensor: 'imx571', sensorL: 23.5, sensorA: 15.7, pixel: 3.76, fator: 1, filtro: 'nenhum', montagem: 'equatorial', bortle: 6 };
 
-/** Equipamento salvo no aparelho, completado com o padrão; o sensor escolhido da lista preenche as medidas. */
+/**
+ * Equipamento salvo no aparelho, completado com o padrão; o sensor escolhido da lista preenche as medidas.
+ * `focal` sai já multiplicada pelo redutor ou Barlow (`fator`); `focalTubo` guarda a distância focal do instrumento.
+ */
 function lerEquipamento() {
   const e = { ...EQUIPAMENTO_PADRAO, ...prefs.ler('obs:equipamento', {}) };
   const s = SENSORES[e.sensor];
   if (s) [e.sensorL, e.sensorA, e.pixel] = s.slice(1);
   if (e.instrumento === 'olho') e.abertura = O.OBS.pupila;
+  e.focalTubo = e.focal;
+  e.focal = e.focalTubo * (e.fator > 0 ? e.fator : 1);
   return e;
 }
 
@@ -115,9 +134,9 @@ function montar() {
   const D = S.dom;
   D.titulo = el('h2', { class: 'obs-titulo', id: 'obs-titulo' });
   D.noites = el('select', { class: 'obs-select', 'aria-label': 'Noite', onchange: () => { S.refMs = Number(D.noites.value); S.tCarta = null; recalcular(); } });
-  D.vermelho = el('button', { type: 'button', class: 'obs-botao', 'aria-pressed': String(prefs.ler('obs:vermelho', false)), title: 'Luz vermelha: preserva a visão adaptada ao escuro', text: 'Luz vermelha',
-    onclick: () => { const v = D.vermelho.getAttribute('aria-pressed') !== 'true'; D.vermelho.setAttribute('aria-pressed', String(v)); prefs.gravar('obs:vermelho', v); S.dlg.classList.toggle('vermelho', v); desenharPalco(); } });
   D.equip = el('button', { type: 'button', class: 'obs-botao', text: 'Equipamento', onclick: abrirEquipamento });
+  D.vermelho = el('button', { type: 'button', class: 'obs-botao obs-botao-vermelho', 'aria-pressed': String(prefs.ler('obs:vermelho', false)), 'aria-label': 'Luz vermelha', title: 'Luz vermelha: tom avermelhado e mais escuro, para não ofuscar a visão acostumada ao escuro',
+    onclick: () => { const v = D.vermelho.getAttribute('aria-pressed') !== 'true'; D.vermelho.setAttribute('aria-pressed', String(v)); prefs.gravar('obs:vermelho', v); S.dlg.classList.toggle('vermelho', v); } });
   const sair = el('button', { type: 'button', class: 'obs-fechar', 'aria-label': 'Fechar o Observatório', text: '×', onclick: fechar });
   D.abas = el('div', { class: 'obs-abas', role: 'tablist' }, ...[['noite', 'Noite'], ['alvos', 'Alvos'], ['palco', 'Carta']].map(([k, nome]) =>
     el('button', { type: 'button', role: 'tab', 'data-aba': k, text: nome, onclick: () => irParaAba(k) })));
@@ -127,8 +146,8 @@ function montar() {
   S.dlg = el('dialog', { class: 'obs', 'aria-labelledby': 'obs-titulo' },
     el('div', { class: 'obs-topo' }, D.titulo, el('div', { class: 'obs-acoes' }, D.noites, D.equip, D.vermelho), sair),
     D.abas, el('div', { class: 'obs-corpo' }, D.noite, D.alvos, D.palco), el('div', { class: 'obs-filtro-vermelho', 'aria-hidden': 'true' }));
-  S.dlg.addEventListener('close', () => { clearInterval(S.relogio); S.relogio = 0; });
   S.dlg.classList.toggle('vermelho', prefs.ler('obs:vermelho', false));
+  S.dlg.addEventListener('close', () => { clearInterval(S.relogio); S.relogio = 0; });
   document.body.append(S.dlg);
   window.addEventListener('resize', () => { if (S.dlg.open) desenharPalco(); });
   irParaAba('noite');
@@ -626,11 +645,13 @@ function abrirAlvo(alvo, trocarAba = true) {
     el('button', { type: 'button', role: 'radio', 'aria-checked': String(S.campoBusca === c), text: `${c}°`, onclick: () => { S.campoBusca = c; for (const b of D.campos.children) b.setAttribute('aria-checked', String(b.textContent === `${c}°`)); desenharCartaDeBusca(); } })));
   D.instante = el('div', { class: 'obs-instante' });
   D.extra = el('div', {});
-  D.palco.replaceChildren(cab, lugarDaFoto(alvo.ob?.id, alvo.nome),
-    el('h4', { class: 'obs-h', text: 'Para onde apontar agora' }), D.agora,
-    el('h4', { class: 'obs-h', text: 'Altura ao longo da noite' }), D.curva, blocoPlano(alvo, plano),
-    el('h4', { class: 'obs-h', text: 'Carta de busca' }), el('div', { class: 'obs-tempo-linha' }, D.horaAlvo, D.faixaAlvo, D.campos), D.cartaBusca, D.instante,
-    D.extra, blocoCatalogo(alvo),
+  // duas colunas em telas muito largas (.obs-ficha): à esquerda o que identifica e aponta, à direita o planejamento
+  D.palco.replaceChildren(cab, el('div', { class: 'obs-ficha' },
+    el('div', {}, lugarDaFoto(alvo.ob?.id, alvo.nome),
+      el('h4', { class: 'obs-h', text: 'Para onde apontar agora' }), D.agora,
+      el('h4', { class: 'obs-h', text: 'Carta de busca' }), el('div', { class: 'obs-tempo-linha' }, D.horaAlvo, D.faixaAlvo, D.campos), D.cartaBusca, D.instante),
+    el('div', {}, el('h4', { class: 'obs-h', text: 'Altura ao longo da noite' }), D.curva, blocoPlano(alvo, plano),
+      blocoVariasNoites(alvo), D.extra, blocoCatalogo(alvo))),
     el('p', { class: 'obs-nota', text: 'Posições: Astronomy Engine 2.1.19, com precessão, nutação, aberração e refração padrão (1010 hPa, 10 °C). Coordenadas da data para círculos graduados; J2000 para montagens GoTo e programas de carta. Clarão da Lua: Krisciunas e Schaefer (1991), com extinção de 0,25 mag por massa de ar. Tempo de pose: deriva sideral exata, regra 500 e regra NPF simplificada.' }));
   D.palco.scrollTop = 0;
   atualizarAgora();
@@ -660,7 +681,7 @@ function atualizarAgora() {
     acima ? null : el('p', { class: 'obs-sub', text: 'Abaixo do horizonte neste momento.' }),
     tabela(
       linha('Ascensão reta · declinação (data)', `${O.formatoAR(a.raData)} · ${O.formatoGraus(a.decData)}`),
-      linha('Ascensão reta · declinação (J2000)', `${O.formatoAR(a.raJ2000)} · ${O.formatoGraus(a.decJ2000)}`),
+      linha('Ascensão reta · declinação (J2000)', el('span', {}, `${O.formatoAR(a.raJ2000)} · ${O.formatoGraus(a.decJ2000)} `, botaoCopiar(`${O.formatoAR(a.raJ2000)} ${O.formatoGraus(a.decJ2000)}`))),
       linha('Ângulo horário', O.formatoAnguloHorario(a.anguloHorario)),
       linha('Tempo sideral local', O.formatoAR(a.tsl * 15).replace(/\s/g, ' ')),
       linha('Massa de ar', a.massaDeAr === null ? null : `${num(a.massaDeAr, 2)}${a.massaDeAr > 2 ? ' (alta: imagem piora)' : ''}`),
@@ -733,7 +754,7 @@ function atualizarInstanteDoAlvo() {
     const o = O.optica(e);
     linhas.push(linha('Quadro da câmera', `${num(o.campo.largura, 2)}° × ${num(o.campo.altura, 2)}° (${num(o.campo.largura * 60)}′ × ${num(o.campo.altura * 60)}′), f/${num(o.razaoFocal, 1)}`));
     linhas.push(linha('Escala da imagem', `${num(o.escala, 2)}″ por pixel: ${o.amostragem} para um seeing de ${num(O.OBS.seeingTipico, 1)}″ (ideal entre ${num(o.escalaIdeal[0], 1)}″ e ${num(o.escalaIdeal[1], 1)}″)`));
-    if (dim) { const fr = dim.maior / 60 / Math.min(o.campo.largura, o.campo.altura); linhas.push(linha('Enquadramento', fr > 1 ? `não cabe: o alvo tem ${num(dim.maior)}′ e o lado menor do quadro, ${num(Math.min(o.campo.largura, o.campo.altura) * 60)}′ (pede mosaico ou focal menor)` : `o alvo ocupa ${num(fr * 100)}% do lado menor do quadro${fr < O.OBS.nota.enquadramentoMin ? ' (pequeno: pede focal maior)' : ''}`)); }
+    if (dim) { const fr = dim.maior / 60 / Math.min(o.campo.largura, o.campo.altura); linhas.push(linha('Enquadramento', fr > 1 ? `não cabe: o alvo tem ${num(dim.maior)}′ e o lado menor do quadro, ${num(Math.min(o.campo.largura, o.campo.altura) * 60)}′; ${textoMosaico(dim, o.campo)})` : `o alvo ocupa ${num(fr * 100)}% do lado menor do quadro${fr < O.OBS.nota.enquadramentoMin ? ' (pequeno: pede focal maior)' : ''}`)); }
     if (e.montagem === 'fixa') {
       const p = O.poseSemRastro(e, dec);
       linhas.push(linha('Pose máxima no tripé fixo', `${num(p.exato, 1)} s para rastro de ${O.OBS.rastroPx} pixel (deriva sideral nesta declinação); regra NPF: ${num(p.npf, 1)} s; regra 500: ${num(p.regra500, 1)} s`));
@@ -784,6 +805,50 @@ function desenhoLuas(luas) {
   return el('div', {}, svg, el('small', { class: 'obs-legenda', text: `I Io · E Europa · G Ganimedes · C Calisto. Norte celeste em cima, leste à esquerda; o telescópio pode inverter ou espelhar.${ocultas ? ` ${ocultas}.` : ''}` }));
 }
 
+/** Botão pequeno que copia um texto (coordenadas para o programa da montagem ou de captura). */
+function botaoCopiar(texto) {
+  const b = el('button', { type: 'button', class: 'obs-copiar', text: 'Copiar', onclick: () => {
+    navigator.clipboard?.writeText(texto).then(() => { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 1500); }, () => { b.textContent = 'Não copiou'; });
+  } });
+  return b;
+}
+
+/** Quantos painéis um mosaico pede para cobrir o alvo com o quadro atual. */
+function textoMosaico(dim, campo) {
+  const m = O.mosaico(dim, campo);
+  return `mosaico de ${m.colunas} × ${m.linhas} (${m.paineis} painéis com ${num(O.OBS.mosaicoSobreposicao * 100)}% de sobreposição, quadro ${m.emPe ? 'em pé' : 'deitado'} ao longo do eixo maior) ou focal menor`;
+}
+
+/**
+ * Planejamento em várias sessões de um alvo fixo: tempo útil em cada uma das próximas noites (com e sem Lua) e a
+ * época do ano em que ele rende mais. Planetas e Lua ficam de fora (mudam de posição).
+ */
+function blocoVariasNoites(alvo) {
+  if (alvo.corpo || !Number.isFinite(alvo.ra)) return null;
+  const noites = O.noitesDoAlvo(alvo, S.obs, Date.now(), 10), epoca = O.epocaDoAlvo(alvo, S.obs, Date.now());
+  const maximo = Math.max(1, ...noites.map((n) => n.minutos));
+  const somaSemLua = noites.reduce((s, n) => s + n.minutosSemLua, 0);
+  const fotoEstreita = S.modo === 'foto' && S.equip.filtro === 'estreita' && !!alvo.ob;
+  const estreita = fotoEstreita && EMISSAO.includes(alvo.ob.tipo), semEmissao = fotoEstreita && !estreita;
+  const lista = el('div', { class: 'obs-sessoes', role: 'list' }, ...noites.map((n) => el('div', { class: 'obs-sessao', role: 'listitem' },
+    el('span', { text: `${fmt.diaSemana(n.noite.poeSol, S.off)} ${fmt.dataCurta(n.noite.poeSol, S.off)}` }),
+    el('span', { class: 'obs-sessao-barra', 'aria-hidden': 'true' }, el('i', { style: { width: `${(n.minutos / maximo * 100).toFixed(1)}%` } }), el('b', { style: { width: `${(n.minutosSemLua / maximo * 100).toFixed(1)}%` } })),
+    el('span', { text: n.minutos < 1 ? 'sem janela' : `${duracao(n.minutosSemLua)} sem Lua de ${duracao(n.minutos)}` }),
+    el('small', { text: `Lua ${num(n.noite.lua.fracao * 100)}%` }))));
+  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const mesDe = (t) => MESES[new Date(t + S.off * 1000).getUTCMonth()];
+  const pico = Math.max(1, epoca.melhor.minutos);
+  const ano = el('div', { class: 'obs-epoca', role: 'img', 'aria-label': 'Tempo útil por noite ao longo do ano' }, ...epoca.meses.map((m) =>
+    el('span', { class: m === epoca.melhor ? 'pico' : '' }, el('i', { style: { height: `${(m.minutos / pico * 100).toFixed(1)}%` } }), el('small', { text: mesDe(m.ms) }))));
+  const bons = epoca.meses.filter((m) => m.minutos >= 0.6 * epoca.melhor.minutos && m.minutos >= 60);
+  const frase = epoca.melhor.minutos < 30 ? `Daqui este alvo não passa de ${O.OBS.alturaMinAlvo}° com o céu escuro em nenhuma época do ano.`
+    : `Rende mais em ${mesDe(epoca.melhor.ms)}: ${duracao(epoca.melhor.minutos)} por noite acima de ${O.OBS.alturaMinAlvo}° com céu escuro. Boa época: ${bons.map((m) => mesDe(m.ms)).join(', ')}.`;
+  return el('div', {},
+    el('h4', { class: 'obs-h', text: 'Próximas 10 noites para este alvo' }), lista,
+    el('p', { class: 'obs-legenda', text: `Barra clara: tempo acima de ${O.OBS.alturaMinAlvo}° com céu escuro. Barra dourada: a parte sem Lua. Soma nas 10 noites: ${duracao(somaSemLua)} sem Lua de ${duracao(noites.reduce((s, n) => s + n.minutos, 0))}. Não considera nuvens.${estreita ? ' Com filtro de banda estreita, este alvo de emissão aguenta a Lua no céu e a poluição luminosa da cidade: vale o tempo total, mantendo distância da Lua.' : semEmissao ? ' Este alvo brilha em luz contínua: filtro de banda estreita não ajuda, e as noites sem Lua contam mais.' : ''}` }),
+    el('h4', { class: 'obs-h', text: 'Época do ano' }), ano, el('p', { class: 'obs-legenda', text: `${frase} Sem considerar a Lua.` }));
+}
+
 /** Dados fixos do alvo: catálogo (céu profundo) ou números de telescópio (planetas e Lua). */
 function blocoCatalogo(alvo) {
   const t = S.tAlvo ?? Date.now();
@@ -812,7 +877,8 @@ function blocoCatalogo(alvo) {
 // ------------------------------------------------------------------ 9. equipamento
 
 function abrirEquipamento() {
-  const e = { ...S.equip };
+  const e = { ...S.equip, focal: S.equip.focalTubo };
+  delete e.focalTubo;
   const campoNum = (rotulo, chave, unidade, min, max, passo = 1) => {
     const i = el('input', { type: 'number', inputmode: 'decimal', min: String(min), max: String(max), step: String(passo), value: String(e[chave]), onchange: () => { const v = Number(i.value); if (Number.isFinite(v) && v >= min && v <= max) e[chave] = v; else i.value = String(e[chave]); } });
     return el('label', { class: 'obs-campo', 'data-campo': chave }, el('span', { text: `${rotulo} (${unidade})` }), i);
@@ -826,14 +892,17 @@ function abrirEquipamento() {
     const optico = e.instrumento === 'telescopio' || e.instrumento === 'lente';
     form.replaceChildren(
       escolha('Instrumento', 'instrumento', Object.entries(INSTRUMENTOS), () => { if (e.instrumento === 'binoculo') e.abertura = 50; if (e.instrumento === 'olho') e.abertura = O.OBS.pupila; if (e.instrumento === 'lente') { e.focal = 135; e.abertura = 48; } if (e.instrumento === 'telescopio' && e.abertura < 60) { e.abertura = 150; e.focal = 750; } montarForm(); }),
+      e.instrumento === 'telescopio' ? escolha('Telescópio de exemplo', 'exemplo', [['', 'Medidas próprias'], ...Object.entries(EXEMPLOS).map(([k, v]) => [k, v[0]])], () => { const x = EXEMPLOS[e.exemplo]; if (x) { [e.abertura, e.focal] = x.slice(1); montarForm(); } }) : null,
       e.instrumento === 'olho' ? null : campoNum('Abertura', 'abertura', 'mm', 10, 2000),
       optico ? campoNum('Distância focal', 'focal', 'mm', 8, 20000) : null,
+      e.instrumento === 'telescopio' ? campoNum('Redutor ou Barlow (1 = nenhum)', 'fator', '×', 0.3, 5, 0.01) : null,
       e.instrumento === 'telescopio' ? campoNum('Ocular', 'ocular', 'mm', 2, 60, 0.1) : null,
       e.instrumento === 'telescopio' ? campoNum('Campo aparente da ocular', 'campoOcular', 'graus', 30, 120) : null,
       optico ? escolha('Câmera', 'sensor', [...Object.entries(SENSORES).map(([k, v]) => [k, v[0]]), ['outro', 'Outra (informar as medidas)']], () => { const s = SENSORES[e.sensor]; if (s) [e.sensorL, e.sensorA, e.pixel] = s.slice(1); montarForm(); }) : null,
       optico && e.sensor === 'outro' ? campoNum('Largura do sensor', 'sensorL', 'mm', 1, 60, 0.01) : null,
       optico && e.sensor === 'outro' ? campoNum('Altura do sensor', 'sensorA', 'mm', 1, 60, 0.01) : null,
       optico && e.sensor === 'outro' ? campoNum('Tamanho do pixel', 'pixel', 'µm', 0.5, 30, 0.01) : null,
+      optico ? escolha('Filtro na astrofoto', 'filtro', Object.entries(FILTROS)) : null,
       optico ? escolha('Montagem', 'montagem', Object.entries(MONTAGENS)) : null,
       escolha('Céu do local (escala de Bortle)', 'bortle', Object.entries(O.OBS.bortle).map(([k, v]) => [k, `${k}: ${v.nome}`])));
   };

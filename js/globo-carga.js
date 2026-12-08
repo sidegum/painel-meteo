@@ -1,4 +1,5 @@
-// Carregamento da aba Globo: uma tela com barra de progresso enquanto tudo é baixado e montado, da Terra até a
+// Carregamento da aba Universo: uma tela só com "Carregando…" e uma barra fina de progresso (sem nomes de etapa
+// nem porcentagem à vista, a pedido do usuário em 08/12/2026) enquanto tudo é baixado e montado, da Terra até a
 // radiação cósmica de fundo. Quando a barra termina, todas as escalas estão prontas e a troca entre elas é imediata.
 //
 // O progresso é real: cada etapa tem um peso (proporcional ao tempo medido) e avança quando o trabalho dela termina.
@@ -6,7 +7,7 @@
 // é de quem falhou. Depois de alguns segundos aparece "Entrar agora", que abre o Globo com o resto carregando ao fundo.
 import { el } from './ui.js';
 
-/** Etapas na ordem em que acontecem. peso: parte da barra; nome: o que aparece enquanto a etapa roda. */
+/** Etapas na ordem em que acontecem. peso: parte da barra; nome: descrição da etapa (não aparece na tela). */
 const ETAPAS = [
   { id: 'terra', nome: 'A Terra', peso: 6 },
   { id: 'tempo', nome: 'O tempo agora, no mundo todo', peso: 12 },
@@ -27,13 +28,11 @@ const ESPERA_ENTRAR_MS = 9000;
  */
 export function criarCarga(raiz) {
   const feito = Object.fromEntries(ETAPAS.map((e) => [e.id, 0]));
-  const nome = el('p', { class: 'carga-etapa', text: ETAPAS[0].nome, 'aria-live': 'polite' });
   const cheio = el('span', { class: 'carga-cheio' });
-  const barra = el('div', { class: 'carga-barra', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0', 'aria-label': 'Carregando o Globo' }, cheio);
-  const numero = el('span', { class: 'carga-numero', text: '0%' });
+  const barra = el('div', { class: 'carga-barra', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0', 'aria-label': 'Carregando' }, cheio);
   const entrar = el('button', { type: 'button', class: 'carga-entrar', hidden: true, text: 'Entrar agora', onclick: () => fim() });
   const tela = el('div', { class: 'globo-carga' },
-    el('div', { class: 'carga-caixa' }, el('p', { class: 'carga-titulo', text: 'Preparando o universo' }), nome, el('div', { class: 'carga-linha' }, barra, numero), entrar));
+    el('div', { class: 'carga-caixa' }, el('p', { class: 'carga-titulo', text: 'Carregando…' }), el('div', { class: 'carga-linha' }, barra), entrar));
   for (const tipo of ['pointerdown', 'wheel', 'touchstart']) tela.addEventListener(tipo, (e) => e.stopPropagation(), { passive: true });
   raiz.append(tela);
   raiz.classList.add('carregando');
@@ -45,10 +44,8 @@ export function criarCarga(raiz) {
     const soma = ETAPAS.reduce((s, e) => s + e.peso * feito[e.id], 0);
     const pct = Math.round((soma / TOTAL) * 100);
     cheio.style.width = `${pct}%`;
-    numero.textContent = `${pct}%`;
     barra.setAttribute('aria-valuenow', String(pct));
     const atual = ETAPAS.find((e) => feito[e.id] < 1);
-    if (atual) nome.textContent = atual.nome;
     if (!atual) fim();
   }
 
