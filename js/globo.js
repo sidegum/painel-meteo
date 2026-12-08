@@ -210,6 +210,12 @@ async function prepararEscalas() {
  * @param {{ voar?: boolean }} [opcoes] `voar: false` no zoom contínuo (quem afasta é o usuário)
  */
 async function abrirGalaxia({ voar = true } = {}) {
+  if (G.galaxia || G.abrindoGalaxia) return; // um pedido por vez: a pinça continua chamando enquanto a cena prepara
+  G.abrindoGalaxia = true;
+  try { await abrirGalaxiaAgora(voar); } finally { G.abrindoGalaxia = false; }
+}
+
+async function abrirGalaxiaAgora(voar) {
   if (!G.galaxiaModulo) G.galaxiaModulo = import('./globo-galaxia.js').catch(() => null);
   const m = await G.galaxiaModulo;
   if (!m) { G.galaxiaModulo = null; mostrarAviso('Não foi possível carregar a Via Láctea. Verifique a conexão e tente de novo.', false); return; }
@@ -217,6 +223,7 @@ async function abrirGalaxia({ voar = true } = {}) {
   mostrarAviso('Preparando a Via Láctea…', false);
   try { await m.prepararGalaxia(G, THREE); } catch (e) { G.galaxiaModulo = null; mostrarAviso(`Não foi possível carregar a Via Láctea (${e.message}).`, false); return; }
   esconderAviso();
+  if (!G.sistema || G.galaxia) return; // enquanto preparava, o usuário voltou para a Terra
   if (G.livre) navegacaoLivre(false);
   fecharPainel();
   G.camAntesGalaxia = { ...G.cam, foco: G.foco.clone() };
@@ -567,8 +574,19 @@ function montarCena() {
 
   // O aparelho pode descartar o contexto WebGL (app em segundo plano, memória baixa). O Three.js recria programas e
   // texturas sozinho quando o contexto volta; aqui só pausamos o laço e avisamos enquanto isso.
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); G.contextoPerdido = true; mostrarAviso('O 3D foi pausado pelo aparelho. Ele volta sozinho em instantes.', true); });
-  canvas.addEventListener('webglcontextrestored', () => { G.contextoPerdido = false; esconderAviso(); G.ultimoQuadro = performance.now(); if (G.aberto && !G.anim) G.anim = requestAnimationFrame(laco); });
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); G.contextoPerdido = true; mostrarAviso('O 3D foi pausado pelo aparelho. Ele volta sozinho em instantes.', true);
+    // O iPhone nem sempre devolve o contexto (memória de vídeo esgotada). Sem ele a tela fica parada e parece
+    // travada: passado o prazo, a página recarrega na mesma aba, uma vez só por sessão para não entrar em laço.
+    clearTimeout(G.timerContexto);
+    G.timerContexto = setTimeout(() => {
+      if (!G.contextoPerdido || !G.aberto) return;
+      let ja = false;
+      try { ja = sessionStorage.getItem('globo:recarregou') === '1'; sessionStorage.setItem('globo:recarregou', '1'); sessionStorage.setItem('globo:reabrir', '1'); } catch { /* sem armazenamento */ }
+      if (ja) mostrarAviso('O aparelho não devolveu o 3D. Feche outros aplicativos e abra o Universo de novo.', true); else location.reload();
+    }, CONTEXTO_PERDIDO_MS);
+  });
+  canvas.addEventListener('webglcontextrestored', () => { clearTimeout(G.timerContexto); G.contextoPerdido = false; esconderAviso(); G.ultimoQuadro = performance.now(); if (G.aberto && !G.anim) G.anim = requestAnimationFrame(laco); });
   configurarGestos();
 }
 
@@ -727,9 +745,17 @@ function configurarGestos() {
     historico.push({ t: agora, lat: G.cam.lat, lon: G.cam.lon });
     while (historico.length > 2 && agora - historico[0].t > 100) historico.shift();
   };
+  // O iOS às vezes encerra um toque sem avisar (gesto do sistema, troca de app, três dedos). Um toque esquecido na
+  // lista faria todo gesto seguinte ser lido como pinça e nenhum toque simples valer. Por isso: o toque primário
+  // (o primeiro dedo na tela) sempre começa de uma lista vazia, e toques parados há muito tempo são descartados.
+  const TOQUE_ESQUECIDO_MS = 4000;
+  const limparToques = () => { ponteiros.clear(); gesto = null; toque = null; historico = []; };
   cv.addEventListener('pointerdown', (e) => {
+    const agora = performance.now();
+    if (e.isPrimary) limparToques();
+    for (const [id, p] of ponteiros) if (agora - p.t > TOQUE_ESQUECIDO_MS) ponteiros.delete(id);
     try { cv.setPointerCapture(e.pointerId); } catch { /* ponteiro já encerrado pelo sistema */ }
-    ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY, t: agora });
     G.cam.vLat = G.cam.vLon = 0; G.animCam = null; G.autoGira = false; G.seguir = null;
     historico = [];
     toque = ponteiros.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now(), moveu: 0 } : null;
@@ -739,7 +765,7 @@ function configurarGestos() {
     const p = ponteiros.get(e.pointerId);
     if (!p || !gesto) return;
     if (toque) toque.moveu += Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y);
-    p.x = e.clientX; p.y = e.clientY;
+    p.x = e.clientX; p.y = e.clientY; p.t = performance.now();
     const c = centro();
     if (G.livre) { // olhar em volta com um dedo; afastar os dedos avança, juntar recua
       const k = G.camera.fov * RAD / G.dom.canvas.clientHeight;
@@ -775,7 +801,9 @@ function configurarGestos() {
     }
     gesto = null; toque = null; historico = [];
   };
-  cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
+  cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar); cv.addEventListener('lostpointercapture', soltar);
+  window.addEventListener('blur', limparToques);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) limparToques(); });
   cv.addEventListener('wheel', (e) => {
     e.preventDefault(); G.autoGira = false; G.animCam = null; G.cam.vLat = G.cam.vLon = 0;
     if (G.livre) { avancarLivre(Math.exp(-e.deltaY * 0.0015)); return; }
@@ -837,6 +865,7 @@ function distanciaQueCabe() {
  * @param {boolean} [continuo] gesto contínuo (pinça): o quanto passou do limite vale pelo tamanho do gesto, não pela soma dos eventos
  */
 function definirDist(d, continuo = false) {
+  if (!Number.isFinite(d) || d <= 0) return; // pinça degenerada (dois dedos no mesmo ponto): ignora
   if (G.galaxia) {
     const [min, max] = G.galaxia.limitesDistancia();
     // zoom contínuo: aproximar do Sol até o começo da ponte devolve à cena do sistema solar, na mesma direção
@@ -871,12 +900,17 @@ function seguirAfastando(pedido, max, continuo) {
   G.alemDoLimite = 0; G.trocandoEscala = true;
   setTimeout(() => { G.trocandoEscala = false; }, G.sistema ? 250 : 1500);
   if (G.sistema) { abrirGalaxia({ voar: false }); return; }
+  if (G.entrandoNoSistema) return; // uma entrada por vez
+  G.entrandoNoSistema = true;
+  const pedidoRegua = G.pedidoEscala; // um pedido pela régua de escalas no meio do caminho cancela esta entrada
   (async () => { // da Terra para o sistema solar: abre o espaço (se preciso) e entra pela Terra quando ele ficar pronto
-    if (!G.espacoAberto) await alternarEspaco();
-    for (let i = 0; i < 40 && G.espacoAberto && !G.sistema; i++) {
-      if (G.espaco?.terraDoSistema?.()) { entrarNoSistemaPelaTerra(); break; }
-      await new Promise((ok) => setTimeout(ok, 250));
-    }
+    try {
+      if (!G.espacoAberto) await alternarEspaco();
+      for (let i = 0; i < 40 && G.espacoAberto && !G.sistema && pedidoRegua === G.pedidoEscala; i++) {
+        if (G.espaco?.terraDoSistema?.()) { entrarNoSistemaPelaTerra(); break; }
+        await new Promise((ok) => setTimeout(ok, 250));
+      }
+    } finally { G.entrandoNoSistema = false; }
   })();
 }
 
@@ -929,6 +963,8 @@ async function irParaEscala(id) {
   G.galaxia.irEscala(id);
 }
 
+/** Espera pelo contexto WebGL de volta antes de recarregar a página. */
+const CONTEXTO_PERDIDO_MS = 6000;
 const EIXO_Y = new THREE.Vector3(0, 1, 0);
 const _escala = { v: new THREE.Vector3(), q: new THREE.Quaternion(), e: new THREE.Euler(), cima: new THREE.Vector3(), terra: new THREE.Vector3() };
 /** Rotação do céu no sistema solar (eclíptica J2000) em relação ao catálogo equatorial das estrelas. */
@@ -1935,9 +1971,54 @@ function modoSistema(ligar) {
 
 // ------------------------------------------------------------------ 9. laço de animação e qualidade
 
+/** Limites de erros seguidos no laço para cada degrau da recuperação (ver recuperarNavegacao). */
+const ERROS_DO_LACO = { camera: 3, escala: 20, terra: 60 };
+const finito = (...vs) => vs.every(Number.isFinite);
+
+/**
+ * O laço nunca para: um erro num quadro não pode congelar a tela. O quadro roda protegido; se a câmera ficar com um
+ * número inválido ou o erro se repetir, a navegação volta, em degraus, para um estado que se sabe bom.
+ */
 function laco(agora) {
   G.anim = G.aberto && !G.contextoPerdido ? requestAnimationFrame(laco) : 0;
   if (!G.aberto || G.contextoPerdido || document.hidden) return;
+  if (!finito(G.cam.lat, G.cam.lon, G.cam.dist, G.cam.vLat, G.cam.vLon, G.foco.x, G.foco.y, G.foco.z)) recuperarNavegacao('camera');
+  try {
+    quadro(agora);
+    G.errosSeguidos = 0;
+    if (finito(G.cam.lat, G.cam.lon, G.cam.dist, G.foco.x, G.foco.y, G.foco.z)) {
+      const b = (G.camBoa ||= { foco: new THREE.Vector3() });
+      b.lat = G.cam.lat; b.lon = G.cam.lon; b.dist = G.cam.dist; b.foco.copy(G.foco); b.escala = G.trocasDeEscala;
+    }
+  } catch (e) {
+    G.errosSeguidos = (G.errosSeguidos || 0) + 1;
+    if (G.errosSeguidos === 1) console.error('Globo: erro no quadro', e);
+    if (G.errosSeguidos === ERROS_DO_LACO.camera) recuperarNavegacao('camera');
+    else if (G.errosSeguidos === ERROS_DO_LACO.escala) recuperarNavegacao('escala');
+    else if (G.errosSeguidos === ERROS_DO_LACO.terra) recuperarNavegacao('terra');
+  }
+}
+
+/**
+ * Devolve a navegação a um estado bom. 'camera': para animações e inércia e repõe a última posição válida da
+ * câmera; 'escala': além disso sai da navegação livre e da cena das galáxias; 'terra': volta para a Terra.
+ */
+function recuperarNavegacao(degrau) {
+  const c = G.cam, b = G.camBoa;
+  G.animCam = null; G.animFoco = null; G.seguir = null; c.vLat = c.vLon = 0; G.alemDoLimite = 0;
+  const mesmaEscala = b && b.escala === G.trocasDeEscala;
+  if (!finito(c.lat)) c.lat = mesmaEscala ? b.lat : 0;
+  if (!finito(c.lon)) c.lon = mesmaEscala ? b.lon : 0;
+  if (!finito(c.dist) || c.dist <= 0) c.dist = mesmaEscala ? b.dist : G.galaxia ? G.galaxia.limitesDistancia()[1] / 2 : G.sistema ? distanciaVisaoGeral() : DIST.inicial;
+  if (!finito(G.foco.x, G.foco.y, G.foco.z)) { if (mesmaEscala) G.foco.copy(b.foco); else G.foco.set(0, 0, 0); G.focoAlvo = null; G.focoTerra = null; }
+  if (degrau === 'camera') return;
+  if (G.livre) navegacaoLivre(false);
+  if (G.galaxia) fecharGalaxia();
+  if (degrau === 'terra') { irParaEscala('terra'); mostrarAviso('A navegação foi reiniciada.', false); }
+}
+
+/** Um quadro: move a câmera, atualiza o que depende dela e desenha. */
+function quadro(agora) {
   const dt = Math.min(100, agora - G.ultimoQuadro); G.ultimoQuadro = agora;
   if (G.desenhou && G.desenhouAntes) medirQualidade(dt); // só entre dois quadros desenhados de fato
   G.desenhouAntes = G.desenhou;
@@ -1956,6 +2037,7 @@ function laco(agora) {
       const amort = Math.pow(0.92, dt / 16); c.vLon *= amort; c.vLat *= amort;
     }
   }
+  if (!G.animCam && Math.abs(c.lon) > 540) c.lon = ((c.lon + 180) % 360 + 360) % 360 - 180; // depois de muitas voltas
   if (G.quadro % 30 === 0 && !G.sistema) atualizarAstros();
   if (G.quadro % 4 === 0) posicionarCidades();
   if (G.quadro % 4 === 2 && !G.sistema) atualizarGrade();

@@ -1317,3 +1317,27 @@ câmera dedicada e filtros de banda estreita, da cidade.
 
 Testes novos em `test/observacao.test.mjs` (28 no total). Não testado em iPhone real nem com uma montagem de verdade.
 
+### 12.s Navegação que não trava em uso prolongado (1.19.1)
+
+Relato de 08/12/2026 (iPhone): depois de muito zoom e giro, a cena parou e nada mais respondia. Não foi possível
+reproduzir fora do aparelho; a revisão do código achou quatro pontos frágeis, todos corrigidos em `js/globo.js`:
+
+- **Toque esquecido.** O iOS pode encerrar um toque sem `pointerup` nem `pointercancel`. O toque ficava na lista
+  `ponteiros` e todo gesto seguinte era lido como pinça, sem toque simples. Agora o toque primário começa de uma
+  lista vazia, toques parados há mais de 4 s são descartados, `lostpointercapture` solta o toque e a lista é limpa
+  quando a página perde o foco.
+- **Trocas de escala repetidas.** Durante a pinça, `seguirAfastando` chamava `abrirGalaxia` de novo a cada 250 ms
+  enquanto a primeira chamada ainda preparava a cena; a segunda gravava `camAntesGalaxia` já em quiloparsecs e a
+  volta ao sistema solar caía numa distância errada. `abrirGalaxia` e a entrada no sistema solar pela Terra agora
+  aceitam um pedido por vez (`G.abrindoGalaxia`, `G.entrandoNoSistema`) e desistem se o usuário mudou de escala.
+- **Laço protegido.** `laco` agenda o próximo quadro e roda `quadro` dentro de `try`. Câmera ou foco com número
+  inválido, ou erro repetido, chamam `recuperarNavegacao` em degraus (`ERROS_DO_LACO`): repõe a última câmera
+  válida (`G.camBoa`), depois sai da navegação livre e das galáxias, por fim volta para a Terra. `definirDist`
+  ignora distância inválida e a longitude é normalizada depois de muitas voltas.
+- **3D descartado pelo aparelho.** Se o contexto WebGL perdido não volta em 6 s (`CONTEXTO_PERDIDO_MS`), a página
+  recarrega e reabre o Universo (`globo:reabrir` em `sessionStorage`), uma vez por sessão.
+
+Testado com falhas provocadas (câmera com NaN, erro em todo quadro, toque fantasma, giro de 123 mil graus) e com
+navegação contínua por roda e por pinça sintética. Não confirmado no iPhone: a causa exata do travamento relatado
+continua uma hipótese.
+
