@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-06T18:54:32.227Z",
+ "geradoEm": "2026-12-08T00:30:32.203Z",
  "estacao": {
   "id": "A884",
   "nome": "Campo Bom",
@@ -29,33 +29,33 @@
  "cobertura": {
   "ecmwf_ifs": {
    "ini": "2022-01-01",
-   "fim": "2026-12-05",
-   "dias": 1800
+   "fim": "2026-12-06",
+   "dias": 1801
   },
   "ecmwf_aifs025_single": {
    "ini": "2025-02-18",
-   "fim": "2026-12-05",
-   "dias": 656
+   "fim": "2026-12-06",
+   "dias": 657
   },
   "ukmo_global_deterministic_10km": {
    "ini": "2022-03-01",
-   "fim": "2026-12-05",
-   "dias": 1741
+   "fim": "2026-12-06",
+   "dias": 1742
   },
   "ecmwf_ifs025": {
    "ini": "2024-02-04",
-   "fim": "2026-12-05",
-   "dias": 1036
+   "fim": "2026-12-06",
+   "dias": 1037
   },
   "ncep_gfs_seamless": {
    "ini": "2021-03-24",
-   "fim": "2026-12-05",
-   "dias": 2083
+   "fim": "2026-12-06",
+   "dias": 2084
   },
   "dwd_icon_global": {
    "ini": "2022-11-17",
-   "fim": "2026-12-05",
-   "dias": 1480
+   "fim": "2026-12-06",
+   "dias": 1481
   }
  },
  "pesos": {
@@ -409,8 +409,8 @@
    },
    "periodo": {
     "ini": "2021-03-01",
-    "fim": "2026-12-05",
-    "diasComMedicao": 2106
+    "fim": "2026-12-06",
+    "diasComMedicao": 2107
    },
    "fontes": {
     "medicoes": "METAR SBCO Canoas, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
@@ -443,7 +443,7 @@
       "n": 397,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.67,
+      "maeTmax": 1.68,
       "maeRajada": null
      },
      "5": {
@@ -525,7 +525,7 @@
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.9,
-      "maeRajada": 21.86
+      "maeRajada": 21.83
      }
     }
    }
@@ -540,8 +540,8 @@
    },
    "periodo": {
     "ini": "2021-03-01",
-    "fim": "2026-12-05",
-    "diasComMedicao": 1949
+    "fim": "2026-12-06",
+    "diasComMedicao": 1950
    },
    "fontes": {
     "medicoes": "METAR SBPA Porto Alegre aeroporto, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
@@ -560,28 +560,28 @@
       "n": 386,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.32,
+      "maeTmax": 1.34,
       "maeRajada": null
      },
      "3": {
       "n": 380,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.47,
+      "maeTmax": 1.48,
       "maeRajada": null
      },
      "4": {
       "n": 398,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.59,
+      "maeTmax": 1.61,
       "maeRajada": null
      },
      "5": {
       "n": 376,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.71,
+      "maeTmax": 1.73,
       "maeRajada": null
      }
     },
@@ -597,7 +597,7 @@
       "n": 623,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.32,
+      "maeTmax": 1.33,
       "maeRajada": null
      },
      "3": {
@@ -611,7 +611,7 @@
       "n": 607,
       "acertoChuva": null,
       "maeChuva": null,
-      "maeTmax": 1.45,
+      "maeTmax": 1.46,
       "maeRajada": null
      },
      "5": {
@@ -628,7 +628,7 @@
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.18,
-      "maeRajada": 12.74
+      "maeRajada": 12.73
      },
      "2": {
       "n": 648,
@@ -642,21 +642,21 @@
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.43,
-      "maeRajada": 12.79
+      "maeRajada": 12.8
      },
      "4": {
       "n": 568,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.56,
-      "maeRajada": 13.15
+      "maeRajada": 13.14
      },
      "5": {
       "n": 570,
       "acertoChuva": null,
       "maeChuva": null,
       "maeTmax": 1.84,
-      "maeRajada": 13
+      "maeRajada": 12.99
      }
     }
    }
