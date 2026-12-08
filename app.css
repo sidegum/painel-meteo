@@ -747,10 +747,32 @@ button.globo-rotulo { cursor: pointer; }
 .obs-corpo { flex: 1; min-height: 0; display: flex; }
 .obs-col { flex: 1; min-width: 0; overflow-y: auto; padding: 12px 12px calc(20px + var(--safe-b)); display: none; overscroll-behavior: contain; }
 .obs[data-aba="noite"] .obs-noite, .obs[data-aba="alvos"] .obs-alvos, .obs[data-aba="palco"] .obs-palco { display: block; }
-.obs-filtro-vermelho { display: none; position: absolute; inset: 0; background: #f00; mix-blend-mode: multiply; pointer-events: none; z-index: 5; }
-.obs.vermelho .obs-filtro-vermelho { display: block; }
 .obs-frase { margin: 0 0 4px; font-size: 17px; font-weight: 650; line-height: 1.35; }
 .obs-sub { margin: 0 0 8px; font-size: 13.5px; color: var(--o-fraco); }
+/* Luz vermelha sutil: escurece um pouco e puxa para o vermelho, sem apagar as outras cores (fotos e cartas seguem legíveis) */
+.obs-filtro-vermelho { display: none; position: absolute; inset: 0; background: #ff8a70; mix-blend-mode: multiply; opacity: .8; pointer-events: none; z-index: 5; }
+.obs.vermelho .obs-filtro-vermelho { display: block; }
+.obs-botao-vermelho { flex: none; width: 38px; min-width: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.obs-botao-vermelho::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #c8463c; opacity: .55; }
+.obs-botao-vermelho[aria-pressed="true"]::before { opacity: 1; box-shadow: 0 0 8px #e0554a; }
+.obs-copiar { margin-left: 6px; padding: 2px 9px; border: 1px solid var(--o-linha); border-radius: 999px; background: none; color: var(--o-azul); font: inherit; font-size: 12px; cursor: pointer; }
+.obs-sessoes { display: grid; gap: 4px; }
+.obs-sessao { display: grid; grid-template-columns: 78px minmax(40px, 1fr) auto; align-items: center; column-gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.obs-sessao small { grid-column: 3; justify-self: end; color: var(--o-fraco); font-size: 11.5px; }
+.obs-sessao-barra { position: relative; height: 8px; border-radius: 4px; background: rgba(255,255,255,.06); overflow: hidden; grid-row: span 2; }
+.obs-sessao-barra i, .obs-sessao-barra b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.obs-sessao-barra i { background: rgba(232,236,242,.38); } .obs-sessao-barra b { background: var(--o-ouro); }
+.obs-sessao > span:first-child { grid-row: span 2; color: var(--o-texto); font-weight: 600; }
+.obs-epoca { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 96px; }
+.obs-epoca span { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; min-width: 0; }
+.obs-epoca i { display: block; min-height: 1px; border-radius: 3px 3px 0 0; background: rgba(232,236,242,.38); }
+.obs-epoca .pico i { background: var(--o-ouro); }
+.obs-epoca small { margin-top: 3px; text-align: center; font-size: 11px; color: var(--o-fraco); }
+@media (min-width: 1900px) {
+  .obs-palco > .obs-ficha { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  .obs-palco > .obs-nota { max-width: none; }
+  .obs-sessao { font-size: 14px; } .obs-epoca { height: 120px; }
+}
 /* Fotografia real de um objeto de céu profundo (ficha do Observatório e cartão do Globo) */
 .foto-ceu { margin: 10px 0 4px; }
 .foto-ceu-img { display: block; width: 100%; height: auto; max-height: 40vh; object-fit: contain; border-radius: 10px; background: #000; }
@@ -1044,13 +1066,11 @@ button.globo-rotulo { cursor: pointer; }
 /* ---------- Globo: tela de carregamento (barra de progresso real, da Terra à borda do universo) ---------- */
 .globo-carga { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 42%, #0d1424 0%, #04060b 62%); transition: opacity .6s ease; }
 .globo-carga.saindo { opacity: 0; pointer-events: none; }
-.carga-caixa { width: min(460px, 100%); text-align: center; }
-.carga-titulo { margin: 0 0 6px; font-size: 22px; font-weight: 720; font-stretch: 108%; color: #f3f5f8; }
-.carga-etapa { margin: 0 0 18px; min-height: 2.7em; font-size: 14px; line-height: 1.35; color: #aab6c6; }
+.carga-caixa { width: min(320px, 100%); text-align: center; }
+.carga-titulo { margin: 0 0 16px; font-size: 22px; font-weight: 720; font-stretch: 108%; color: #f3f5f8; }
 .carga-linha { display: flex; align-items: center; gap: 12px; }
 .carga-barra { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
 .carga-cheio { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #7fa6e8, #ffd166); transition: width .35s ease; }
-.carga-numero { flex: none; width: 3.2em; text-align: right; font-size: 13px; font-weight: 640; font-variant-numeric: tabular-nums; color: #dfe4ea; }
 .carga-entrar { margin-top: 22px; min-height: 40px; padding: 0 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,.3); background: none; color: #eceef0; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .carga-entrar[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .globo-carga, .carga-cheio { transition: none; } }

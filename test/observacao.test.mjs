@@ -249,3 +249,28 @@ test('formatos de coordenadas', () => {
   assert.equal(O.formatoGraus(22.0167), '+22° 01′ 00″');
   assert.match(O.formatoAnguloHorario(-2.25), /^2h 15min a leste/);
 });
+
+test('noitesDoAlvo: M 42 em dezembro tem horas úteis e nunca mais tempo sem Lua do que no total', () => {
+  const obs = new A.Observer(-29.68, -51.05, 0), m42 = { ra: 83.82, dec: -5.39 };
+  const noites = O.noitesDoAlvo(m42, obs, Date.UTC(2026, 11, 8, 15), 10);
+  assert.equal(noites.length, 10);
+  for (const n of noites) { assert.ok(n.minutos > 240 && n.minutos < 480, `minutos ${n.minutos}`); assert.ok(n.minutosSemLua <= n.minutos + 1e-6 && n.minutosSemLua >= 0); }
+  // Lua nova em 9/12/2026: perto dela a noite inteira fica sem Lua; a soma varia ao longo de dez noites
+  assert.ok(Math.max(...noites.map((n) => n.minutosSemLua)) > 240);
+});
+
+test('epocaDoAlvo: M 42 rende mais no verão do sul e Antares (dec −26°) no inverno', () => {
+  const obs = new A.Observer(-29.68, -51.05, 0), ref = Date.UTC(2026, 0, 1, 15);
+  const mes = (alvo) => new Date(O.epocaDoAlvo(alvo, obs, ref).melhor.ms).getUTCMonth();
+  assert.ok([10, 11, 0, 1].includes(mes({ ra: 83.82, dec: -5.39 })));
+  assert.ok([4, 5, 6, 7].includes(mes({ ra: 247.35, dec: -26.43 })));
+  // um alvo que nunca chega a 30° (dec +55° visto de −29,7°: culmina a 5°) não tem época
+  assert.equal(O.epocaDoAlvo({ ra: 100, dec: 55 }, obs, ref).melhor.minutos, 0);
+});
+
+test('mosaico: painéis com 20% de sobreposição, escolhendo o quadro em pé quando rende menos painéis', () => {
+  assert.deepEqual(O.mosaico({ maior: 30, menor: 20 }, { largura: 1, altura: 0.7 }), { colunas: 1, linhas: 1, paineis: 1, emPe: false });
+  // alvo de 180' x 60' com quadro de 1,0° x 0,7°: deitado 4 x 2 = 8; em pé 6 x 1 = 6
+  assert.deepEqual(O.mosaico({ maior: 180, menor: 60 }, { largura: 1, altura: 0.7 }), { colunas: 6, linhas: 1, paineis: 6, emPe: true });
+  assert.equal(O.mosaico({ maior: 120, menor: 120 }, { largura: 1, altura: 1 }, 0).paineis, 4);
+});
