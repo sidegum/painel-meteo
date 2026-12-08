@@ -19,7 +19,7 @@ import { criarFaixa } from './faixa.js';
 import { desenharCeu } from './fundo-ceu.js';
 import { criarGrafico, limparGraficos, noitesDe, dataNoFuso } from './graficos.js';
 
-const VERSAO = '1.19.0';
+const VERSAO = '1.19.1';
 const $ = (s) => document.querySelector(s);
 
 const estado = {
@@ -3113,4 +3113,6 @@ function configurarRodape() {
 
 // expõe só para testes automatizados
 window.__painel = { estado, REGRAS, irPara, renderTudo };
+// O Universo recarrega a página quando o aparelho descarta o 3D e não devolve (globo.js, webglcontextlost): volta para ele.
+try { if (sessionStorage.getItem('globo:reabrir') === '1') { sessionStorage.removeItem('globo:reabrir'); irPara('globo'); } } catch { /* sem armazenamento de sessão */ }
 void bus; void classeRajada; void MODELOS_ENSEMBLE;
