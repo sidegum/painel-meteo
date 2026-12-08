@@ -11,6 +11,7 @@ import * as CORPOS_EXTRA from './globo-corpos.js';
 import * as A from '../vendor/astronomy/astronomy.min.js';
 import { TIPOS_OBJETO } from './globo-estrelas.js';
 import { fisicaEstelar } from './globo-estrela-perto.js';
+import { lugarDaFoto } from './globo-fotos.js';
 import { abrirObservatorio } from './globo-observar.js';
 
 /** Número em pt-BR com separador de milhar a partir de 10.000 (regra do CLDR para o português). */
@@ -253,7 +254,7 @@ export function cartaoObjeto(ob, estadoApp, t = Date.now()) {
     frase: `${tipo}${ob.distAnosLuz ? ` a ${anosLuzTexto(ob.distAnosLuz)}` : ''}; ${onde}.`,
     numeros: `Constelação de ${C.CONSTELACOES[sigla] || sigla}${Number.isFinite(ob.mag) ? ` · magnitude ${num(ob.mag, 1)}` : ''}`,
     fonte: `${messier ? 'Catálogo de Messier' : ob.nome ? 'Catálogos NGC/IC' : 'OpenNGC'} · ${hora(t, off)} · visto de ${local.nome}`,
-    detalhes: () => mostrarInfo(titulo, el('table', { class: 'tabela-detalhe' }, el('tbody', {}, ...linhas)),
+    detalhes: () => mostrarInfo(titulo, lugarDaFoto(ob.id, titulo), el('table', { class: 'tabela-detalhe' }, el('tbody', {}, ...linhas)),
       el('p', { class: 'nota', text: `Posição e tamanho do catálogo de Messier (via d3-celestial) e do OpenNGC (NGC e IC); distâncias publicadas, arredondadas, ou, nas galáxias do OpenNGC, pelo desvio para o vermelho com H0 = 70 km/s/Mpc. No mapa 3D os objetos de céu profundo ficam no fundo do céu. Horários no fuso do local, vistos de ${local.nome}.` })),
   };
 }

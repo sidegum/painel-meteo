@@ -8,6 +8,7 @@ import { el, fmt, prefs, mostrarInfo } from './ui.js';
 import * as C from './ceu.js';
 import * as O from './observacao.js';
 import { TIPOS_OBJETO } from './globo-estrelas.js';
+import { lugarDaFoto } from './globo-fotos.js';
 
 // ------------------------------------------------------------------ 1. equipamento e preferências
 
@@ -625,7 +626,7 @@ function abrirAlvo(alvo, trocarAba = true) {
     el('button', { type: 'button', role: 'radio', 'aria-checked': String(S.campoBusca === c), text: `${c}°`, onclick: () => { S.campoBusca = c; for (const b of D.campos.children) b.setAttribute('aria-checked', String(b.textContent === `${c}°`)); desenharCartaDeBusca(); } })));
   D.instante = el('div', { class: 'obs-instante' });
   D.extra = el('div', {});
-  D.palco.replaceChildren(cab,
+  D.palco.replaceChildren(cab, lugarDaFoto(alvo.ob?.id, alvo.nome),
     el('h4', { class: 'obs-h', text: 'Para onde apontar agora' }), D.agora,
     el('h4', { class: 'obs-h', text: 'Altura ao longo da noite' }), D.curva, blocoPlano(alvo, plano),
     el('h4', { class: 'obs-h', text: 'Carta de busca' }), el('div', { class: 'obs-tempo-linha' }, D.horaAlvo, D.faixaAlvo, D.campos), D.cartaBusca, D.instante,

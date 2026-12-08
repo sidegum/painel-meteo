@@ -19,7 +19,7 @@ import { criarFaixa } from './faixa.js';
 import { desenharCeu } from './fundo-ceu.js';
 import { criarGrafico, limparGraficos, noitesDe, dataNoFuso } from './graficos.js';
 
-const VERSAO = '1.17.0';
+const VERSAO = '1.18.0';
 const $ = (s) => document.querySelector(s);
 
 const estado = {
@@ -2955,7 +2955,7 @@ function abrirOuFecharGlobo(aba) {
   if (aba === 'globo') {
     const alvo = $('#globo-conteudo');
     if (!globo) {
-      globo = import('./globo.js').catch((e) => { globo = null; alvo.replaceChildren(el('p', { class: 'nota', text: `O globo não carregou (${e?.message || 'falha de rede'}). Toque em Globo de novo para tentar outra vez.` })); return null; });
+      globo = import('./globo.js').catch((e) => { globo = null; alvo.replaceChildren(el('p', { class: 'nota', text: `O globo não carregou (${e?.message || 'falha de rede'}). Toque em Universo de novo para tentar outra vez.` })); return null; });
     }
     globo.then((m) => { if (m && estado.aba === 'globo') m.abrirGlobo(alvo, estado); });
   } else if (globo) globo.then((m) => m?.fecharGlobo());
