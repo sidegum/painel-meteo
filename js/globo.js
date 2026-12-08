@@ -1838,7 +1838,7 @@ function detalhesPonto(lat, lon, gfs, om, cic) {
 
 function mostrarAjuda() {
   const m = G.manifest;
-  mostrarInfo('Globo',
+  mostrarInfo('Universo',
     el('p', { text: 'Arraste para girar, pince ou use a roda para aproximar, toque duas vezes para chegar perto. Escalas (a régua à esquerda no computador, o nome do lugar no alto no celular) levam da Terra à borda do universo observável; Camadas escolhe o que aparece em cada uma. O botão “Agora” embaixo abre a linha do tempo da previsão. Toque num ponto da Terra para ver o tempo lá; toque no Sol, na Lua, num satélite, num planeta ou numa sonda para ver o que é, onde está e quando dá para ver daqui.' }),
     el('ul', {},
       el('li', {}, 'O Globo abre com a Terra limpa e toda iluminada. Nuvens, vento, chuva, temperatura e pressão ficam nos botões do alto; o dia e a noite, no botão de meia-lua.'),
