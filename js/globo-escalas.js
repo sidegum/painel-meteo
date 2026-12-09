@@ -31,7 +31,7 @@ export const TODAS = [...BASE, ...GALAXIA];
  * juntas, a da galáxia aparecendo aos poucos; depois de `fim` fica só a da galáxia. `vizinhas` é de onde o lugar passa a
  * se chamar "Vizinhança do Sol" (1 parsec).
  */
-export const PONTE = { vizinhas: 0.001, inicio: 0.06, fim: 1.2 };
+export const PONTE = { vizinhas: 0.001, inicio: 0.06, fim: 1.2, ceuInicio: 0.8, ceuFim: 5 };
 const LARGO = matchMedia('(min-width: 1100px) and (pointer: fine)');
 
 const S = { G: null, dom: null, atual: null, ir: null };

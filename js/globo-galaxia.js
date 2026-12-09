@@ -696,6 +696,19 @@ export function pesoDaPonte(dist) {
   return 1 - suave(Math.log(PONTE.inicio), Math.log(PONTE.fim), Math.log(d));
 }
 
+/**
+ * Quanto do céu visto do Sol (o fundo de estrelas e a faixa da Via Láctea da cena do sistema solar) continua na tela.
+ * A poucas centenas de parsecs do Sol o céu é praticamente o mesmo: as estrelas próximas mudam de lugar, mas a faixa
+ * da Galáxia e os bilhões de estrelas distantes, não. Por isso ele fica inteiro até PONTE.ceuInicio e só então some,
+ * até PONTE.ceuFim, quando a câmera já vê o disco de fora.
+ * @param {number} dist distância da câmera ao foco, em kpc
+ */
+export function pesoDoCeu(dist) {
+  if (!GX.aberto) return 0;
+  const d = Math.max(dist, GX.foco.distanceTo(GX.sol) * 3);
+  return 1 - suave(Math.log(PONTE.ceuInicio), Math.log(PONTE.ceuFim), Math.log(d));
+}
+
 /** Foco da câmera no Sol (para o zoom contínuo de volta ao sistema solar). */
 export const focoNoSol = () => !!GX.foco && GX.foco.distanceTo(GX.sol) < 0.05;
 
@@ -747,7 +760,8 @@ export function atualizarGalaxia(agora) {
   const dSol = GX.camera.position.distanceTo(GX.sol);
   GX.uniformes.perto.value = Math.max(0, Math.min(1, (4 - dSol) / 3));
   if (GX.estrelasReais) GX.estrelasReais.visible = FG.estrelas && GX.uniformes.perto.value > 0.002; // longe do Sol somariam zero: nem são desenhadas
-  GX.disco.material.color.setScalar(1 - 0.75 * GX.uniformes.perto.value);
+  // o disco do modelo fica apagado enquanto o céu visto do Sol está inteiro e acende no mesmo trecho em que ele some
+  GX.disco.material.color.setScalar(1 - 0.75 * (1 - suave(Math.log(PONTE.ceuInicio), Math.log(PONTE.ceuFim), Math.log(Math.max(dSol, 1e-6)))));
   GX.uniformes.escalaPx.value = G.dom.canvas.clientHeight * G.pixelRatio / (2 * Math.tan(GX.camera.fov * RAD / 2));
   GX.uniformes.pr.value = G.pixelRatio;
   GX.uniformes.zoom.value = G.cam.dist;
@@ -997,8 +1011,9 @@ export function irEscala(id, ms = 3200) {
 // ------------------------------------------------------------------ imagem em alta resolução
 
 /**
- * Renderiza a vista atual em alta resolução (lado maior de até 4.096 px, ou o máximo da GPU) com os nomes, a barra de
- * escala e a fonte, e entrega um PNG (folha de compartilhar no celular, download no computador).
+ * Renderiza a vista atual em alta resolução (lado maior de até 4.096 px, ou o máximo da GPU) e entrega um PNG (folha
+ * de compartilhar no celular, download no computador). A imagem é só a cena: sem nomes, barra de escala, créditos ou
+ * controles. O que aparece nela é o que as camadas ligadas desenham.
  */
 export async function salvarImagem() {
   const { G } = GX;
@@ -1018,13 +1033,12 @@ export async function salvarImagem() {
     r.setPixelRatio(pr); r.setSize(w, h, false);
     const prAntes = G.pixelRatio; G.pixelRatio = pr;
     atualizarGalaxia(performance.now());
-    G.pos.desenhar(GX.cena, GX.camera);
+    G.desenharEscalas();
     const out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height;
     const ctx = out.getContext('2d');
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, out.width, out.height);
     ctx.drawImage(cv, 0, 0);
     G.pixelRatio = prAntes; r.setPixelRatio(pr0); r.setSize(w, h, false);
-    desenharSobreposicao(ctx, pr);
     const blob = await new Promise((ok) => out.toBlob(ok, 'image/png'));
     if (!blob) throw new Error('o navegador não gerou a imagem');
     const nome = `via-lactea-${new Date().toISOString().slice(0, 10)}.png`;
@@ -1036,41 +1050,6 @@ export async function salvarImagem() {
     G.mostrarAviso?.(`Não foi possível salvar a imagem (${e.message}).`, false);
   } finally {
     botao.disabled = false; botao.textContent = textoAntes;
-  }
-}
-
-/** Nomes visíveis, barra de escala e créditos desenhados por cima da imagem, na mesma posição da tela. */
-function desenharSobreposicao(ctx, pr) {
-  const rect = GX.G.dom.canvas.getBoundingClientRect();
-  ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-  for (const r of GX.rotulos) {
-    if (r.el.hidden) continue;
-    const b = r.el.getBoundingClientRect(), cs = getComputedStyle(r.el);
-    const x = (b.left - rect.left) * pr, y = (b.top - rect.top) * pr, w = b.width * pr, h = b.height * pr;
-    ctx.font = `${cs.fontWeight} ${parseFloat(cs.fontSize) * pr}px system-ui, -apple-system, sans-serif`;
-    if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') { ctx.fillStyle = cs.backgroundColor; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill(); }
-    ctx.fillStyle = cs.color; ctx.fillText(r.el.textContent, x + w / 2, y + h / 2);
-  }
-  const e = GX.escalaAtual;
-  const H = ctx.canvas.height, m = 16 * pr;
-  ctx.textAlign = 'left';
-  // créditos quebrados em linhas que cabem na largura, embaixo; a barra de escala fica acima deles
-  ctx.font = `${10 * pr}px system-ui, -apple-system, sans-serif`;
-  const largura = ctx.canvas.width - 2 * m, linhas = [];
-  for (const parte of ['Via Láctea: modelo de Reid et al. 2019, Wegg et al. 2015 e Bland-Hawthorn & Gerhard 2016', 'Estrelas: HYG e Gaia DR3 (ESA/Gaia/DPAC) · masers: Reid et al. 2019 · aglomerados globulares: Baumgardt & Vasiliev 2021', 'Grupo Local: McConnachie 2012 · galáxias: OpenNGC e Karachentsev et al. 2013', ...(GX.G.cam.dist > 3000 ? [UNI.notasFontes().join(' · ')] : []), `Painel Meteo · ${new Date().toLocaleDateString('pt-BR')}`]) {
-    let atual = '';
-    for (const palavra of parte.split(' ')) {
-      const tentativa = atual ? `${atual} ${palavra}` : palavra;
-      if (ctx.measureText(tentativa).width > largura && atual) { linhas.push(atual); atual = palavra; } else atual = tentativa;
-    }
-    linhas.push(atual);
-  }
-  ctx.fillStyle = 'rgba(200,210,224,.75)';
-  linhas.reverse().forEach((l, i) => ctx.fillText(l, m, H - m - i * 13 * pr));
-  const topo = H - m - (linhas.length - 1) * 13 * pr - 16 * pr;
-  if (e) {
-    ctx.fillStyle = 'rgba(230,236,244,.9)'; ctx.fillRect(m, topo, e.px * pr, 2 * pr);
-    ctx.font = `600 ${12 * pr}px system-ui, -apple-system, sans-serif`; ctx.fillText(textoAnosLuz(e.valor), m, topo - 12 * pr);
   }
 }
 
