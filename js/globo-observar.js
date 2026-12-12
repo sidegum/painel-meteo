@@ -723,6 +723,18 @@ function graficoDeAltura(plano, n) {
   return svg;
 }
 
+/**
+ * Quanto da janela útil fica de cada lado do meridiano, para quem fotografa em montagem equatorial planejar a virada
+ * (ou escolher um lado só). Vazio fora da astrofoto com montagem equatorial ou quando o meridiano cai fora da janela.
+ * @param {object} plano resultado de planoDoAlvo
+ * @returns {string} trecho para juntar à linha "Passagem pelo meridiano"
+ */
+function ladosDoMeridiano(plano) {
+  const j = plano.janela, t = plano.transito?.ms;
+  if (S.modo !== 'foto' || S.equip.montagem !== 'equatorial' || !j || !(t > j.inicio && t < j.fim)) return '';
+  return `; na janela útil, ${duracao((t - j.inicio) / 60000)} antes e ${duracao((j.fim - t) / 60000)} depois`;
+}
+
 /** Tabela do plano da noite para o alvo: janela útil, melhor instante, meridiano e Lua. */
 function blocoPlano(alvo, plano) {
   const D = S.dom, n = S.noite;
@@ -735,7 +747,7 @@ function blocoPlano(alvo, plano) {
     linha('Melhor instante', plano.melhor ? `${hm(plano.melhor.ms)}, a ${num(plano.melhor.altura, 1)}° de altura, para o ${C.rumo(plano.melhor.azimute)} (azimute ${num(plano.melhor.azimute)}°); massa de ar ${num(O.massaDeAr(plano.melhor.altura) ?? NaN, 2) ?? '–'}` : null),
     linha(`Janela útil (acima de ${plano.altMin}°, ${alvo.corpo ? 'Sol abaixo de −6°' : 'céu escuro'})`, semJanela ? `não chega a ${plano.altMin}° com o céu escuro nesta noite` : `${hm(plano.janela.inicio)} às ${hm(plano.janela.fim)} (${duracao(plano.minutos)})`),
     alvo.corpo === 'Moon' || semJanela ? null : linha('Janela útil sem Lua', plano.janelaSemLua ? `${hm(plano.janelaSemLua.inicio)} às ${hm(plano.janelaSemLua.fim)} (${duracao(plano.minutosSemLua)})` : 'nenhuma: a Lua fica no céu durante toda a janela'),
-    linha('Passagem pelo meridiano', plano.transito ? `${hm(plano.transito.ms)}, a ${num(plano.transito.altura, 1)}°${plano.transito.naNoite ? (S.equip.montagem === 'equatorial' ? ' (hora de virar a montagem equatorial alemã)' : '') : ' (fora desta noite)'}` : null),
+    linha('Passagem pelo meridiano', plano.transito ? `${hm(plano.transito.ms)}, a ${num(plano.transito.altura, 1)}°${plano.transito.naNoite ? (S.equip.montagem === 'equatorial' ? ' (hora de virar a montagem equatorial alemã)' : '') : ' (fora desta noite)'}${ladosDoMeridiano(plano)}` : null),
     l ? linha('Lua no melhor instante', l.altura <= 0 ? 'abaixo do horizonte: não atrapalha' : `a ${num(l.separacao)}° do alvo, ${num(l.fracao * 100)}% iluminada, a ${num(l.altura)}° de altura; clareia o fundo do céu em ${num(l.delta, 1)} mag/arcsec² (de ${num(l.semLua, 1)} para ${num(l.comLua, 1)})`) : null);
 }
 
@@ -761,7 +773,7 @@ function atualizarInstanteDoAlvo() {
     } else if (e.montagem === 'altaz' && a.altura > 0) {
       const r = O.rotacaoDeCampo(S.obs.latitude, a, e);
       linhas.push(linha('Rotação de campo (altazimutal)', `${num(Math.abs(r.taxa), 1)}° por hora, sentido ${r.taxa >= 0 ? 'anti-horário' : 'horário'}; pose de até ${Number.isFinite(r.poseMaxima) ? `${num(r.poseMaxima)} s` : 'qualquer duração'} para o canto do quadro andar ${O.OBS.rastroPx} pixel`));
-    } else linhas.push(linha('Acompanhamento equatorial', 'sem rotação de campo; a duração da pose depende da precisão da montagem e da guiagem'));
+    } else linhas.push(linha('Acompanhamento equatorial', `sem rotação de campo; a duração da pose depende da montagem e da guiagem. Nesta escala, 1″ de erro de acompanhamento desloca a estrela ${num(1 / o.escala, 1)} pixel`));
   } else if (e.instrumento === 'telescopio') {
     const oc = O.ocular(e.focal, e.abertura, e.ocular, e.campoOcular), o = O.optica(e);
     linhas.push(linha(`Ocular de ${num(e.ocular)} mm`, `${num(oc.aumento)}×, campo real de ${num(oc.campoReal, 2)}° (${num(oc.campoReal * 60)}′), pupila de saída de ${num(oc.pupilaDeSaida, 1)} mm`));

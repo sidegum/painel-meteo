@@ -89,7 +89,8 @@ export function criarPos(THREE, renderer) {
   const material = (frag, uniforms, extra = {}) => new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false, ...extra });
   const reduzir = material(FRAG_REDUZIR, { mapa: { value: null }, texel: { value: new THREE.Vector2() } });
   const ampliar = material(FRAG_AMPLIAR, { mapa: { value: null }, texel: { value: new THREE.Vector2() }, peso: { value: 1 } }, { blending: THREE.AdditiveBlending, transparent: true });
-  const final = material(FRAG_FINAL, { cena: { value: principal.texture }, halo: { value: niveis[0].texture }, forca: { value: 0 }, exposicao: { value: 1 }, vinheta: { value: 0 }, peso: { value: 1 }, tinta: { value: new THREE.Vector3(1, 1, 1) } }, { transparent: true });
+  const final = material(FRAG_FINAL, { cena: { value: principal.texture }, halo: { value: niveis[0].texture }, forca: { value: 0 }, exposicao: { value: 1 }, vinheta: { value: 0 }, peso: { value: 1 }, tinta: { value: new THREE.Vector3(1, 1, 1) } },
+    { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.ConstantAlphaFactor, blendAlpha: 0 });
 
   const passe = (mat, destino) => { quadro.material = mat; renderer.setRenderTarget(destino); renderer.render(palco, fixa); };
 
@@ -104,9 +105,11 @@ export function criarPos(THREE, renderer) {
 
   /**
    * Desenha a cena com halo e curva de tom, na tela. Com `peso` menor que 1, o resultado é misturado por cima do que já
-   * está na tela (a ponte entre a cena do sistema solar e a da galáxia), em vez de substituí-lo.
+   * está na tela (a ponte entre a cena do sistema solar e a da galáxia), em vez de substituí-lo: a tela fica com
+   * `peso` desta cena mais `fundo` do que já estava nela. Por padrão `fundo = 1 - peso` (troca gradual comum); com
+   * `fundo` maior, o céu que estava na tela continua inteiro enquanto esta cena entra por cima.
    */
-  function desenhar(cena, camera, peso = 1) {
+  function desenhar(cena, camera, peso = 1, fundo = 1 - peso) {
     ajustarTamanho();
     const limpar = renderer.autoClear;
     renderer.setRenderTarget(principal);
@@ -129,7 +132,7 @@ export function criarPos(THREE, renderer) {
     }
     final.uniforms.forca.value = ajustes.forca / usados; final.uniforms.exposicao.value = ajustes.exposicao; final.uniforms.vinheta.value = ajustes.vinheta;
     final.uniforms.tinta.value.fromArray(ajustes.tinta);
-    final.uniforms.peso.value = peso;
+    final.uniforms.peso.value = peso; final.blendAlpha = peso >= 1 ? 0 : Math.max(0, Math.min(1, fundo));
     renderer.setRenderTarget(null); if (peso >= 1) renderer.clear();
     passe(final, null);
     renderer.autoClear = limpar;
