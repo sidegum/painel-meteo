@@ -1,6 +1,6 @@
 # Resultado da calibração (gerado automaticamente)
 
-Gerado em 2026-12-15 08:00 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
+Gerado em 2026-12-16 04:55 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
 
 Estação: INMET A884 Campo Bom. Medições de 2021-03-01 a 2026-11-30 (2101 dias válidos).
 
@@ -10,12 +10,12 @@ Todos os números de "depois" são **fora da amostra**: cada mês foi corrigido 
 
 | Modelo | No painel | De | Até | Dias |
 |---|---|---|---|---|
-| ECMWF IFS | sim | 2022-01-01 | 2026-12-14 | 1809 |
-| ECMWF AIFS | sim | 2025-02-18 | 2026-12-14 | 665 |
-| UKMO 10 km | sim | 2022-03-01 | 2026-12-14 | 1750 |
-| ECMWF IFS 0,25° | referência | 2024-02-04 | 2026-12-14 | 1045 |
-| GFS | referência | 2021-03-24 | 2026-12-14 | 2092 |
-| ICON | referência | 2022-11-17 | 2026-12-14 | 1489 |
+| ECMWF IFS | sim | 2022-01-01 | 2026-12-15 | 1810 |
+| ECMWF AIFS | sim | 2025-02-18 | 2026-12-15 | 666 |
+| UKMO 10 km | sim | 2022-03-01 | 2026-12-15 | 1751 |
+| ECMWF IFS 0,25° | referência | 2024-02-04 | 2026-12-15 | 1046 |
+| GFS | referência | 2021-03-24 | 2026-12-15 | 2093 |
+| ICON | referência | 2022-11-17 | 2026-12-15 | 1490 |
 
 ## Temperatura exibida (ECMWF IFS): erro médio em °C
 
@@ -223,13 +223,13 @@ Antecedências de 1 a 5 dias somadas. Usada quando o acerto sim/não sobe pelo m
 | UKMO 10 km | 3 | 78% | 4,2 | 1,7 | 27,1 | 677 |
 | UKMO 10 km | 5 | 74% | 4,8 | 2,1 | 23,3 | 672 |
 
-## Canoas (SBCO), sem correção: 2115 dias de 2021-03-01 a 2026-12-14
+## Canoas (SBCO), sem correção: 2116 dias de 2021-03-01 a 2026-12-15
 
 | Modelo | Antecedência | Acerto sim/não | Erro chuva (mm) | Erro máxima (°C) | Erro rajada (km/h) | Dias |
 |---|---|---|---|---|---|---|
 | ECMWF IFS | 1 | – | – | 1,3 | – | 385 |
 | ECMWF IFS | 3 | – | – | 1,5 | – | 381 |
-| ECMWF IFS | 5 | – | – | 1,8 | – | 377 |
+| ECMWF IFS | 5 | – | – | 1,9 | – | 377 |
 | ECMWF AIFS | 1 | – | – | 1,3 | – | 625 |
 | ECMWF AIFS | 3 | – | – | 1,4 | – | 623 |
 | ECMWF AIFS | 5 | – | – | 1,7 | – | 607 |
@@ -237,7 +237,7 @@ Antecedências de 1 a 5 dias somadas. Usada quando o acerto sim/não sobe pelo m
 | UKMO 10 km | 3 | – | – | 1,5 | 25,4 | 661 |
 | UKMO 10 km | 5 | – | – | 1,9 | 21,9 | 655 |
 
-## Porto Alegre aeroporto (SBPA), sem correção: 1958 dias de 2021-03-01 a 2026-12-14
+## Porto Alegre aeroporto (SBPA), sem correção: 1959 dias de 2021-03-01 a 2026-12-15
 
 | Modelo | Antecedência | Acerto sim/não | Erro chuva (mm) | Erro máxima (°C) | Erro rajada (km/h) | Dias |
 |---|---|---|---|---|---|---|
@@ -247,9 +247,9 @@ Antecedências de 1 a 5 dias somadas. Usada quando o acerto sim/não sobe pelo m
 | ECMWF AIFS | 1 | – | – | 1,3 | – | 626 |
 | ECMWF AIFS | 3 | – | – | 1,3 | – | 624 |
 | ECMWF AIFS | 5 | – | – | 1,6 | – | 608 |
-| UKMO 10 km | 1 | – | – | 1,2 | 12,8 | 575 |
+| UKMO 10 km | 1 | – | – | 1,2 | 12,9 | 575 |
 | UKMO 10 km | 3 | – | – | 1,4 | 12,9 | 577 |
-| UKMO 10 km | 5 | – | – | 1,8 | 13,1 | 572 |
+| UKMO 10 km | 5 | – | – | 1,9 | 13,1 | 572 |
 
 ## Pesos dos modelos do painel (651 dias comuns)
 
