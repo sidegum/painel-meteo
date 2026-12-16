@@ -1,6 +1,6 @@
 # Resultado da calibração (gerado automaticamente)
 
-Gerado em 2026-12-16 04:55 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
+Gerado em 2026-12-16 20:05 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
 
 Estação: INMET A884 Campo Bom. Medições de 2021-03-01 a 2026-11-30 (2101 dias válidos).
 
@@ -23,7 +23,7 @@ Todos os números de "depois" são **fora da amostra**: cada mês foi corrigido 
 |---|---|---|---|---|---|
 | 1 dia(s) | 2,0 | 1,3 | 0,9 | 0,9 | 394 |
 | 2 dia(s) | 2,0 | 1,4 | 1,0 | 1,0 | 397 |
-| 3 dia(s) | 2,2 | 1,6 | 1,0 | 1,0 | 392 |
+| 3 dia(s) | 2,1 | 1,6 | 1,0 | 1,0 | 392 |
 | 4 dia(s) | 2,3 | 1,7 | 1,1 | 1,1 | 411 |
 | 5 dia(s) | 2,5 | 1,9 | 1,4 | 1,4 | 390 |
 
@@ -34,9 +34,9 @@ Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da má
 | Antecedência | Dias | Por hora: bruta / diária / horária | Tarde: bruta / diária / horária | Máxima: bruta / diária / horária | Mínima: bruta / diária / horária | Em uso |
 |---|---|---|---|---|---|---|
 | curto prazo | 1671 | 1,2 / – / 1,2 | 1,6 / – / 1,4 | 2,0 / – / 1,2 | 0,8 / – / 0,8 | base |
-| 1 dia(s) | 394 | 1,4 / 1,4 / 1,3 | 1,8 / 1,6 / 1,5 | 2,0 / 1,3 / 1,3 | 0,9 / 0,9 / 0,9 | sim |
-| 2 dia(s) | 393 | 1,5 / 1,4 / 1,3 | 1,9 / 1,7 / 1,6 | 2,0 / 1,4 / 1,4 | 1,0 / 1,0 / 1,0 | sim |
-| 3 dia(s) | 392 | 1,6 / 1,5 / 1,4 | 2,0 / 1,8 / 1,8 | 2,2 / 1,6 / 1,6 | 1,0 / 1,0 / 1,0 | sim |
+| 1 dia(s) | 394 | 1,4 / 1,4 / 1,3 | 1,8 / 1,6 / 1,5 | 1,9 / 1,3 / 1,3 | 0,9 / 0,9 / 0,9 | sim |
+| 2 dia(s) | 393 | 1,5 / 1,4 / 1,4 | 1,9 / 1,7 / 1,6 | 2,0 / 1,4 / 1,4 | 1,0 / 1,0 / 1,0 | sim |
+| 3 dia(s) | 392 | 1,6 / 1,5 / 1,4 | 2,0 / 1,8 / 1,8 | 2,1 / 1,6 / 1,6 | 1,0 / 1,0 / 1,1 | sim |
 | 4 dia(s) | 409 | 1,7 / 1,6 / 1,5 | 2,2 / 2,0 / 1,9 | 2,3 / 1,7 / 1,7 | 1,1 / 1,1 / 1,1 | sim |
 | 5 dia(s) | 390 | 1,9 / 1,8 / 1,7 | 2,4 / 2,2 / 2,1 | 2,5 / 1,9 / 1,9 | 1,4 / 1,4 / 1,4 | sim |
 
@@ -45,7 +45,7 @@ Viés por hora na véspera (previsto − medido, °C; negativo = o modelo prevê
 | Estação | 0 h | 3 h | 6 h | 9 h | 12 h | 14 h | 15 h | 16 h | 18 h | 21 h |
 |---|---|---|---|---|---|---|---|---|---|---|
 | verao | -0,8 | -0,7 | -0,3 | 0,2 | -0,3 | -1,0 | -1,8 | -1,9 | -1,9 | -1,0 |
-| outono | -0,6 | -0,6 | -0,5 | 0,2 | -0,4 | -0,9 | -1,2 | -1,5 | -1,2 | -0,5 |
+| outono | -0,5 | -0,6 | -0,5 | 0,3 | -0,3 | -0,8 | -1,1 | -1,4 | -1,1 | -0,4 |
 | inverno | -0,4 | -0,2 | -0,5 | -0,2 | -0,1 | -0,1 | -0,2 | -0,1 | -0,3 | -0,2 |
 | primavera | -0,8 | -0,6 | -0,5 | -0,2 | 0,1 | -0,5 | -0,8 | -1,1 | -1,5 | -0,9 |
 
@@ -99,7 +99,7 @@ Fórmula, igual na previsão e na medição: NWS: índice de calor (Rothfusz/WPC
 
 | Modelo | Dias | Por hora: bruta → corrigida | Tarde | Sensação máxima do dia | Sensação mínima do dia | Viés da máxima (corrigida) |
 |---|---|---|---|---|---|---|
-| ECMWF IFS | 381 | 1,7 → 1,4 | 2,5 → 1,9 | 2,6 → 1,8 | 1,1 → 1,0 | 0,3 |
+| ECMWF IFS | 381 | 1,7 → 1,4 | 2,4 → 1,9 | 2,6 → 1,8 | 1,1 → 1,0 | 0,3 |
 | ECMWF AIFS | 525 | 1,7 → 1,6 | 2,2 → 1,9 | 2,6 → 1,5 | 1,0 → 1,0 | 0,3 |
 | UKMO 10 km | 407 | 1,7 → 1,5 | 2,5 → 2,0 | 2,8 → 1,8 | 1,1 → 1,1 | 0,1 |
 
