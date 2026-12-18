@@ -849,8 +849,9 @@ de kpc), toques e o render do laço vão para o módulo enquanto `G.galaxia` exi
   sistema solar → Via Láctea), somando o que se pediu além do limite (ln 0,35); aproximar zera a soma.
 - Nomes: os marcos da Galáxia aparecem por faixa de zoom; os objetos pontuais, quando estão na região vista (até 1,5×
   o zoom do foco ou 2,5× da câmera), por prioridade e sem sobrepor nomes nem botões.
-- `salvarImagem`: renderiza a vista com o lado maior em até 4.096 px (ou o limite da GPU), desenha nomes, escala e
-  créditos num canvas 2D e entrega PNG (folha de compartilhar no celular, download no computador).
+- `salvarImagem`: renderiza a vista com o lado maior em até 4.096 px (ou o limite da GPU) e entrega PNG
+  (folha de compartilhar no celular, download no computador). Desde a 1.20.0 a imagem é só a cena, sem nomes, barra de
+  escala, créditos ou controles, e sai igual à tela também na ponte (`desenharEscalas` em `globo.js`).
 
 Sistema solar com mais dados (1.9.8):
 - Tabela "Dados" (`montarTabela` em `globo-espaco.js`, cálculo em `efemeridesPlanetas` de `ceu.js`, testado): para
@@ -1341,3 +1342,22 @@ Testado com falhas provocadas (câmera com NaN, erro em todo quadro, toque fanta
 navegação contínua por roda e por pinça sintética. Não confirmado no iPhone: a causa exata do travamento relatado
 continua uma hipótese.
 
+### 12.r Céu contínuo na saída do sistema solar, imagem limpa e acabamento do Observatório (1.20.0)
+
+- **Céu estrelado contínuo.** Até a 1.19.1 o céu visto do Sol (estrelas do catálogo e a Via Láctea de fundo) sumia
+  junto com a cena do sistema solar, entre 0,06 e 1,2 kpc: a 0,2 kpc a tela já tinha uma fração das estrelas de
+  antes. Agora o céu tem peso próprio, `G.ceuPonte = max(G.ponte, pesoDoCeu(dist))` (`pesoDoCeu` em
+  `globo-galaxia.js`): fica inteiro até `PONTE.ceuInicio` (0,8 kpc) e some em `PONTE.ceuFim` (5 kpc), quando o
+  disco do modelo já enche a tela (medido: com o fim em 2,2 kpc sobrava um trecho escuro entre 1 e 3 kpc). O disco
+  acende no mesmo trecho. É uma escolha de continuidade visual: a mais de 1 kpc o panorama visto do Sol já não é
+  exato, mas é fundo no infinito e some antes de a câmera sair do disco. A cena da galáxia continua entrando pelo peso `1 − G.ponte`. Para os dois pesos
+  serem independentes, o passo final de `globo-pos.js` mistura com fator constante:
+  `resultado = galáxia × peso + céu × fundo` (`CustomBlending`, `SrcAlphaFactor` e `ConstantAlphaFactor`, com
+  `blendAlpha = fundo`); `desenhar(cena, camera, peso, fundo = 1 − peso)` mantém o comportamento antigo por padrão.
+  Fora da Galáxia não há estrelas de primeiro plano: o que se vê são galáxias, e isso é o correto.
+- **Imagem salva limpa.** `salvarImagem` não desenha mais nomes, barra de escala nem créditos: o PNG é só a cena.
+  O desenho passou a ser o mesmo da tela (`desenharEscalas` em `globo.js`), então a foto também sai certa na ponte.
+- **Observatório.** Na ficha do alvo, em astrofoto com montagem equatorial, a linha do meridiano diz quanto da
+  janela útil fica antes e depois da passagem (`ladosDoMeridiano`), e a linha do acompanhamento diz quantos pixels
+  vale 1″ de erro na escala da imagem (1 / escala). A ficha em duas colunas (≥ 1900 px) agora usa a largura toda:
+  a regra de 980 px do computador vinha depois e vencia a de duas colunas.
