@@ -19,7 +19,7 @@ import { criarFaixa } from './faixa.js';
 import { desenharCeu } from './fundo-ceu.js';
 import { criarGrafico, limparGraficos, noitesDe, dataNoFuso } from './graficos.js';
 
-const VERSAO = '1.19.1';
+const VERSAO = '1.20.0';
 const $ = (s) => document.querySelector(s);
 
 const estado = {

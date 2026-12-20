@@ -769,8 +769,9 @@ button.globo-rotulo { cursor: pointer; }
 .obs-epoca .pico i { background: var(--o-ouro); }
 .obs-epoca small { margin-top: 3px; text-align: center; font-size: 11px; color: var(--o-fraco); }
 @media (min-width: 1900px) {
-  .obs-palco > .obs-ficha { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
-  .obs-palco > .obs-nota { max-width: none; }
+  /* .obs na frente: precisa vencer o limite de 980 px da regra de computador, que vem depois */
+  .obs .obs-palco > .obs-ficha { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  .obs .obs-palco > .obs-nota { max-width: none; }
   .obs-sessao { font-size: 14px; } .obs-epoca { height: 120px; }
 }
 /* Fotografia real de um objeto de céu profundo (ficha do Observatório e cartão do Globo) */

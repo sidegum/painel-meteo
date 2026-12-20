@@ -244,7 +244,7 @@ const cenaDoKpc = (kpc) => DIST_ESCALA * Math.pow(kpc * 1000 * UA_PC, DIST_EXP);
 function fecharGalaxia() {
   if (!G.galaxia) return;
   G.galaxia.fecharGalaxia();
-  G.galaxia = null; G.ponte = 0; mudouEscala();
+  G.galaxia = null; G.ponte = 0; G.ceuPonte = 0; mudouEscala();
   G.dom.raiz.classList.remove('com-galaxia');
   fecharPainel();
   const a = G.camAntesGalaxia;
@@ -671,8 +671,8 @@ function posicionarCamera() {
   const c = G.cam;
   if (G.galaxia) { // escala de galáxias: cena e câmera próprias, em kpc
     G.galaxia.posicionar(c);
-    G.ponte = G.galaxia.pesoDaPonte(c.dist);
-    if (G.ponte > 0) { // na ponte, a câmera do sistema solar acompanha, na distância comprimida equivalente
+    G.ponte = G.galaxia.pesoDaPonte(c.dist); G.ceuPonte = Math.max(G.ponte, G.galaxia.pesoDoCeu(c.dist));
+    if (G.ceuPonte > 0) { // na ponte, a câmera do sistema solar acompanha, na distância comprimida equivalente
       const d = cenaDoKpc(c.dist), far = Math.max(200, d * 3 + 100);
       if (G.camera.far !== far || G.camera.near !== 0.05) { G.camera.far = far; G.camera.near = 0.05; G.camera.updateProjectionMatrix(); }
       latLonVec(c.lat, c.lon, d, G.camera.position).add(G.foco);
@@ -2046,7 +2046,7 @@ function quadro(agora) {
   if (G.quadro % 30 === 7) G.estrelas?.reduzir?.(nivelEstrelas());
   if (agora - (G.ultimaEscala || 0) > 200) { G.ultimaEscala = agora; atualizarEscalas(); } // por tempo, não por quadro: com a cena pesada, a régua não pode atrasar
   if (G.galaxia) G.galaxia.atualizarGalaxia(agora);
-  if (G.espaco && G.espacoAberto && (!G.galaxia || G.ponte > 0)) G.espaco.atualizarEspaco(agora);
+  if (G.espaco && G.espacoAberto && (!G.galaxia || G.ceuPonte > 0)) G.espaco.atualizarEspaco(agora);
   if (G.camada === 'pressao') G.terra.material.uniforms.isobaras.value = Math.max(0, Math.min(1, (2.6 - c.dist) / 0.8));
   if (!G.sistema) {
     const antes = G.regiao.estado.ativa;
@@ -2076,14 +2076,24 @@ function quadro(agora) {
   G.chaveCam = chaveCam;
   G.desenhou = G.galaxia ? G.galaxia.precisaDesenhar(agora) : G.sistema || G.espacoAberto || G.quadrosParado < 20 || G.quadro % 3 === 0; // em órbita e no sistema solar tudo se move
   if (G.galaxia) {
-    if (G.desenhou) { // na ponte, a cena do sistema solar vai por baixo e a da galáxia entra por cima, aos poucos
-      if (G.ponte > 0 && (G.pos.ativo || G.ponte > 0.5)) G.renderer.render(G.cena, G.camera);
-      G.pos.desenhar(G.galaxia.estado().cena, G.galaxia.estado().camera, 1 - G.ponte);
-    }
+    if (G.desenhou) desenharEscalas();
   }
   else if (G.desenhou) G.renderer.render(G.cena, G.camera);
   G.quadro++;
 }
+
+/**
+ * Desenha a escala de galáxias. Na ponte, a cena do sistema solar vai por baixo e a da galáxia entra por cima, aos
+ * poucos (1 - ponte); o céu visto do Sol continua inteiro até bem mais longe (ceuPonte). Também usada pelo
+ * "Salvar imagem", para a foto sair igual à tela.
+ */
+function desenharEscalas() {
+  const gx = G.galaxia.estado();
+  const comCeu = G.ceuPonte > 0 && (G.pos.ativo || G.ponte > 0.5);
+  if (comCeu) G.renderer.render(G.cena, G.camera);
+  G.pos.desenhar(gx.cena, gx.camera, comCeu ? Math.min(0.999, 1 - G.ponte) : 1, G.ceuPonte);
+}
+G.desenharEscalas = desenharEscalas;
 
 /** Fração da resolução inicial em cada nível de qualidade (0 = cheia). */
 const RESOLUCAO_POR_NIVEL = [1, 0.85, 0.72, 0.6, 0.5];
