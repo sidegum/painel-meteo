@@ -3,7 +3,7 @@ import { CONFIG } from './config.js';
 import {
   REGRAS, MODELOS, valido, mediana, minimo, maximo, quantil, partesLocais, distanciaKm, arredondaCoord, direcaoTexto,
   indicesDoDia, resumoModeloDia, membrosDia, avaliarDia, probLimites, limitesCoerentes, horasProvaveisDeChuva, fraseDoDia,
-  horizonteDivergencia, pesosModelos, palavraOcorrencia, correcaoTemperatura, consensoHorario, escolherFonte, leituraValida, ancorarTemperatura, graficoInicial, periodoDoDia, classeRajada,
+  horizonteDivergencia, pesosModelos, palavraOcorrencia, correcaoTemperatura, consensoHorario, escolherFonte, leituraValida, ancorarTemperatura, extremosComMedicao, graficoInicial, periodoDoDia, classeRajada,
   condicaoCeu, respostaChuva, variacaoSerie, classeTendenciaPressao, avaliarPressao, leituraPressao, riscoTemporal,
   calibrarPrevisao, calibrarEnsemble, calibracaoAplicavel, pesosHistoricos, viesHistorico, sensacaoTermica, pressaoVapor, sinaisGranizo,
   situacaoEnso, epocaChuvaRs, avisoProximoDeChuva, nivelPreocupacaoEnso, mesCentralTrimestre,
@@ -19,7 +19,7 @@ import { criarFaixa } from './faixa.js';
 import { desenharCeu } from './fundo-ceu.js';
 import { criarGrafico, limparGraficos, noitesDe, dataNoFuso } from './graficos.js';
 
-const VERSAO = '1.21.0';
+const VERSAO = '1.22.0';
 const $ = (s) => document.querySelector(s);
 
 const estado = {
@@ -629,6 +629,20 @@ function temperaturaMedida(idadeMaxMin, distanciaMaxKm) {
   return c && c.distancia <= distanciaMaxKm ? { valor: c.valor, ms: c.ms, fonte: c.fonte.nome } : null;
 }
 
+/**
+ * Série de temperatura da estação mais próxima (até REGRAS.ancoragem.distanciaKm), para a máxima e a mínima de
+ * hoje (extremosComMedicao). Vale mesmo com a última leitura antiga: o que a estação já registrou hoje continua
+ * sendo um piso para a máxima e um teto para a mínima.
+ * @returns {{ms:number, temperatura:number|null}[]|null}
+ */
+function leiturasDeHoje() {
+  const pt = pontoExato();
+  if (!estado.obs || !pt) return null;
+  const c = escolherFonte(fontesNormalizadas(), 'temperatura', pt.lat, pt.lon, Date.now(), 24 * 60).escolhida;
+  if (!c || c.distancia > REGRAS.ancoragem.distanciaKm) return null;
+  return estado.obs.fontes.find((f) => f.id === c.fonte.id)?.serie || null;
+}
+
 function recalibrar() {
   const bruta = estado.prevBruta;
   if (!bruta) return;
@@ -688,7 +702,12 @@ function analisarDia(data, diaIndice, desdeAgora) {
   const resumos = mods.map((m) => resumoModeloDia(p, m, usar));
   // A temperatura já vem corrigida nas séries horárias (recalibrar: histórico + aprendizado recente).
   const apr = aprendizadoLocal();
-  const resumosTodo = mods.map((m) => resumoModeloDia(p, m, idxTodo));
+  // Hoje, a máxima e a mínima de cada modelo contam o que a estação já mediu no dia (extremosComMedicao).
+  const lidas = diaIndice === 0 ? leiturasDeHoje() : null;
+  const resumosTodo = mods.map((m) => {
+    const r = resumoModeloDia(p, m, idxTodo);
+    return lidas ? { ...r, ...extremosComMedicao(p.modelos[m]?.vars.temperature_2m, p.horas, idxTodo, lidas) } : r;
+  });
   const membros = membrosDia(estado.ens, data, p.offset, inicio);
   const medAgora = diaIndice === 0 ? medicaoChuvaAgora() : null;
   const av = avaliarDia(resumos, membros, { diaIndice, acerto: acertoCtx(diaIndice), pesos, medicaoAgora: medAgora, calibracao: apr?.calibracao, chegando: diaIndice === 0 && !!chegandoAgora() });
@@ -701,7 +720,7 @@ function analisarDia(data, diaIndice, desdeAgora) {
   const r = {
     data, diaIndice, idx: usar, idxAgora, idxTodo, resumos, membros, av, horasChuva, pesosAjustados: ajustado,
     frase: fraseDoDia(av, horasChuva.janela, p.offset),
-    // mínima e máxima: ECMWF (padrão europeu), corrigido pelo aprendizado; sem ECMWF, mediana ponderada
+    // mínima e máxima: ECMWF (padrão europeu), calibrado; hoje, com o que já foi medido; sem ECMWF, mediana ponderada
     tmin: valido(resumosTodo.find((x) => x.modelo === MODELO_TEMP)?.tmin) ? resumosTodo.find((x) => x.modelo === MODELO_TEMP).tmin : mediana(resumosTodo.map((x) => x.tmin), resumosTodo.map((x) => pesos[x.modelo] ?? 1)),
     tmax: valido(resumosTodo.find((x) => x.modelo === MODELO_TEMP)?.tmax) ? resumosTodo.find((x) => x.modelo === MODELO_TEMP).tmax : mediana(resumosTodo.map((x) => x.tmax), resumosTodo.map((x) => pesos[x.modelo] ?? 1)),
     // sensação máxima do dia: maior sensação prevista hora a hora (série calibrada e ancorada, a mesma do gráfico)
@@ -712,6 +731,9 @@ function analisarDia(data, diaIndice, desdeAgora) {
     limites: limitesCoerentes(probLimites(resumos, membros), av.prob),
     modelosComDado: resumos.filter((x) => x.chuva !== null).map((x) => x.modelo),
   };
+  // Com a máxima de hoje vinda da medição, a sensação máxima prevista não pode ficar abaixo dela: no calor
+  // (a partir de 15 °C) a sensação do painel nunca é menor que a temperatura (sensacaoTermica).
+  if (lidas && valido(r.sensMax) && valido(r.tmax) && r.tmax >= 15) r.sensMax = Math.max(r.sensMax, r.tmax);
   cacheDias.set(chave, r);
   if (cacheDias.size > 60) cacheDias.delete(cacheDias.keys().next().value);
   return r;

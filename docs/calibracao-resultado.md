@@ -1,6 +1,6 @@
 # Resultado da calibração (gerado automaticamente)
 
-Gerado em 2026-12-20 15:51 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
+Gerado em 2026-12-20 21:27 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
 
 Estação: INMET A884 Campo Bom. Medições de 2021-03-01 a 2026-11-30 (2101 dias válidos).
 
@@ -29,16 +29,18 @@ Todos os números de "depois" são **fora da amostra**: cada mês foi corrigido 
 
 ## Temperatura hora a hora (ECMWF IFS): erro médio em °C
 
-Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde 2022-01-01 (1671 dias), mais o ajuste da máxima e da mínima. Tarde: 12 h a 18 h.
+Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde 2022-01-01 (1671 dias), mais o ajuste da máxima e da mínima. Tarde: 12 h a 18 h. Máxima e mínima: maior e menor leitura horária do dia. "Hoje" é o curto prazo, a tabela que o app aplica ao dia de hoje.
 
 | Antecedência | Dias | Por hora: bruta / diária / horária | Tarde: bruta / diária / horária | Máxima: bruta / diária / horária | Mínima: bruta / diária / horária | Em uso |
 |---|---|---|---|---|---|---|
-| curto prazo | 1671 | 1,2 / – / 1,2 | 1,6 / – / 1,4 | 2,0 / – / 1,2 | 0,8 / – / 0,8 | base |
-| 1 dia(s) | 394 | 1,4 / 1,4 / 1,3 | 1,8 / 1,6 / 1,5 | 1,9 / 1,3 / 1,3 | 0,9 / 0,9 / 0,9 | sim |
-| 2 dia(s) | 393 | 1,5 / 1,4 / 1,4 | 1,9 / 1,7 / 1,6 | 2,0 / 1,4 / 1,4 | 1,0 / 1,0 / 1,0 | sim |
-| 3 dia(s) | 392 | 1,6 / 1,5 / 1,4 | 2,0 / 1,8 / 1,8 | 2,1 / 1,6 / 1,6 | 1,0 / 1,0 / 1,1 | sim |
-| 4 dia(s) | 409 | 1,7 / 1,6 / 1,5 | 2,2 / 2,0 / 1,9 | 2,3 / 1,7 / 1,7 | 1,1 / 1,1 / 1,1 | sim |
-| 5 dia(s) | 390 | 1,9 / 1,8 / 1,7 | 2,4 / 2,2 / 2,1 | 2,5 / 1,9 / 1,9 | 1,4 / 1,4 / 1,4 | sim |
+| hoje | 1671 | 1,2 / – / 1,1 | 1,6 / – / 1,4 | 1,6 / – / 1,2 | 0,9 / – / 0,8 | sim |
+| 1 dia(s) | 394 | 1,4 / 1,4 / 1,2 | 1,8 / 1,6 / 1,5 | 1,6 / 1,3 / 1,3 | 1,0 / 1,0 / 0,9 | sim |
+| 2 dia(s) | 393 | 1,5 / 1,4 / 1,3 | 1,9 / 1,7 / 1,6 | 1,7 / 1,4 / 1,4 | 1,1 / 1,1 / 1,0 | sim |
+| 3 dia(s) | 392 | 1,6 / 1,5 / 1,4 | 2,0 / 1,8 / 1,8 | 1,9 / 1,6 / 1,6 | 1,1 / 1,1 / 1,1 | sim |
+| 4 dia(s) | 409 | 1,7 / 1,6 / 1,5 | 2,2 / 2,0 / 1,9 | 2,1 / 1,7 / 1,8 | 1,1 / 1,1 / 1,1 | sim |
+| 5 dia(s) | 390 | 1,9 / 1,8 / 1,7 | 2,4 / 2,2 / 2,1 | 2,2 / 1,9 / 2,0 | 1,4 / 1,4 / 1,4 | sim |
+
+Viés médio da tarde (previsto − medido, bruta → horária): hoje -0,7 → 0,3; véspera -0,8 → 0,0.
 
 Viés por hora na véspera (previsto − medido, °C; negativo = o modelo prevê frio demais):
 
@@ -51,16 +53,18 @@ Viés por hora na véspera (previsto − medido, °C; negativo = o modelo prevê
 
 ## Temperatura hora a hora (ECMWF AIFS): erro médio em °C
 
-Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde 2025-02-17 (528 dias), mais o ajuste da máxima e da mínima. Tarde: 12 h a 18 h.
+Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde 2025-02-17 (528 dias), mais o ajuste da máxima e da mínima. Tarde: 12 h a 18 h. Máxima e mínima: maior e menor leitura horária do dia. "Hoje" é o curto prazo, a tabela que o app aplica ao dia de hoje.
 
 | Antecedência | Dias | Por hora: bruta / diária / horária | Tarde: bruta / diária / horária | Máxima: bruta / diária / horária | Mínima: bruta / diária / horária | Em uso |
 |---|---|---|---|---|---|---|
-| curto prazo | 528 | 1,2 / – / 1,1 | 1,4 / – / 1,4 | 2,0 / – / 0,9 | 0,9 / – / 0,9 | base |
-| 1 dia(s) | 527 | 1,4 / 1,4 / 1,3 | 1,8 / 1,5 / 1,6 | 2,4 / 1,1 / 1,1 | 1,0 / 0,9 / 1,0 | não |
-| 2 dia(s) | 526 | 1,5 / 1,4 / 1,3 | 1,8 / 1,6 / 1,6 | 2,4 / 1,1 / 1,2 | 1,1 / 1,0 / 1,1 | não |
-| 3 dia(s) | 525 | 1,5 / 1,5 / 1,4 | 1,8 / 1,6 / 1,7 | 2,4 / 1,2 / 1,2 | 1,1 / 1,1 / 1,1 | não |
-| 4 dia(s) | 510 | 1,6 / 1,6 / 1,5 | 1,9 / 1,8 / 1,8 | 2,4 / 1,4 / 1,4 | 1,2 / 1,1 / 1,2 | sim |
-| 5 dia(s) | 509 | 1,7 / 1,7 / 1,6 | 2,1 / 1,9 / 2,0 | 2,6 / 1,6 / 1,6 | 1,3 / 1,2 / 1,3 | não |
+| hoje | 528 | 1,2 / – / 1,0 | 1,4 / – / 1,2 | 1,6 / – / 0,9 | 0,9 / – / 0,9 | não |
+| 1 dia(s) | 527 | 1,4 / 1,4 / 1,2 | 1,8 / 1,5 / 1,4 | 2,0 / 1,1 / 1,0 | 1,0 / 0,9 / 1,0 | não |
+| 2 dia(s) | 526 | 1,5 / 1,4 / 1,3 | 1,8 / 1,6 / 1,5 | 2,0 / 1,2 / 1,1 | 1,0 / 1,0 / 1,1 | não |
+| 3 dia(s) | 525 | 1,5 / 1,5 / 1,3 | 1,8 / 1,6 / 1,5 | 2,0 / 1,3 / 1,2 | 1,1 / 1,1 / 1,1 | sim |
+| 4 dia(s) | 510 | 1,6 / 1,6 / 1,4 | 1,9 / 1,8 / 1,7 | 2,0 / 1,4 / 1,4 | 1,2 / 1,1 / 1,2 | sim |
+| 5 dia(s) | 509 | 1,7 / 1,7 / 1,6 | 2,1 / 1,9 / 1,9 | 2,3 / 1,6 / 1,6 | 1,2 / 1,2 / 1,3 | não |
+
+Viés médio da tarde (previsto − medido, bruta → horária): hoje -0,8 → 0,6; véspera -1,2 → 0,6.
 
 Viés por hora na véspera (previsto − medido, °C; negativo = o modelo prevê frio demais):
 
@@ -73,16 +77,18 @@ Viés por hora na véspera (previsto − medido, °C; negativo = o modelo prevê
 
 ## Temperatura hora a hora (UKMO 10 km): erro médio em °C
 
-Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde 2022-03-01 (1612 dias), mais o ajuste da máxima e da mínima. Tarde: 12 h a 18 h.
+Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde 2022-03-01 (1612 dias), mais o ajuste da máxima e da mínima. Tarde: 12 h a 18 h. Máxima e mínima: maior e menor leitura horária do dia. "Hoje" é o curto prazo, a tabela que o app aplica ao dia de hoje.
 
 | Antecedência | Dias | Por hora: bruta / diária / horária | Tarde: bruta / diária / horária | Máxima: bruta / diária / horária | Mínima: bruta / diária / horária | Em uso |
 |---|---|---|---|---|---|---|
-| curto prazo | 1612 | 1,2 / – / 1,1 | 1,6 / – / 1,4 | 2,0 / – / 1,2 | 0,9 / – / 0,8 | base |
-| 1 dia(s) | 540 | 1,4 / 1,4 / 1,3 | 1,8 / 1,6 / 1,6 | 2,2 / 1,4 / 1,4 | 1,0 / 1,0 / 1,0 | não |
-| 2 dia(s) | 612 | 1,6 / 1,5 / 1,5 | 2,0 / 1,7 / 1,8 | 2,4 / 1,4 / 1,4 | 1,1 / 1,1 / 1,1 | sim |
-| 3 dia(s) | 587 | 1,6 / 1,6 / 1,5 | 2,1 / 1,9 / 1,9 | 2,5 / 1,6 / 1,6 | 1,1 / 1,1 / 1,1 | sim |
-| 4 dia(s) | 557 | 1,7 / 1,7 / 1,6 | 2,2 / 2,1 / 2,1 | 2,6 / 1,8 / 1,9 | 1,2 / 1,2 / 1,2 | sim |
-| 5 dia(s) | 596 | 1,9 / 1,9 / 1,9 | 2,5 / 2,4 / 2,4 | 2,8 / 2,1 / 2,1 | 1,4 / 1,4 / 1,4 | sim |
+| hoje | 1612 | 1,2 / – / 1,1 | 1,6 / – / 1,3 | 1,6 / – / 1,1 | 0,9 / – / 0,8 | sim |
+| 1 dia(s) | 540 | 1,4 / 1,4 / 1,3 | 1,8 / 1,6 / 1,6 | 1,9 / 1,4 / 1,4 | 1,1 / 1,0 / 1,0 | sim |
+| 2 dia(s) | 612 | 1,6 / 1,5 / 1,4 | 2,0 / 1,7 / 1,7 | 2,0 / 1,5 / 1,4 | 1,1 / 1,1 / 1,1 | sim |
+| 3 dia(s) | 587 | 1,6 / 1,6 / 1,5 | 2,1 / 1,9 / 1,8 | 2,1 / 1,6 / 1,6 | 1,1 / 1,1 / 1,1 | sim |
+| 4 dia(s) | 557 | 1,7 / 1,7 / 1,6 | 2,2 / 2,1 / 2,0 | 2,3 / 1,9 / 1,9 | 1,2 / 1,2 / 1,2 | sim |
+| 5 dia(s) | 596 | 1,9 / 1,9 / 1,9 | 2,5 / 2,4 / 2,3 | 2,5 / 2,1 / 2,1 | 1,4 / 1,4 / 1,4 | sim |
+
+Viés médio da tarde (previsto − medido, bruta → horária): hoje -0,8 → 0,2; véspera -0,9 → 0,2.
 
 Viés por hora na véspera (previsto − medido, °C; negativo = o modelo prevê frio demais):
 
@@ -99,9 +105,9 @@ Fórmula, igual na previsão e na medição: NWS: índice de calor (Rothfusz/WPC
 
 | Modelo | Dias | Por hora: bruta → corrigida | Tarde | Sensação máxima do dia | Sensação mínima do dia | Viés da máxima (corrigida) |
 |---|---|---|---|---|---|---|
-| ECMWF IFS | 381 | 1,7 → 1,4 | 2,4 → 1,9 | 2,6 → 1,8 | 1,1 → 1,0 | 0,3 |
+| ECMWF IFS | 381 | 1,7 → 1,4 | 2,4 → 1,9 | 2,6 → 1,8 | 1,1 → 1,0 | -0,2 |
 | ECMWF AIFS | 525 | 1,7 → 1,6 | 2,2 → 1,9 | 2,6 → 1,5 | 1,0 → 1,0 | 0,3 |
-| UKMO 10 km | 407 | 1,7 → 1,5 | 2,5 → 2,0 | 2,8 → 1,8 | 1,1 → 1,1 | 0,1 |
+| UKMO 10 km | 407 | 1,7 → 1,5 | 2,5 → 2,0 | 2,8 → 1,9 | 1,1 → 1,0 | -0,5 |
 
 Ponto de orvalho (umidade do ar), véspera, por hora:
 
@@ -127,8 +133,8 @@ Chuva: consenso dos modelos do painel já corrigidos (1 mm ou mais). Máxima e m
 
 | Período | Chuva | Máxima | Mínima | Rajada |
 |---|---|---|---|---|
-| últimos 30 dias (2026-10-31 a 2026-11-29) | 80% | 60% | 97% | 83% |
-| todo o período (2025-10-16 a 2026-11-29, 348 dias) | 85% | 78% | 94% | 79% |
+| últimos 30 dias (2026-10-31 a 2026-11-29) | 80% | 63% | 93% | 83% |
+| todo o período (2025-10-16 a 2026-11-29, 348 dias) | 85% | 80% | 94% | 79% |
 
 ## Rajada de curto prazo (Historical Forecast) e coerência entre antecedências
 

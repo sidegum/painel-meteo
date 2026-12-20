@@ -249,10 +249,11 @@ c = n / (n + meia)        n = dias (ou casos) verificados; c = 0,5 quando n = me
 
 **Onde é aplicado: uma fonte única.** `recalibrar()` (app.js) recalcula `estado.prev` e `estado.ens` a partir das séries brutas (`estado.prevBruta`, `estado.ensBruto`) sempre que chega previsão, cenários, calibração ou aprendizado. Ela chama:
 
-- `calibrarPrevisao(prev, { calib, aprendizado, refMs })`: por dia local de cada modelo, `correcaoTemperaturaDia` escolhe a correção de temperatura (hora a hora quando `calib.temperaturaHoraria` aprovou o modelo e a antecedência: viés de cada hora do dia + ajuste de máxima e mínima; senão, só máxima e mínima) e `prepararCorrecaoDia` a aplica a `temperature_2m` e à temperatura `current`; a máxima do gráfico é exatamente a máxima corrigida do dia. Multiplica `wind_gusts_10m` e `wind_speed_10m` pelo fator histórico. Passa o total de chuva de cada dia por `mapearChuva` (tabela de quantis `calib.modelos[m].chuvaQuantis`) e escala as horas na mesma proporção (`calibrarChuvaSerie`). A antecedência de cada dia é a distância até o dia da busca, mínimo 1, máximo 5.
+- `calibrarPrevisao(prev, { calib, aprendizado, refMs })`: por dia local de cada modelo, `correcaoTemperaturaDia` escolhe a correção de temperatura (hora a hora quando `calib.temperaturaHoraria` aprovou o modelo e a antecedência: viés de cada hora do dia + ajuste de máxima e mínima; senão, só máxima e mínima) e `prepararCorrecaoDia` a aplica a `temperature_2m` e à temperatura `current`; a máxima do gráfico é exatamente a máxima corrigida do dia. Desde a 1.22.0: o dia de hoje usa a tabela horária da antecedência 0 (`temperaturaHoraria(..., hoje)`; sem ela no arquivo, a da véspera); com tabela horária aprovada o aprendizado recente do Worker não entra na temperatura; e a máxima e a mínima do histórico são a maior e a menor leitura horária do dia (motivos e números em CALIBRACAO.md, 4.6). Multiplica `wind_gusts_10m` e `wind_speed_10m` pelo fator histórico. Passa o total de chuva de cada dia por `mapearChuva` (tabela de quantis `calib.modelos[m].chuvaQuantis`) e escala as horas na mesma proporção (`calibrarChuvaSerie`). A antecedência de cada dia é a distância até o dia da busca, mínimo 1, máximo 5.
 - Ainda em `calibrarPrevisao`, `umidadeESensacao` corrige `dew_point_2m` (viés horário `calib.orvalhoHorario`, quando aprovado) e refaz `relative_humidity_2m` e `apparent_temperature` com temperatura, orvalho e vento corrigidos, pela fórmula `sensacaoTermica` (Steadman/BoM, à sombra), a mesma da sensação medida. Vale também sem calibração (fora dos 50 km), para a sensação ter sempre a mesma fórmula.
 - `calibrarEnsemble(ens, calib, refMs, offset)`: aplica a tabela de chuva e o fator de rajada aos membros dos cenários, usando o modelo determinístico de mesma origem (`CALIBRACAO_ENSEMBLE`). A chance de chuva dos cenários já sai da série corrigida.
 - Depois, `ancorarTemperatura` ajusta as próximas horas pela medição de agora (seção sobre ancoragem).
+- `extremosComMedicao(temperaturas, horas, idxDia, leituras)` (1.22.0): máxima e mínima de um dia em que cada hora entra com a leitura da estação a até 30 min dela, quando existe e é válida (`leituraValida`), e com a previsão nas demais (horas futuras, já ancoradas, ou falha da estação). Devolve também quantas horas vieram de leitura. Usada só para hoje.
 
 Todas as telas (primeira tela, gráficos, Semana, comparação, pressão) leem `estado.prev` e `estado.ens`, então herdam a mesma correção e nunca se contradizem. `analisarDia` não aplica nenhuma correção própria.
 
@@ -417,7 +418,7 @@ Em `app.js`, `painelPressao(pr)` monta o destaque no topo do bloco "Medições a
   - os resumos, os membros e `avaliarDia`;
   - a janela provável de chuva;
   - o pico da rajada (mediana horária, com direção pela **média vetorial**, `direcaoMedia`);
-  - a mínima e a máxima no padrão ECMWF (3.8);
+  - a mínima e a máxima no padrão ECMWF (3.8); hoje, com o que a estação já mediu no dia (`leiturasDeHoje` + `extremosComMedicao`, 1.22.0), em cada modelo, então a faixa entre modelos segue a mesma regra, e a sensação máxima não fica abaixo de uma máxima medida a partir de 15 °C;
   - os limites da Semana.
 
   O resultado é memorizado em `cacheDias`, com chave pela data e pelos instantes de cada fonte, até 60 entradas.

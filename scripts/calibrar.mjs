@@ -224,10 +224,17 @@ function placar() {
   for (const campo of ['tmax', 'tmin']) {
     const ps = pares(tabela, 'ecmwf_ifs', L, campo);
     const cor = modelos.ecmwf_ifs[campo][L]?.usar ? foraDaAmostra(ps, ajustarVies, corrigirVies) : ps.map((p) => p.prev);
-    // com o método hora a hora aprovado, o placar usa a máxima e a mínima dele (as que o painel mostra)
+    // com o método hora a hora aprovado, o placar usa a máxima e a mínima dele (as que o painel mostra),
+    // conferidas com a maior e a menor leitura horária do dia (a mesma medida usada no ajuste)
     const hor = maximasHorarias.get(`ecmwf_ifs:${L}`);
-    ps.forEach((p, i) => { pega(p.data)[campo] = hor?.get(p.data)?.[campo] ?? cor[i]; });
+    const obsHor = campo === 'tmax' ? 'obsTmax' : 'obsTmin';
+    ps.forEach((p, i) => {
+      const h = hor?.get(p.data);
+      pega(p.data)[campo] = h?.[campo] ?? cor[i];
+      if (h && h[campo] != null) pega(p.data)[obsHor] = h[obsHor];
+    });
   }
+  const hor1 = maximasHorarias.has(`ecmwf_ifs:${L}`);
   const comRajada = modelosApp.filter((m) => pares(tabela, m, L, 'rajada').length);
   for (const m of comRajada) for (const [d, v] of rajadaCorrigida(m, L)) pega(d).raj.push(v);
 
@@ -236,7 +243,8 @@ function placar() {
     const erro = (f) => { const xs = datas.map(f).filter((x) => x !== null); return xs.length ? r(xs.reduce((s, x) => s + Math.abs(x), 0) / xs.length) : null; };
     const x = (d) => dia.get(d);
     const chuvaOk = (d) => (x(d).chuva.length >= 2 && x(d).obs.chuva != null ? (med(x(d).chuva) >= PARAM.chuvaDia) === (x(d).obs.chuva >= PARAM.chuvaDia) : null);
-    const tErr = (c) => (d) => (x(d)[c] != null && x(d).obs[c] != null ? x(d)[c] - x(d).obs[c] : null);
+    const medida = (d, c) => (hor1 ? x(d)[c === 'tmax' ? 'obsTmax' : 'obsTmin'] : x(d).obs[c]);
+    const tErr = (c) => (d) => (x(d)[c] != null && medida(d, c) != null ? x(d)[c] - medida(d, c) : null);
     const rErr = (d) => (x(d).raj.length === comRajada.length && comRajada.length && x(d).obs.rajada != null ? med(x(d).raj) - x(d).obs.rajada : null);
     return {
       ini: datas[0] ?? null, fim: datas.at(-1) ?? null, dias: datas.length,
@@ -281,11 +289,15 @@ async function temperaturaHoraria() {
       const a = ajuste('tmax'), b = ajuste('tmin');
       return (est) => ({ tmax: a ? a.porEstacao[est].vies : 0, tmin: b ? b.porEstacao[est].vies : 0 });
     };
-    const dias0 = diasHorarios(horario, m, 'h0', tabela);
+    const dias0 = diasHorarios(horario, m, 'h0');
     const v0 = validarHorario(dias0, [], () => null);
     const out = { nome: MODELOS_CALIBRACAO[m].nome, curtoPrazo: { dias: dias0.length, ini: dias0[0]?.data ?? null, fim: dias0.at(-1)?.data ?? null, validacao: resumo(v0) }, leads: {} };
+    // antecedência 0 (o dia de hoje no app): a própria base, aprovada contra a previsão bruta
+    const fim0 = v0 ? ajusteFinal(dias0, []) : null;
+    out.leads[0] = v0 && fim0 ? { usar: v0.usar, ...fim0, ini: dias0[0].data, fim: dias0.at(-1).data, validacao: resumo(v0) } : { usar: false, dias: dias0.length };
+    if (v0) console.log(`Hora a hora ${m}, hoje: ${dias0.length} dias, erro por hora ${r(v0.horaria.bruta.mae)} → horário ${r(v0.horaria.horaria.mae)} °C; ${v0.usar ? 'em uso' : 'não usado'}`);
     for (const L of LEADS_HORARIO) {
-      const dias = diasHorarios(horario, m, `p${L}`, tabela);
+      const dias = diasHorarios(horario, m, `p${L}`);
       const v = validarHorario(dias, dias0, metodoDiario(L));
       const fim = ajusteFinal(dias, dias0);
       if (!v || !fim) { out.leads[L] = { usar: false, dias: dias.length }; continue; }
@@ -413,15 +425,18 @@ function relatorio(c) {
   for (const [m, th] of Object.entries(c.temperaturaHoraria?.modelos || {})) {
     const met = c.temperaturaHoraria.metodo;
     L.push('', `## Temperatura hora a hora (${th.nome}): erro médio em °C`, '',
-      `Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde ${th.curtoPrazo.ini ?? '–'} (${th.curtoPrazo.dias} dias), mais o ajuste da máxima e da mínima. Tarde: ${met.tarde[0]} h a ${met.tarde[1]} h.`, '');
+      `Fora da amostra. "Bruta": como o modelo previu. "Diária": correção só da máxima e da mínima (método anterior). "Horária": viés de cada hora do dia por estação do ano, com base no curto prazo desde ${th.curtoPrazo.ini ?? '–'} (${th.curtoPrazo.dias} dias), mais o ajuste da máxima e da mínima. Tarde: ${met.tarde[0]} h a ${met.tarde[1]} h. Máxima e mínima: maior e menor leitura horária do dia. "Hoje" é o curto prazo, a tabela que o app aplica ao dia de hoje.`, '');
     L.push('| Antecedência | Dias | Por hora: bruta / diária / horária | Tarde: bruta / diária / horária | Máxima: bruta / diária / horária | Mínima: bruta / diária / horária | Em uso |', '|---|---|---|---|---|---|---|');
     const tri = (x) => (x ? `${f(x.bruta?.mae)} / ${f(x.diaria?.mae)} / ${f(x.horaria?.mae)}` : '–');
     const v0 = th.curtoPrazo.validacao;
-    if (v0) L.push(`| curto prazo | ${th.curtoPrazo.dias} | ${f(v0.horaria.bruta.mae)} / – / ${f(v0.horaria.horaria.mae)} | ${f(v0.tarde.bruta.mae)} / – / ${f(v0.tarde.horaria.mae)} | ${f(v0.tmax.bruta.mae)} / – / ${f(v0.tmax.horaria.mae)} | ${f(v0.tmin.bruta.mae)} / – / ${f(v0.tmin.horaria.mae)} | base |`);
+    if (v0) L.push(`| hoje | ${th.curtoPrazo.dias} | ${f(v0.horaria.bruta.mae)} / – / ${f(v0.horaria.horaria.mae)} | ${f(v0.tarde.bruta.mae)} / – / ${f(v0.tarde.horaria.mae)} | ${f(v0.tmax.bruta.mae)} / – / ${f(v0.tmax.horaria.mae)} | ${f(v0.tmin.bruta.mae)} / – / ${f(v0.tmin.horaria.mae)} | ${th.leads[0]?.usar ? 'sim' : 'não'} |`);
+
     for (const l of LEADS_HORARIO) {
       const x = th.leads[l], v = x?.validacao;
       L.push(`| ${l} dia(s) | ${x?.dias ?? 0} | ${tri(v?.horaria)} | ${tri(v?.tarde)} | ${tri(v?.tmax)} | ${tri(v?.tmin)} | ${x?.usar ? 'sim' : 'não'} |`);
     }
+    const vt = (x) => (x ? `${f(x.tarde?.bruta?.vies)} → ${f(x.tarde?.horaria?.vies)}` : '–');
+    L.push('', `Viés médio da tarde (previsto − medido, bruta → horária): hoje ${vt(v0)}; véspera ${vt(th.leads[1]?.validacao)}.`);
     const x1 = th.leads[1], hs = [0, 3, 6, 9, 12, 14, 15, 16, 18, 21];
     if (x1?.vies) {
       L.push('', `Viés por hora na véspera (previsto − medido, °C; negativo = o modelo prevê frio demais):`, '');

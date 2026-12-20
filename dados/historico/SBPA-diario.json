@@ -6,7 +6,7 @@
     "lat": -29.994,
     "lon": -51.171
   },
-  "atualizadoEm": "2026-12-20T15:51:37.696Z",
+  "atualizadoEm": "2026-12-20T21:27:36.297Z",
   "fontes": {
     "medicoes": "METAR SBPA Porto Alegre aeroporto, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
     "previsoes": "Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes"
