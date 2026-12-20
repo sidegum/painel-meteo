@@ -10,7 +10,7 @@
 // - INMET_TOKEN nunca aparece em respostas, erros ou logs.
 // - Nenhuma localização ou IP é gravado no KV ou em logs.
 
-const VERSAO = '1.2.2';
+const VERSAO = '1.3.0';
 
 export const DESTINOS = new Set([
   'apitempo.inmet.gov.br',
@@ -243,6 +243,8 @@ export function normalizarInmet(est, linhas) {
       rajada: faixa(num(l.VEN_RAJ), 0, 120) !== null ? Math.round(num(l.VEN_RAJ) * ms2kmh) : null,
       direcao: faixa(num(l.VEN_DIR), 0, 360), chuva: faixa(num(l.CHUVA), 0, 200),
       sensacao: faixa(num(l.TEM_SEN), -45, 60),
+      // máxima e mínima dentro da hora (o pico entre duas leituras): usadas pela calibração (/v1/serie)
+      tmaxHora: faixa(num(l.TEM_MAX), -30, 50), tminHora: faixa(num(l.TEM_MIN), -30, 50),
     });
   }
   serie.sort((a, b) => a.ms - b.ms);
@@ -383,6 +385,19 @@ async function rotaObservacoes(url, env) {
     if (!env.INMET_TOKEN) status.inmet.aviso = 'sem token: séries completas aguardam configuração; usando última leitura';
   } catch { status.inmet = { ok: false, erro: 'INMET indisponível' }; }
   return json({ versao: VERSAO, geradoEm: Date.now(), fontes, status, cemaden: 'não usado: sem acesso público estável confirmado' });
+}
+
+/**
+ * Série horária guardada de uma estação de verificação do INMET (até 8 dias, registrarSeries). Lida uma vez
+ * por dia pela coleta da calibração (scripts/historico.mjs), que assim tem as medições dos dias que o arquivo
+ * anual do INMET ainda não publicou. Dados públicos do INMET; nada do usuário.
+ */
+async function rotaSerie(url, env) {
+  const id = String(url.searchParams.get('estacao') || '');
+  const est = ESTACOES_VERIFICACAO.find((e) => e.id === id && e.tipo === 'inmet');
+  if (!est) throw new ErroParam('estação de verificação desconhecida');
+  const serie = await serieKv(env, id);
+  return json({ versao: VERSAO, estacao: { id: est.id, nome: est.nome, lat: est.lat, lon: est.lon }, fonte: 'INMET, última leitura de cada hora guardada pelo Worker', serie });
 }
 
 // ------------------------------------------------------------- alertas INMET
@@ -819,7 +834,7 @@ export default {
       const url = new URL(req.url);
       if (url.search.length > 200) return com(json({ erro: 'parâmetros longos demais' }, 414));
       if (await limiteExcedido(req, Number(env.LIMITE_POR_MINUTO || 30))) return com(json({ erro: 'muitas requisições, tente em 1 minuto' }, 429, { 'retry-after': '60' }));
-      const permitidos = { '/v1/observacoes': ['lat', 'lon'], '/v1/alertas': [], '/v1/enso': [], '/v1/acerto': ['estacao'], '/v1/saude': [] };
+      const permitidos = { '/v1/observacoes': ['lat', 'lon'], '/v1/alertas': [], '/v1/enso': [], '/v1/acerto': ['estacao'], '/v1/serie': ['estacao'], '/v1/saude': [] };
       const lista = permitidos[url.pathname];
       if (!lista) return com(json({ erro: 'rota não encontrada' }, 404));
       const chaves = [...url.searchParams.keys()];
@@ -830,6 +845,7 @@ export default {
         case '/v1/alertas': return com(await rotaAlertas(env));
         case '/v1/enso': return com(await rotaEnso(env));
         case '/v1/acerto': return com(await rotaAcerto(url, env));
+        case '/v1/serie': return com(await rotaSerie(url, env));
         case '/v1/saude': return com(json({ ok: true, versao: VERSAO, inmetConfigurado: Boolean(env.INMET_TOKEN), kv: Boolean(env.KV) }));
       }
       return com(json({ erro: 'rota não encontrada' }, 404));

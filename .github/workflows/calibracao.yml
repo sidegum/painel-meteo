@@ -2,7 +2,8 @@ name: Calibração com histórico
 
 # Baixa o histórico (INMET A884 e A801, METAR de Canoas e do aeroporto de Porto Alegre, temperatura hora a hora e previsões passadas da Open-Meteo), recalcula
 # dados/calibracao.json e publica no mesmo branch. Roda todo dia (só os dias novos são buscados), à mão, ou
-# quando o método muda. Com o segredo INMET_TOKEN, os dias recentes do INMET entram sem esperar o arquivo anual.
+# quando o método muda. Os dias recentes do INMET entram sem esperar o arquivo anual: pela API com o segredo
+# INMET_TOKEN ou, sem ele, pela série horária que o Worker do painel guarda (/v1/serie, últimos 8 dias).
 on:
   schedule:
     - cron: '40 10 * * *'  # todo dia, 07:40 em Brasília (depois do fechamento do dia anterior)

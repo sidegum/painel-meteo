@@ -223,6 +223,37 @@ export function diasLocais(horas, offsetH = -3, { minHoras = 20 } = {}) {
   return out;
 }
 
+// ------------------------------------------------------------------ série guardada pelo Worker (dias recentes)
+
+/**
+ * Converte a série horária que o Worker guarda de uma estação do INMET (rota /v1/serie, até 8 dias) para o
+ * formato das horas do arquivo anual (lerCsvInmet). O Worker guarda vento e rajada já em km/h; a máxima e a
+ * mínima da hora (tmaxHora, tminHora) só existem nas leituras gravadas a partir do Worker 1.3.0, e sem elas
+ * diasLocais usa a temperatura da hora cheia.
+ * @param {object[]} serie pontos { ms, temperatura, orvalho, chuva, vento, rajada, direcao, tmaxHora, tminHora }
+ * @returns {{ms:number, chuva:?number, temp:?number, orvalho:?number, tmax:?number, tmin:?number, rajada:?number, vento:?number, direcao:?number}[]}
+ */
+export function horasDoWorker(serie) {
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  return (Array.isArray(serie) ? serie : [])
+    .filter((p) => n(p?.ms) !== null && p.ms % 3600000 === 0)
+    .map((p) => ({ ms: p.ms, chuva: n(p.chuva), temp: n(p.temperatura), orvalho: n(p.orvalho), tmax: n(p.tmaxHora), tmin: n(p.tminHora),
+      rajada: n(p.rajada), vento: n(p.vento), direcao: n(p.direcao) }))
+    .sort((a, b) => a.ms - b.ms);
+}
+
+/**
+ * Junta os 24 valores de um dia já guardados com os de uma coleta nova: vale o valor novo onde ele existe e o
+ * guardado onde a coleta nova não tem leitura. Uma coleta parcial (o primeiro dia da janela do Worker, uma
+ * hora que a estação não publicou) nunca apaga o que já estava gravado.
+ * @param {(number|null)[]|undefined} guardado
+ * @param {(number|null)[]} novo
+ * @returns {(number|null)[]}
+ */
+export function juntarDia(guardado, novo) {
+  return novo.map((v, h) => (v !== null && v !== undefined ? v : guardado?.[h] ?? null));
+}
+
 // ------------------------------------------------------------------ METAR (arquivo da IEM)
 
 /**

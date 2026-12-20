@@ -302,3 +302,21 @@ test('decodificarTexto: UTF-8 com um caractere quebrado não vira latin1 (acento
   assert.equal(decodificarTexto(Uint8Array.from(Buffer.from('previsão de chuva', 'latin1'))), 'previsão de chuva'); // página latin1
   assert.equal(decodificarTexto(utf8('sem acento')), 'sem acento');
 });
+
+test('série guardada da estação de verificação (/v1/serie): só INMET conhecido, com máxima e mínima da hora', async () => {
+  const ponto = normalizarInmet({ id: 'A884', nome: 'CAMPO BOM', lat: -29.67, lon: -51.06, alt: 23 }, [JSON.parse(fx('inmet-proxima-4303905.json')).dados]).serie[0];
+  assert.equal(ponto.temperatura, 29.2);
+  assert.equal(ponto.tmaxHora, 30.1);
+  assert.equal(ponto.tminHora, 28.6);
+  const guardado = { 'serie:A884': [ponto] };
+  const envKv = { ...env, KV: { get: async (k) => guardado[k] ?? null, put: async () => {} } };
+  const r = await w.fetch(req('/v1/serie?estacao=A884'), envKv);
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.estacao.id, 'A884');
+  assert.deepEqual(j.serie, [ponto]);
+  assert.equal((await w.fetch(req('/v1/serie?estacao=SBCO'), envKv)).status, 400);   // METAR não tem série guardada
+  assert.equal((await w.fetch(req('/v1/serie?estacao=XXXX'), envKv)).status, 400);
+  assert.equal((await w.fetch(req('/v1/serie'), envKv)).status, 400);
+  assert.deepEqual((await (await w.fetch(req('/v1/serie?estacao=A801'), env)).json()).serie, []); // sem KV: lista vazia
+});

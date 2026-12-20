@@ -435,3 +435,27 @@ test('orvalho hora a hora e conferência da sensação com dados sintéticos', (
   const c = conferirSensacao(horario, 'ecmwf_ifs', { orvalho: orv.porDia, fatorVento: () => 0.6 });
   assert.ok(c.hora.corrigida.mae < c.hora.bruta.mae);
 });
+
+// ------------------------------------------------------------------ dias recentes pela série do Worker
+
+test('série do Worker vira horas do INMET; coleta parcial não apaga o que já estava gravado', async () => {
+  const { horasDoWorker, juntarDia, controleQualidade: qc, diasLocais: dias } = await import('../scripts/lib/inmet.mjs');
+  const H = 3600000, t0 = Date.UTC(2026, 11, 14, 4); // 01 h local de 14/12
+  const serie = Array.from({ length: 24 }, (_, i) => ({ ms: t0 + i * H, temperatura: 20 + i / 2, orvalho: 15, chuva: 0, vento: 7, rajada: 18, direcao: 90,
+    ...(i >= 12 ? { tmaxHora: 20.4 + i / 2, tminHora: 19.6 + i / 2 } : {}) }));
+  serie.push({ ms: t0 + 5 * H + 1234, temperatura: 99 }, { ms: null, temperatura: 1 }, { ms: t0 + 30 * H, temperatura: 'x', chuva: undefined });
+  const horas = horasDoWorker(serie);
+  assert.equal(horas.length, 25);                       // fora da hora cheia e sem instante: descartadas
+  assert.deepEqual(horas[0], { ms: t0, chuva: 0, temp: 20, orvalho: 15, tmax: null, tmin: null, rajada: 18, vento: 7, direcao: 90 });
+  assert.equal(horas[12].tmax, 26.4);
+  assert.equal(horas.at(-1).temp, null);                // valor não numérico vira ausência, nunca zero
+  assert.deepEqual(horasDoWorker(null), []);
+  // o dia fecha pelas mesmas regras do arquivo anual (leituras antigas, sem máxima da hora: usa a da hora cheia)
+  const d = dias(qc(horas).horas).get('2026-12-14');
+  assert.equal(d.horas, 23);
+  assert.equal(d.tmax, 31);
+  assert.equal(d.chuva, 0);
+  // junção: valor novo onde existe, guardado onde a coleta nova não tem leitura
+  assert.deepEqual(juntarDia([1, 2, 3], [null, 9, null]), [1, 9, 3]);
+  assert.deepEqual(juntarDia(undefined, [null, 9]), [null, 9]);
+});
