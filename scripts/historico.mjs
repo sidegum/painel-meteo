@@ -9,7 +9,10 @@
 // - A801 Porto Alegre Jardim Botânico (INMET), SBCO Canoas e SBPA Porto Alegre aeroporto (METAR): só para a
 //   tabela "Acerto de cada modelo", com os 3 modelos do painel.
 // 1. Medições: arquivos anuais do INMET (BDMEP), hora a hora; METAR de Canoas pelo arquivo da Iowa
-//    Environmental Mesonet (IEM), que guarda os METAR mundiais desde a década de 2000.
+//    Environmental Mesonet (IEM), que guarda os METAR mundiais desde a década de 2000. O arquivo anual do INMET
+//    chega com um ou dois meses de atraso: os dias que faltam vêm da API com token (segredo INMET_TOKEN) ou,
+//    sem ele, da série horária que o Worker do painel guarda (rota /v1/serie, últimos 8 dias). Como a coleta
+//    roda todo dia e a tabela é incremental, os dias vão se acumulando sem buraco.
 // 2. Previsões passadas: Open-Meteo Previous Runs API, o que cada modelo previu 1 a 5 dias antes de cada hora
 //    (variáveis "<var>_previous_dayN"; doc: https://open-meteo.com/en/docs/previous-runs-api).
 //
@@ -18,7 +21,8 @@
 // chamadas à Open-Meteo na primeira vez e algumas dezenas depois, dentro do limite de 10 mil por dia.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { listarZip, extrairZip, lerCsvInmet, controleQualidade, diasLocais, numeroInmet, instanteUtc, lerCsvIem } from './lib/inmet.mjs';
+import { listarZip, extrairZip, lerCsvInmet, controleQualidade, diasLocais, numeroInmet, instanteUtc, lerCsvIem, horasDoWorker, juntarDia } from './lib/inmet.mjs';
+import { CONFIG } from '../js/config.js';
 import { MODELOS_CALIBRACAO, LEADS, VARS_PREVISAO, prevDiaria, MODELOS_RAJADA_CURTO_PRAZO, rajadaCurtoPrazo } from './lib/calibracao.mjs';
 import { MODELOS_HORARIO, LEADS_HORARIO, seriesPorHora, obsPorHora } from './lib/temperatura-horaria.mjs';
 
@@ -227,6 +231,29 @@ async function medicoesRecentesComToken(est, desde, ate) {
   return horas;
 }
 
+// ------------------------------------------------------------------ INMET pela série do Worker (dias recentes, sem token)
+
+// Endereço do Worker do painel (o mesmo do app); CALIB_WORKER troca em teste. Dados públicos do INMET.
+const WORKER = (process.env.CALIB_WORKER || CONFIG.workerUrl || '').replace(/\/$/, '');
+
+/**
+ * Horas recentes de uma estação do INMET pela série que o Worker guarda (até 8 dias). Falha de rede ou Worker
+ * sem a rota devolvem lista vazia: a coleta segue só com o arquivo anual, como antes.
+ * @param {number} depoisMs só horas depois deste instante (o fim do arquivo anual)
+ */
+async function medicoesRecentesDoWorker(est, depoisMs) {
+  if (!WORKER) return [];
+  try {
+    const j = await buscar(`${WORKER}/v1/serie?estacao=${est.id}`, 'json', 3, 30000);
+    const horas = horasDoWorker(j?.serie).filter((h) => h.ms > depoisMs && h.ms <= Date.now());
+    console.log(`  Worker (série guardada): ${horas.length} horas${horas.length ? `, de ${new Date(horas[0].ms).toISOString().slice(0, 13)} h a ${new Date(horas.at(-1).ms).toISOString().slice(0, 13)} h UTC` : ''}`);
+    return horas;
+  } catch (e) {
+    console.log(`  Worker (série guardada): falhou (${e.message})`);
+    return [];
+  }
+}
+
 // ------------------------------------------------------------------ temperatura hora a hora (modelos do painel)
 
 // Início do arquivo de cada modelo na Previous Runs (antes disso a API devolve nulos e só gasta cota). O ECMWF IFS
@@ -273,7 +300,8 @@ async function coletarHorario(est, horasObs) {
   const linha = (d) => (tab.dias[d] ||= {});
   // temperatura (o), ponto de orvalho (od) e vento médio em km/h (ow): base da sensação térmica medida
   for (const [chave, campo] of [['o', 'temp'], ['od', 'orvalho'], ['ow', 'vento']]) {
-    for (const [d, x] of Object.entries(obsPorHora(horasObs, campo))) linha(d)[chave] = x;
+    // juntarDia: uma coleta parcial (janela de 8 dias do Worker) não apaga horas já gravadas
+    for (const [d, x] of Object.entries(obsPorHora(horasObs, campo))) linha(d)[chave] = juntarDia(linha(d)[chave], x);
   }
 
   // dias a buscar: os mais recentes e os que faltam a partir do primeiro dia já com dado (antes dele o arquivo da API
@@ -333,16 +361,22 @@ async function coletarEstacao(est) {
   console.log(`\n== ${est.id} ${est.nome}`);
 
   // medições
-  let horasObs = [], meta = null;
+  let horasObs = [], meta = null, doWorker = false;
   if (est.tipo === 'inmet') {
     const z = zips[est.id];
     for (const [ano, txt] of Object.entries(z.relatorio)) console.log(`  ${ano}: ${txt}`);
     meta = z.meta;
     // dias depois do fim do arquivo anual: API com token, quando o segredo existe
     const ultimoArquivo = z.horas.length ? new Date(z.horas.at(-1).ms - 3 * 3600000).toISOString().slice(0, 10) : INICIO;
-    const recentes = await medicoesRecentesComToken(est, somaDias(ultimoArquivo, 1), ontem);
-    if (!process.env.INMET_TOKEN) console.log(`  sem INMET_TOKEN: medições até ${ultimoArquivo} (fim do arquivo anual)`);
-    horasObs = [...z.horas, ...recentes.filter((h) => h.ms > (z.horas.at(-1)?.ms ?? 0))].sort((a, b) => a.ms - b.ms);
+    const fimArquivo = z.horas.at(-1)?.ms ?? 0;
+    let recentes = (await medicoesRecentesComToken(est, somaDias(ultimoArquivo, 1), ontem)).filter((h) => h.ms > fimArquivo);
+    // sem token (ou com a API fora): a série que o Worker guarda cobre os últimos 8 dias
+    if (!recentes.length) {
+      console.log(`  ${process.env.INMET_TOKEN ? 'API com token sem dados' : 'sem INMET_TOKEN'}: arquivo anual até ${ultimoArquivo}; dias recentes pela série do Worker`);
+      recentes = await medicoesRecentesDoWorker(est, fimArquivo);
+      doWorker = recentes.length > 0;
+    }
+    horasObs = [...z.horas, ...recentes].sort((a, b) => a.ms - b.ms);
   } else {
     // METAR: na primeira vez, todo o período; depois, os últimos 40 dias
     const temObs = Object.values(tabela.dias).some((l) => l.obs);
@@ -371,7 +405,8 @@ async function coletarEstacao(est) {
 
   for (const d of todas) {
     const linha = tabela.dias[d] || {};
-    if (obsDias.has(d)) linha.obs = obsDias.get(d);
+    // um dia com menos horas que o já guardado (borda da janela de 8 dias do Worker) não substitui o guardado
+    if (obsDias.has(d) && !(linha.obs?.horas > obsDias.get(d).horas)) linha.obs = obsDias.get(d);
     for (const [m, porDia] of Object.entries(prev.porModelo)) {
       if (porDia[d]) (linha.prev ||= {})[m] = { ...(linha.prev?.[m] || {}), ...porDia[d] };
     }
@@ -399,7 +434,7 @@ async function coletarEstacao(est) {
   tabela.atualizadoEm = new Date().toISOString();
   tabela.fontes = {
     medicoes: est.tipo === 'inmet'
-      ? `INMET, BDMEP (portal.inmet.gov.br/dadoshistoricos), estação automática ${est.id} ${est.nome}`
+      ? `INMET, BDMEP (portal.inmet.gov.br/dadoshistoricos), estação automática ${est.id} ${est.nome}${doWorker || /Worker/.test(tabela.fontes?.medicoes || '') ? '; dias depois do arquivo anual: leituras horárias do INMET guardadas pelo Worker do painel' : ''}`
       : `METAR ${est.id} ${est.nome}, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)`,
     previsoes: 'Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes',
   };

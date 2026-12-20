@@ -36,6 +36,7 @@ Documentos complementares:
    geocoding-api.open-meteo.com (cidades)            /v1/alertas      avisos INMET
    api.rainviewer.com + tilecache (radar)            /v1/enso         NOAA CPC + IRI
    tile.openstreetmap.org (mapa base)                /v1/acerto       verificação dos modelos
+                                                     /v1/serie        série guardada (calibração)
    dados/enso.json (mesmo domínio)                   /v1/saude
                                                      KV: séries, acerto, previsões, ENSO
                                                      Cron: séries (1 h), ENSO (6 h), acerto (diário)
@@ -729,6 +730,7 @@ A ordem é:
 | `/v1/alertas` | — | Avisos ativos do INMET (`normalizarAvisos`, `poligonosGeojson` simplificado para até 400 pontos por anel, `listaPython`). Se falhar, usa o RSS do INMET (sem área). Se o RSS também falhar, responde 502 `indisponivel`. |
 | `/v1/enso` | — | Lê `enso:ultimo` do KV. Se tiver mais de 7 h, chama `atualizarEnso`. |
 | `/v1/acerto` | `estacao` | O histórico `acerto:<id>` resumido por `resumirAcerto` (taxa de acerto de chuva, MAE e viés por modelo e antecedência de 1 a 5 dias), mais `calibracao` (pares, índice de Brier e 10 faixas). |
+| `/v1/serie` | `estacao` (só as do INMET em `ESTACOES_VERIFICACAO`) | A série horária guardada no KV `serie:<id>` (até 8 dias, `registrarSeries`), com a máxima e a mínima dentro da hora (`tmaxHora`, `tminHora`) nas leituras gravadas a partir do Worker 1.3.0. Lida uma vez por dia por `scripts/historico.mjs`, para a calibração ter as medições dos dias que o arquivo anual do INMET ainda não publicou. |
 | `/v1/saude` | — | Versão, token configurado (sim ou não) e KV presente. |
 
 ### 9.3 Tarefas agendadas (cron)

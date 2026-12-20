@@ -13,6 +13,7 @@ Exemplo concreto: se, em 200 dias de verão, o ECMWF previu em média 29,0 °C d
 | O quê | Fonte | Período | Observação |
 |---|---|---|---|
 | Medições hora a hora | INMET, BDMEP: `https://portal.inmet.gov.br/uploads/dadoshistoricos/{ANO}.zip`, estação automática A884 Campo Bom | todo o período coletado | Um ZIP por ano com um CSV por estação. Licença: citar a fonte (INMET). |
+| Medições dos dias recentes | Série horária do INMET guardada pelo Worker do painel: `<Worker>/v1/serie?estacao=A884` (e A801) | últimos 8 dias a cada coleta | O arquivo anual do INMET chega com um ou dois meses de atraso. Sem o segredo `INMET_TOKEN`, `scripts/historico.mjs` lê essa série todo dia e acumula os dias na tabela (`horasDoWorker`). Uma coleta parcial nunca apaga o que já estava gravado (`juntarDia`; o dia só é trocado por outro com pelo menos as mesmas horas). Quando o arquivo anual chega, ele substitui esses dias. Leituras gravadas antes do Worker 1.3.0 não têm a máxima e a mínima dentro da hora: nesses dias a máxima do dia é a maior leitura de hora cheia. Dias anteriores à janela de 8 dias da primeira coleta (1 a 12/12/2026) só entram quando o arquivo anual chegar. |
 | Previsões passadas | Open-Meteo Previous Runs API, `https://previous-runs-api.open-meteo.com/v1/forecast`, variáveis `<var>_previous_day1` a `_previous_day5` | GFS (temperatura) desde mar/2021; demais modelos desde jan/2024 ou depois (doc oficial) | CC BY 4.0. `_previous_dayN` = valor previsto N dias antes da hora válida. |
 
 Modelos coletados:
