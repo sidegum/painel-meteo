@@ -873,33 +873,6 @@ button.globo-rotulo { cursor: pointer; }
 .ceu-desenho-rumo.cardeal { font-size: 12px; font-weight: 700; fill: #fff; }
 .ceu-desenho-ref { font-size: 10px; fill: #cfe0ff; }
 .ceu-desenho-alvo { font-size: 12px; font-weight: 700; fill: #ffe1a0; }
-/* bússola para achar o astro (js/globo-bussola.js): usada em "Onde olhar" e na ficha do alvo do Observatório */
-.bussola { margin: 10px 0 12px; padding: 12px 14px 10px; border-radius: 12px; background: #0b101a; border: 1px solid rgba(255,255,255,.1); color: #e8ecf2; max-width: 520px; }
-.bussola-mostrador { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
-.bussola-aro { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1.5; }
-.bussola-traco { stroke: rgba(255,255,255,.3); stroke-width: 1; }
-.bussola-traco.longo { stroke: rgba(255,255,255,.6); stroke-width: 1.4; }
-.bussola-letra { font-size: 15px; font-weight: 700; fill: #dfe6ef; text-anchor: middle; dominant-baseline: central; }
-.bussola-letra.norte { fill: #ff8a70; }
-.bussola-grau { font-size: 10px; fill: rgba(255,255,255,.6); }
-.bussola-raio { stroke: rgba(255,209,102,.45); stroke-width: 1.5; stroke-dasharray: 3 4; }
-.bussola-alvo circle, .bussola-alvo-altura { fill: #ffd166; stroke: #0b101a; stroke-width: 2; }
-.bussola-ponteiro { fill: #8cdcff; }
-.bussola-centro { fill: rgba(255,255,255,.7); }
-.bussola.no-alvo { border-color: #7bd88f; }
-.bussola.no-alvo .bussola-ponteiro, .bussola.no-alvo .bussola-alvo circle, .bussola.no-alvo .bussola-alvo-altura { fill: #7bd88f; }
-.bussola-leitura { display: flex; gap: 26px; margin: 8px 0 4px; }
-.bussola-leitura span { display: flex; flex-direction: column; }
-.bussola-leitura small { font-size: 11px; color: #97a3b3; text-transform: uppercase; letter-spacing: .05em; font-weight: 650; }
-.bussola-leitura b { font-size: 28px; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; color: #ffd166; }
-.bussola-leitura i { font-style: normal; font-size: 13px; color: #97a3b3; }
-.bussola-frase { margin: 6px 0; font-size: 17px; font-weight: 600; line-height: 1.35; min-height: 1.35em; }
-.bussola-frase:empty { display: none; }
-.bussola.no-alvo .bussola-frase { color: #7bd88f; }
-.bussola-ligar { width: 100%; min-height: 46px; margin-top: 4px; border-radius: 12px; border: 1px solid rgba(140,220,255,.5); background: rgba(140,220,255,.12); color: #d9f3ff; font: inherit; font-weight: 650; }
-/* na ficha do Observatório a altura e o azimute já estão em destaque logo acima */
-.obs .bussola-leitura { display: none; }
-.bussola-nota { margin: 6px 0 0; font-size: 12px; color: #97a3b3; }
 .ceu-aviso { font-size: 14px; font-weight: 600; color: var(--quente); }
 .globo-cidades { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .globo-cidade { position: absolute; left: 0; top: 0; margin: -8px 0 0 -2.5px; padding-left: 9px; font-size: 12px; line-height: 16px; font-weight: 600; color: #f3f5f8; text-shadow: 0 0 3px #000, 0 1px 2px #000; white-space: nowrap; }
