@@ -1,0 +1,46 @@
+name: Diagnóstico da temperatura (temporário)
+
+# Temporário: coleta, de fora da nuvem de desenvolvimento, o que o app recebe hoje (Worker e Open-Meteo),
+# para conferir a temperatura prevista com a medida. Será removido antes de mesclar.
+on:
+  push:
+    branches: ['claude/project-thread-8m6arc']
+    paths: ['.github/workflows/diag-temperatura.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coletar
+        env:
+          INMET_TOKEN: ${{ secrets.INMET_TOKEN }}
+        run: |
+          mkdir -p diag
+          W=https://painel-meteo.painel-566f64cc.workers.dev
+          g() { curl -sS -m 60 -o "diag/$1" -w "$1 %{http_code} %{size_download}\n" "$2" || true; }
+          g saude.json "$W/v1/saude"
+          for e in A884 A801 SBCO SBPA; do g "acerto-$e.json" "$W/v1/acerto?estacao=$e"; done
+          g observacoes.json "$W/v1/observacoes?lat=-29.68&lon=-51.05"
+          M=ecmwf_ifs,ecmwf_aifs025_single,ukmo_global_deterministic_10km
+          L="latitude=-29.67889&longitude=-51.05333&timezone=America%2FSao_Paulo"
+          g previsao.json "https://api.open-meteo.com/v1/forecast?$L&hourly=temperature_2m,dew_point_2m,wind_speed_10m,cloud_cover&models=$M&past_days=14&forecast_days=6&current=temperature_2m"
+          g previsao-melhor.json "https://api.open-meteo.com/v1/forecast?$L&hourly=temperature_2m&past_days=14&forecast_days=3"
+          P=$(for d in 1 2 3; do printf "temperature_2m_previous_day$d,"; done)
+          g anteriores.json "https://previous-runs-api.open-meteo.com/v1/forecast?$L&hourly=temperature_2m,${P%,}&models=$M&past_days=30&forecast_days=1"
+          g inmet-sem-token.json "https://apitempo.inmet.gov.br/estacao/2026-12-01/2026-12-20/A884"
+          g inmet-proxima.json "https://apiprevmet3.inmet.gov.br/estacao/proxima/4303905"
+          g inmet-dados.json "https://apitempo.inmet.gov.br/estacao/dados/2026-12-19"
+          if [ -n "$INMET_TOKEN" ]; then echo "tem token"; else echo "sem token"; fi
+          ls -la diag
+      - name: Publicar no branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diag
+          git commit -m "Diagnóstico temporário da temperatura (dados coletados)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
