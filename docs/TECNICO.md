@@ -1365,33 +1365,48 @@ continua uma hipótese.
   vale 1″ de erro na escala da imagem (1 / escala). A ficha em duas colunas (≥ 1900 px) agora usa a largura toda:
   a regra de 980 px do computador vinha depois e vencia a de duas colunas.
 
-### 12.q Bússola para achar o astro (1.21.0)
+### 12.q Bússola para achar o astro (1.21.0, refeita como mira na 1.22.1)
 
 - **Onde aparece.** No bloco "Onde olhar" de cada item do "Céu de hoje" (`bussolaDoItem` em `globo-ceu.js`) e na
   ficha do alvo do Observatório, abaixo de "Para onde apontar agora". No computador, sem sensores, mostra o rumo e a
   altura com o norte em cima. No celular, o botão "Apontar com o celular" liga os sensores (no iPhone o acesso é
-  pedido dentro do toque, por `DeviceOrientationEvent.requestPermission`).
-- **Como o aparelho é lido** (`leituraDoAparelho` em `globo-bussola.js`). O celular é segurado deitado e a borda de
-  cima é o ponteiro. Rumo: `webkitCompassHeading` no iPhone (horário, a partir do norte magnético); nos demais, o
-  evento `deviceorientationabsolute`, com rumo = 360° − alfa. Altura apontada: o ângulo beta. As leituras passam por
-  média móvel no círculo (`BUSSOLA.suavizacao`).
+  pedido dentro do toque, por `DeviceOrientationEvent.requestPermission`) e o mostrador dá lugar à **mira**.
+- **Mira** (`mira` em `globo-bussola.js`). O aparelho é erguido para o céu, como quem vai tirar uma foto. O centro é
+  para onde a traseira aponta; os anéis marcam 10°, 20° e 30°; o astro é um ponto e, fora do campo
+  (`BUSSOLA.campoGraus`), uma seta na borda com os graus que faltam. A linha tracejada é o horizonte e as letras são
+  os pontos cardeais que estiverem no campo. Uma linha de texto diz para onde o aparelho aponta (rumo e altura),
+  para comparar com outra bússola.
+- **Por que mudou.** A 1.21.0 usava só dois ângulos, com o aparelho deitado e a borda de cima como ponteiro. O
+  Gustavo testou no iPhone e achou impreciso: ao erguer o aparelho o ângulo beta chega perto de 90°, onde o rumo da
+  borda de cima deixa de existir. Agora a orientação é completa.
+- **Como o aparelho é lido** (`eixosDoAparelho`). Alfa, beta e gama montam a matriz de rotação da especificação
+  DeviceOrientation do W3C (Z, X', Y''), no referencial leste, norte, para cima. A segunda coluna é a borda de cima,
+  a primeira a direita da tela e o oposto da terceira é a traseira. `naMira` projeta o astro nesses eixos:
+  separação angular e direção na tela. Os eixos passam por média móvel renormalizada (`BUSSOLA.suavizacao`).
+- **Norte no Android e no iPhone** (`giroParaONorte`). No evento `deviceorientationabsolute` o alfa já é contado do
+  norte. No iPhone o alfa parte de um zero qualquer e o norte vem de `webkitCompassHeading`, o rumo da borda de
+  cima, confiável só com o aparelho mais deitado (beta até `BUSSOLA.betaMaxNorteGraus`). A diferença entre esse rumo
+  e 360° − alfa é o giro; ele é medido nesses momentos (média no círculo, 12 leituras antes de a mira aparecer e
+  depois ajuste lento) e reaproveitado com o aparelho erguido, quando o giroscópio mantém o rumo. Se o aparelho
+  começa em pé, a tela pede para deitá-lo um instante.
 - **Norte verdadeiro.** O azimute dos astros é contado do norte verdadeiro e a bússola mede o magnético. A diferença
   é a declinação magnética, calculada em `js/magnetismo.js` pelo World Magnetic Model 2025 (coeficientes em
   `vendor/wmm/wmm-2025.js`, válidos até novembro de 2029). Em Campo Bom ela é de 18,0° para oeste em dezembro de
-  2026: sem a correção, o erro seria maior que o campo de um binóculo. `test/magnetismo.test.mjs` confere a
-  declinação com 20 valores de teste oficiais do WMM2025 (diferença máxima aceita de 0,011°).
-- **Acerto.** `correcao` dá quanto virar e quanto levantar; o alvo conta como apontado quando as duas diferenças
-  cabem em `BUSSOLA.toleranciaGraus` (4°), com a de rumo medida como arco no céu (× cos da altura). O acerto muda a
-  cor do mostrador e vibra onde o navegador permite (o Safari do iPhone não vibra).
+  2026. `test/magnetismo.test.mjs` confere a declinação com 20 valores de teste oficiais do WMM2025 (diferença
+  máxima aceita de 0,011°).
+- **Acerto.** O astro a menos de `BUSSOLA.toleranciaGraus` (4°) do centro conta como na mira: muda a cor e vibra
+  onde o navegador permite (o Safari do iPhone não vibra).
 - **Alvo.** Lua e planetas já acima do horizonte são acompanhados ao vivo (posição recalculada a cada segundo); nos
   outros casos a bússola aponta para a posição do horário da instrução.
 - **Estilo próprio (1.22.1).** As regras da bússola ficam em `globo-bussola.css`, que o módulo carrega sozinho
   (`carregarEstilo`), e não no `app.css`. Motivo: o `app.css` é servido do cache do service worker até a versão nova
   terminar de instalar, e o código do Universo vem sempre da rede; na 1.21.0 o iPhone mostrou a bússola nova com o
   `app.css` antigo, e o SVG sem regras saiu todo preto. O bloco só aparece depois que a folha carrega. Vale como
-  regra para o Universo: módulo novo que precise de CSS novo leva a própria folha.
-- **Limites.** Suposição a confirmar no aparelho: que `webkitCompassHeading` e o alfa absoluto são magnéticos (é o
-  que a documentação da Apple descreve para o primeiro; o padrão do W3C não fixa a referência do segundo). A
-  precisão de uma bússola de celular é de alguns graus e piora perto de metal e ímãs; com incerteza informada acima
-  de `BUSSOLA.incertezaMaxGraus` a tela pede para calibrar. Com o aparelho quase em pé (beta > 80°) o rumo da borda
-  de cima deixa de valer e a tela pede para deitá-lo. Em modo paisagem os eixos trocam: use em pé.
+  regra para o Universo: módulo novo que precise de CSS novo leva a própria folha (e arquivo novo na raiz entra em
+  `scripts/montar-site.sh`).
+- **Limites.** Suposições a confirmar no aparelho: que `webkitCompassHeading` e o alfa absoluto são magnéticos (o
+  padrão do W3C não fixa a referência do segundo; a fonte do WebKit não pôde ser lida daqui) e que o alfa do iPhone
+  não deriva enquanto o aparelho fica erguido. A bússola de um celular erra alguns graus e piora perto de metal e
+  ímãs; a tela mostra a incerteza que o iPhone informa e pede para calibrar acima de `BUSSOLA.incertezaMaxGraus`.
+  Sem imagem da câmera, mirar pela traseira do aparelho tem a precisão do gesto, de poucos graus. O app é travado
+  em retrato (manifest); em paisagem os eixos da tela não são corrigidos.
