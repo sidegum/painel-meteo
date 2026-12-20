@@ -13,6 +13,7 @@ import { TIPOS_OBJETO } from './globo-estrelas.js';
 import { fisicaEstelar } from './globo-estrela-perto.js';
 import { lugarDaFoto } from './globo-fotos.js';
 import { abrirObservatorio } from './globo-observar.js';
+import { blocoBussola } from './globo-bussola.js';
 
 /** Número em pt-BR com separador de milhar a partir de 10.000 (regra do CLDR para o português). */
 const num = (v, casas = 0) => (Number.isFinite(v) ? v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas }) : null);
@@ -421,9 +422,21 @@ export function criarBlocoCeu(pai, estadoApp, estacoes, aoMudarAltura) {
       el('h3', { class: 'ceu-sub', text: 'Onde olhar' }),
       desenhoCeu(o),
       el('p', { class: 'ceu-frase', text: o.instrucao }),
+      bussolaDoItem(it, o),
       o.referencia ? el('p', { class: 'ceu-frase', text: textoReferencia(o) }) : null,
       o.aviso ? el('p', { class: 'ceu-aviso', text: o.aviso }) : null) : null;
     mostrarInfo(it.titulo, el('p', { class: 'ceu-frase', text: it.frase }), onde, extra, notaFonte());
+  }
+
+  /**
+   * Bússola do item: acompanha o astro ao vivo quando ele já está acima do horizonte (Lua e planetas); nos demais
+   * casos aponta para a posição do horário da instrução (passagem de satélite, encontro, astro que ainda vai nascer).
+   */
+  function bussolaDoItem(it, o) {
+    const local = ultimo.local, obs = C.observador(local.lat, local.lon, local.altitudeM || 0);
+    const aoVivo = (it.tipo === 'planeta' || it.tipo === 'lua') && C.posicaoNoCeu(it.corpo, obs, Date.now()).altura > 0;
+    return blocoBussola({ nome: o.rotuloAlvo, local, quando: aoVivo ? 'agora' : `às ${hora(o.ms, fusoS(estadoApp()))}`,
+      alvo: () => (aoVivo ? C.posicaoNoCeu(it.corpo, obs, Date.now()) : { azimute: o.azimute, altura: o.altura }) });
   }
 
   function abrirLista() {

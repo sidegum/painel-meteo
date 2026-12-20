@@ -9,6 +9,7 @@ import * as C from './ceu.js';
 import * as O from './observacao.js';
 import { TIPOS_OBJETO } from './globo-estrelas.js';
 import { lugarDaFoto } from './globo-fotos.js';
+import { blocoBussola } from './globo-bussola.js';
 
 // ------------------------------------------------------------------ 1. equipamento e preferências
 
@@ -649,6 +650,7 @@ function abrirAlvo(alvo, trocarAba = true) {
   D.palco.replaceChildren(cab, el('div', { class: 'obs-ficha' },
     el('div', {}, lugarDaFoto(alvo.ob?.id, alvo.nome),
       el('h4', { class: 'obs-h', text: 'Para onde apontar agora' }), D.agora,
+      blocoBussola({ nome: alvo.nome, local: { lat: S.obs.latitude, lon: S.obs.longitude }, alvo: () => { const a = O.apontamento(coord(alvo), S.obs, Date.now()); return { azimute: a.azimute, altura: a.altura }; } }),
       el('h4', { class: 'obs-h', text: 'Carta de busca' }), el('div', { class: 'obs-tempo-linha' }, D.horaAlvo, D.faixaAlvo, D.campos), D.cartaBusca, D.instante),
     el('div', {}, el('h4', { class: 'obs-h', text: 'Altura ao longo da noite' }), D.curva, blocoPlano(alvo, plano),
       blocoVariasNoites(alvo), D.extra, blocoCatalogo(alvo))),
