@@ -220,21 +220,20 @@ test('METAR da IEM: °F → °C, nós → km/h, rajada só quando informada', as
 // ------------------------------------------------------------------ temperatura hora a hora
 
 import { seriesPorHora, obsPorHora, diasHorarios, ajustarHorario, validarHorario, ajusteFinal } from '../scripts/lib/temperatura-horaria.mjs';
-import { temperaturaHoraria, prepararCorrecaoDia } from '../js/analise.js';
+import { temperaturaHoraria, prepararCorrecaoDia, correcaoTemperaturaDia, extremosComMedicao } from '../js/analise.js';
 
 // Viés sintético do modelo por hora do dia: frio demais à tarde (−3 °C às 15 h), quente de madrugada (+1 °C).
 const viesSint = (h) => -3 * Math.max(0, Math.sin((h - 9) / 12 * Math.PI)) + (h < 6 ? 1 : 0);
 function horarioSintetico(dias, comLeads) {
-  const t = { dias: {} }, diario = { dias: {} };
+  const t = { dias: {} };
   for (let k = 0; k < dias; k++) {
     const d = new Date(Date.UTC(2024, 0, 1) + k * 86400000).toISOString().slice(0, 10);
     const ruido = (h) => ((k * 7 + h * 13) % 11 - 5) / 10; // determinístico, média ~0
     const o = Array.from({ length: 24 }, (_, h) => 18 + 8 * Math.max(0, Math.sin((h - 7) / 14 * Math.PI)) + ruido(h));
     const prev = o.map((v, h) => Math.round((v + viesSint(h) + ruido(23 - h)) * 10) / 10);
     t.dias[d] = { o, ecmwf_ifs: { h0: prev, ...(comLeads ? { p1: prev } : {}) } };
-    diario.dias[d] = { obs: { tmax: Math.max(...o) + 0.4, tmin: Math.min(...o) - 0.3 } };
   }
-  return { t, diario };
+  return { t };
 }
 
 test('hora a hora: resposta da Open-Meteo e medições viram 24 valores por dia local', () => {
@@ -248,20 +247,89 @@ test('hora a hora: resposta da Open-Meteo e medições viram 24 valores por dia 
 });
 
 test('hora a hora: recupera o viés de cada hora e vence o método diário fora da amostra', () => {
-  const { t, diario } = horarioSintetico(400, true);
-  const d0 = diasHorarios(t, 'ecmwf_ifs', 'h0', diario), d1 = diasHorarios(t, 'ecmwf_ifs', 'p1', diario);
+  const { t } = horarioSintetico(400, true);
+  const d0 = diasHorarios(t, 'ecmwf_ifs', 'h0'), d1 = diasHorarios(t, 'ecmwf_ifs', 'p1');
   assert.equal(d1.length, 400);
+  // máxima e mínima medidas do dia = maior e menor leitura horária (a mesma medida que o app mostra)
+  assert.equal(d1[0].tmax, Math.max(...t.dias[d1[0].data].o));
+  assert.equal(d1[0].tmin, Math.min(...t.dias[d1[0].data].o));
   const aj = ajustarHorario(d1, ajustarHorario(d0));
   assert.ok(Math.abs(aj.porEstacao.verao[15] - viesSint(15)) < 0.2);
   assert.ok(Math.abs(aj.porEstacao.inverno[3] - 1) < 0.2);
   // método diário de comparação: corrige a máxima pelo viés médio da máxima (sem saber a hora)
   const v = validarHorario(d1, d0, () => () => ({ tmax: -2.6, tmin: 0.9 }));
   assert.ok(v.horaria.horaria.mae < v.horaria.diaria.mae && v.horaria.diaria.mae < v.horaria.bruta.mae);
-  assert.ok(v.tmax.horaria.mae < 0.3); // o ajuste residual da máxima pega o pico entre duas horas
+  assert.ok(v.tmax.horaria.mae < 0.5 && Math.abs(v.tmax.horaria.vies) < 0.1); // máxima sem viés contra a maior leitura horária
+  assert.ok(Math.abs(v.tarde.horaria.vies) < 0.1);                            // e a tarde não fica quente demais por causa dela
   assert.equal(v.usar, true);
+  assert.equal(v.porDia.get(d1[0].data).obsTmax, d1[0].tmax);
   const fim = ajusteFinal(d1, d0);
   assert.equal(fim.vies.verao.length, 24);
-  assert.ok(fim.pico.tmax.verao < 0); // máxima medida (hora anterior) acima da leitura da hora cheia
+  assert.ok(Math.abs(fim.pico.tmax.verao) < 0.3); // resíduo pequeno: a curva já está na medida das leituras horárias
+  // antecedência 0 (hoje): a base sozinha, validada contra a previsão bruta
+  const v0 = validarHorario(d0, [], () => null), fim0 = ajusteFinal(d0, []);
+  assert.equal(v0.usar, true);
+  assert.equal(fim0.vies.verao.length, 24);
+});
+
+test('hora a hora: dia com poucas leituras não entra na máxima e na mínima medidas', () => {
+  const { t } = horarioSintetico(3, false);
+  const d = Object.keys(t.dias)[1];
+  t.dias[d].o = t.dias[d].o.map((v, h) => (h >= 14 && h <= 16 ? null : v)); // 21 leituras: o pico pode ter caído na falha
+  const dias = diasHorarios(t, 'ecmwf_ifs', 'h0');
+  assert.equal(dias.length, 3);
+  assert.equal(dias[1].tmax, null);
+  assert.equal(dias[1].tmin, null);
+  assert.ok(dias[0].tmax > dias[0].tmin);
+});
+
+test('temperatura de hoje: tabela da antecedência 0; sem ela, a da véspera; aprendizado recente não soma à tabela horária', () => {
+  const vh = (x) => Array(24).fill(x);
+  const todas = (x) => ({ verao: vh(x), outono: vh(x), inverno: vh(x), primavera: vh(x) });
+  const pico = { tmax: { verao: -0.3 }, tmin: { verao: 0.1 } };
+  const leads = { 0: { usar: true, vies: todas(-1), pico }, 1: { usar: true, vies: todas(-2), pico } };
+  const calib = { ...CALIB, temperaturaHoraria: { modelos: { ecmwf_ifs: { leads } } } };
+  assert.equal(temperaturaHoraria(calib, 'ecmwf_ifs', 1, 1, true).viesHora[15], -1);
+  assert.equal(temperaturaHoraria(calib, 'ecmwf_ifs', 1, 1).viesHora[15], -2);
+  const semZero = { ...CALIB, temperaturaHoraria: { modelos: { ecmwf_ifs: { leads: { 1: leads[1] } } } } };
+  assert.equal(temperaturaHoraria(semZero, 'ecmwf_ifs', 1, 1, true).viesHora[15], -2);
+  // no app: hoje com a tabela 0, amanhã com a tabela 1
+  const p = previsaoTeste();
+  const bruta = p.modelos.ecmwf_ifs.vars.temperature_2m;
+  const c = calibrarPrevisao(p, { calib, aprendizado: null, refMs: p.horas[0] });
+  const hoje = prepararCorrecaoDia(bruta.slice(0, 24), bruta.slice(0, 24).map((_, h) => h), vh(-1), { tmax: -0.3, tmin: 0.1 });
+  assert.equal(c.modelos.ecmwf_ifs.vars.temperature_2m[15], hoje(bruta[15], 15));
+  if (bruta.length >= 48) {
+    const amanha = prepararCorrecaoDia(bruta.slice(24, 48), bruta.slice(24, 48).map((_, h) => h), vh(-2), { tmax: -0.3, tmin: 0.1 });
+    assert.equal(c.modelos.ecmwf_ifs.vars.temperature_2m[39], amanha(bruta[39], 15));
+  }
+  // com a tabela horária, o viés recente do Worker não altera os extremos; sem ela, entra como antes
+  const apr = { ecmwf_ifs: { 1: { viesTmax: -3, amostrasTmax: 60, viesTmin: -2, amostrasTmin: 60 } } };
+  assert.deepEqual(correcaoTemperaturaDia(calib, apr, 'ecmwf_ifs', 1, 1).extremos, { tmax: -0.3, tmin: 0.1 });
+  const semHoraria = correcaoTemperaturaDia(CALIB, apr, 'ecmwf_ifs', 1, 1);
+  assert.equal(semHoraria.viesHora, null);
+  assert.ok(semHoraria.extremos.tmax < -1);
+});
+
+test('máxima e mínima de hoje contam o que a estação já mediu', () => {
+  const H = 3600000, t0 = Date.UTC(2026, 11, 20, 3); // 00 h local
+  const horas = Array.from({ length: 24 }, (_, i) => t0 + i * H), idx = horas.map((_, i) => i);
+  const prev = horas.map((_, i) => 22 + 8 * Math.max(0, Math.sin((i - 7) / 14 * Math.PI))); // máxima prevista 30 °C às 14 h
+  // até as 16 h a estação mediu mais quente que a previsão (32,2 às 16 h) e uma madrugada mais fria (20,5)
+  const leituras = [{ ms: t0 + 5 * H, temperatura: 20.5 }, { ms: t0 + 15 * H, temperatura: 31.6 }, { ms: t0 + 16 * H, temperatura: 32.2 },
+    { ms: t0 - 3 * H, temperatura: 35 },          // ontem: não conta
+    { ms: t0 + 12 * H, temperatura: 9999 }];      // leitura inválida: vale a previsão da hora
+  const e = extremosComMedicao(prev, horas, idx, leituras);
+  assert.equal(e.tmax, 32.2);
+  assert.equal(e.tmin, 20.5);
+  assert.equal(e.medidas, 3);
+  // sem leituras, é só a previsão
+  const s = extremosComMedicao(prev, horas, idx, []);
+  assert.equal(s.tmax, Math.max(...prev));
+  assert.equal(s.medidas, 0);
+  // a leitura substitui a previsão da hora: máxima prevista de 30 °C às 14 h, medida 28 °C nessa hora
+  const m = extremosComMedicao(prev, horas, idx, [{ ms: t0 + 14 * H, temperatura: 28 }]);
+  assert.ok(m.tmax < 30 && m.tmax > 28);
 });
 
 test('hora a hora no app: mesma conta do script, máxima do gráfico = máxima do dia', () => {

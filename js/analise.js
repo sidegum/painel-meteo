@@ -831,12 +831,37 @@ export function ancorarTemperatura(prev, medida, modeloRef, agoraMs) {
 }
 
 /**
+ * Máxima e mínima de hoje juntando o que já foi medido com o que ainda falta do dia: o dia não pode ter máxima
+ * abaixo (nem mínima acima) de uma temperatura que a estação já registrou. Cada hora do dia entra com a
+ * leitura da estação quando há uma a até 30 min dela; sem leitura (hora futura ou falha da estação), com a
+ * previsão, que nas horas futuras já vem ancorada na última medição (ancorarTemperatura).
+ * @param {(number|null)[]} temperaturas série horária prevista (toda a previsão)
+ * @param {number[]} horas epoch ms de cada posição da série
+ * @param {number[]} idxDia índices das horas do dia local (indicesDoDia)
+ * @param {{ms:number, temperatura:number|null}[]} leituras série da estação (qualquer período; só as do dia contam)
+ * @returns {{tmin:number|null, tmax:number|null, medidas:number}} medidas: horas do dia cobertas por leitura
+ */
+export function extremosComMedicao(temperaturas, horas, idxDia, leituras) {
+  const TOL = 30 * 60000;
+  const validas = (leituras || []).filter((l) => leituraValida('temperatura', l.temperatura));
+  let medidas = 0;
+  const valores = idxDia.map((i) => {
+    let perto = null;
+    for (const l of validas) if (Math.abs(l.ms - horas[i]) <= TOL && (!perto || Math.abs(l.ms - horas[i]) < Math.abs(perto.ms - horas[i]))) perto = l;
+    if (perto) { medidas++; return perto.temperatura; }
+    return temperaturas?.[i];
+  });
+  return { tmin: minimo(valores), tmax: maximo(valores), medidas };
+}
+
+/**
  * Aplica a calibração às séries horárias de cada modelo, antes de qualquer análise, para que todas as telas
  * (primeira tela, gráficos, semana, comparação, pressão) usem os mesmos valores. Não altera o objeto original.
  *
  * - Temperatura (temperature_2m e a temperatura "current"): por dia local, correcaoTemperaturaDia decide a
  *   correção (hora a hora quando o histórico horário foi aprovado para o modelo; senão, só máxima e mínima) e
- *   prepararCorrecaoDia a aplica. A máxima do gráfico horário é exatamente a máxima corrigida do dia.
+ *   prepararCorrecaoDia a aplica. A máxima do gráfico horário é exatamente a máxima corrigida do dia. O dia de
+ *   hoje usa a tabela horária da antecedência 0 (curto prazo), quando existe; os outros, a da sua antecedência.
  * - Rajada e vento (wind_gusts_10m, wind_speed_10m): multiplicados pelo fator da antecedência e estação do ano.
  * - Ponto de orvalho (dew_point_2m): menos o viés da hora do dia (orvalhoHorario), quando aprovado; umidade
  *   relativa e sensação térmica (apparent_temperature) recalculadas com temperatura, orvalho e vento corrigidos
@@ -844,7 +869,7 @@ export function ancorarTemperatura(prev, medida, modeloRef, agoraMs) {
  * - Chuva (precipitation): o total de cada dia local passa pela tabela de quantis do modelo (mapearChuva) e as
  *   horas do dia são escaladas na mesma proporção; a soma do dia no gráfico é o total corrigido.
  * A antecedência de um dia é a distância em dias do dia de referência (o dia em que a previsão foi buscada),
- * com mínimo 1, igual ao uso em analisarDia.
+ * com mínimo 1, igual ao uso em analisarDia; só a temperatura hora a hora distingue hoje (0) de amanhã (1).
  *
  * @param {object} prev previsão normalizada (js/dados.js: normalizarPrevisao)
  * @param {{calib?:object|null, aprendizado?:object|null, refMs:number}} op calib: dados/calibracao.json (já
@@ -873,7 +898,7 @@ export function calibrarPrevisao(prev, { calib = null, aprendizado = null, refMs
       let mudou = false, horaria = false;
       for (const [d, idx] of indicesDia) {
         const lead = leadDoDia(d), mes = Number(d.slice(5, 7));
-        const c = correcaoTemperaturaDia(calib, aprendizado, m, lead, mes);
+        const c = correcaoTemperaturaDia(calib, aprendizado, m, lead, mes, d <= hoje);
         if (c.viesHora) horaria = true;
         if (c.viesHora || c.extremos.tmax || c.extremos.tmin) mudou = true;
         const corrigir = prepararCorrecaoDia(idx.map((i) => t[i]), idx.map((i) => locais[i].hora), c.viesHora, c.extremos);
@@ -916,10 +941,14 @@ export function calibrarPrevisao(prev, { calib = null, aprendizado = null, refMs
  * Correção horária aprovada do histórico (calib.temperaturaHoraria, gerada por scripts/calibrar.mjs) para um
  * modelo, antecedência e mês: o viés de cada hora do dia (previsto − medido) e o ajuste residual da máxima e
  * da mínima depois dele. null quando o modelo não tem correção horária ou a validação não a aprovou.
+ * Com `hoje`, vale a tabela da antecedência 0 (primeiras horas de cada rodada, a mais próxima da previsão que o
+ * app mostra para o dia corrente); sem ela no arquivo (calibração antiga em cache), a da véspera.
+ * @param {boolean} [hoje] o dia corrigido é o dia de hoje
  * @returns {{viesHora:number[], pico:{tmax:number, tmin:number}}|null}
  */
-export function temperaturaHoraria(calib, modelo, lead, mes) {
-  const y = calib?.temperaturaHoraria?.modelos?.[modelo]?.leads?.[leadDe(lead)], est = estacaoDoAno(mes);
+export function temperaturaHoraria(calib, modelo, lead, mes, hoje = false) {
+  const leads = calib?.temperaturaHoraria?.modelos?.[modelo]?.leads, est = estacaoDoAno(mes);
+  const y = (hoje && leads?.[0]) || leads?.[leadDe(lead)];
   const vh = y?.usar ? y.vies?.[est] : null;
   if (!Array.isArray(vh) || vh.length !== 24 || !vh.every(valido)) return null;
   const p = (c) => (valido(y.pico?.[c]?.[est]) ? y.pico[c][est] : 0);
@@ -927,21 +956,23 @@ export function temperaturaHoraria(calib, modelo, lead, mes) {
 }
 
 /**
- * Correção de temperatura de um dia local de um modelo, juntando as três fontes numa só regra:
+ * Correção de temperatura de um dia local de um modelo, numa só regra:
  * 1. histórico hora a hora (temperaturaHoraria), quando aprovado: viés de cada hora + ajuste residual de
- *    máxima e mínima; senão, histórico diário de máxima e mínima (viesHistorico);
- * 2. aprendizado recente do Worker (viés da máxima e da mínima brutas), misturado ao histórico diário por
- *    correcaoTemperatura; o que ele acrescenta ao histórico diário soma-se aos extremos.
+ *    máxima e mínima. Vale sozinho: o aprendizado recente do Worker não entra. Medido em quatro anos, o desvio
+ *    dos últimos 30 a 90 dias não reduz o erro do dia seguinte depois da tabela por hora e estação do ano
+ *    (ECMWF, véspera: 1,30 → 1,30 °C na máxima), e a soma antiga distorcia a correção em até 0,5 °C: o Worker
+ *    mede a máxima pela leitura horária e mistura duas estações do ano na janela, o histórico diário usava a
+ *    máxima absoluta, e a mínima (sem histórico diário aprovado) era corrigida duas vezes;
+ * 2. sem tabela horária aprovada: histórico diário de máxima e mínima (viesHistorico) misturado ao aprendizado
+ *    recente do Worker por correcaoTemperatura (longe da estação de calibração, só o aprendizado).
+ * @param {boolean} [hoje] o dia é o dia de hoje (usa a tabela horária da antecedência 0)
  * @returns {{viesHora:number[]|null, extremos:{tmax:number, tmin:number}}}
  */
-export function correcaoTemperaturaDia(calib, aprendizado, modelo, lead, mes) {
+export function correcaoTemperaturaDia(calib, aprendizado, modelo, lead, mes, hoje = false) {
+  const h = calib ? temperaturaHoraria(calib, modelo, lead, mes, hoje) : null;
+  if (h) return { viesHora: h.viesHora, extremos: h.pico };
   const diario = calib ? viesHistorico(calib, modelo, lead, mes) : { tmax: null, tmin: null };
-  const misturado = correcaoTemperatura(aprendizado?.[modelo]?.[leadDe(lead)], calib ? diario : null);
-  const h = calib ? temperaturaHoraria(calib, modelo, lead, mes) : null;
-  if (!h) return { viesHora: null, extremos: misturado };
-  // parte do aprendizado recente que vai além do histórico diário (zero sem Worker)
-  const extra = (c) => (aprendizado ? misturado[c] - (valido(diario[c]) ? diario[c] : 0) : 0);
-  return { viesHora: h.viesHora, extremos: { tmax: h.pico.tmax + extra('tmax'), tmin: h.pico.tmin + extra('tmin') } };
+  return { viesHora: null, extremos: correcaoTemperatura(aprendizado?.[modelo]?.[leadDe(lead)], calib ? diario : null) };
 }
 
 /**

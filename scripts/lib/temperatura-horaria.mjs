@@ -11,9 +11,16 @@
 //   <modelo>.p1…p5  Previous Runs API, previsto 1 a 5 dias antes (ECMWF IFS só desde out/2025)
 //
 // Ajuste em duas etapas, as mesmas que o app aplica (prepararCorrecaoDia em js/analise.js):
-// 1. viés por hora do dia e estação do ano. O da antecedência 0 (quatro anos) é a base; o de cada antecedência
-//    1 a 5 parte dele e se afasta na medida dos dias medidos: (n · média + K · base) / (n + K).
-// 2. ajuste residual da máxima e da mínima do dia (a medida da hora cheia não pega o pico entre duas horas).
+// 1. viés por hora do dia e estação do ano. O da antecedência 0 (quatro anos) é a base e é o que o app aplica
+//    ao dia de hoje; o de cada antecedência 1 a 5 parte dele e se afasta na medida dos dias medidos:
+//    (n · média + K · base) / (n + K).
+// 2. ajuste residual da máxima e da mínima do dia: depois do viés por hora, a maior e a menor hora da previsão
+//    ainda ficam aquém da maior e da menor hora medidas (o modelo acerta o pico em horas diferentes a cada dia e
+//    a média por hora o achata).
+// Tudo na mesma medida: a leitura da hora cheia. A máxima e a mínima do dia são a maior e a menor leitura
+// horária, que é o que o app mostra como medido ("Agora", "Previsto x medido") e o que o Worker confere. Até a
+// 1.20.0 o passo 2 mirava a máxima absoluta do INMET (o pico de um minuto entre duas leituras, ~0,5 °C acima no
+// verão) e esticava a tarde inteira até ela: a curva de hoje ficava 0,7 a 1,1 °C quente demais das 10 h às 18 h.
 // Validação: deixa um mês de fora (inclusive da base), ajusta com o resto e mede o mês deixado de fora,
 // comparando a previsão bruta, o método diário (só máxima e mínima) e o método horário.
 
@@ -24,6 +31,7 @@ export const MODELOS_HORARIO = ['ecmwf_ifs', 'ecmwf_aifs025_single', 'ukmo_globa
 export const LEADS_HORARIO = [1, 2, 3, 4, 5];
 export const PARAM_HORARIO = {
   minHorasDia: 20,     // dia só entra com 20 horas com previsão e medição
+  minHorasExtremos: 22, // máxima e mínima medidas do dia só com 22 leituras horárias (senão o pico pode ter caído na falha)
   encolhimento: 20,    // K em dias, como na calibração diária
   minDias: 60,         // mínimo de dias para estimar o viés horário
   tarde: [12, 18],     // horas locais do "meio da tarde" no relatório (12 h a 18 h, inclusive)
@@ -32,6 +40,8 @@ const HORAS = Array.from({ length: 24 }, (_, h) => h);
 
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
 const r1 = (v) => Math.round(v * 10) / 10;
+const maxDe = (s) => { const xs = s.filter(num); return xs.length ? Math.max(...xs) : null; };
+const minDe = (s) => { const xs = s.filter(num); return xs.length ? Math.min(...xs) : null; };
 
 // ------------------------------------------------------------------ coleta: respostas e medições → 24 valores
 
@@ -81,20 +91,20 @@ export function obsPorHora(horas, campo = 'temp', offsetH = -3) {
  * @param {object} horario tabela dados/historico/A884-horario.json
  * @param {string} modelo identificador Open-Meteo
  * @param {string} chave 'h0' ou 'p1'…'p5'
- * @param {object} [diario] tabela dados/historico/A884-diario.json, para a máxima e a mínima medidas do dia
  * @param {string} [chaveObs] medida comparada: 'o' (temperatura) ou 'od' (ponto de orvalho)
  * @returns {{data:string, mes:string, estacao:string, prev:(number|null)[], obs:(number|null)[], tmax:number|null, tmin:number|null}[]}
+ *   tmax e tmin: maior e menor leitura horária do dia (null com menos de PARAM_HORARIO.minHorasExtremos leituras)
  */
-export function diasHorarios(horario, modelo, chave, diario = null, chaveObs = 'o') {
+export function diasHorarios(horario, modelo, chave, chaveObs = 'o') {
   const out = [];
   for (const [data, linha] of Object.entries(horario.dias || {})) {
     const p = linha[modelo]?.[chave], o = linha[chaveObs];
     if (!p || !o) continue;
     if (HORAS.filter((h) => num(p[h]) && num(o[h])).length < PARAM_HORARIO.minHorasDia) continue;
-    const ob = diario?.dias?.[data]?.obs;
+    const completo = o.filter(num).length >= PARAM_HORARIO.minHorasExtremos;
     out.push({
       data, mes: data.slice(0, 7), estacao: estacaoDoAno(Number(data.slice(5, 7))), prev: p, obs: o,
-      tmax: num(ob?.tmax) ? ob.tmax : null, tmin: num(ob?.tmin) ? ob.tmin : null,
+      tmax: completo ? maxDe(o) : null, tmin: completo ? minDe(o) : null,
     });
   }
   return out.sort((a, b) => (a.data < b.data ? -1 : 1));
@@ -139,12 +149,9 @@ export function corrigirDia(d, viesHora, extremos) {
   return HORAS.map((h) => f(d.prev[h], h));
 }
 
-const maxDe = (s) => { const xs = s.filter(num); return xs.length ? Math.max(...xs) : null; };
-const minDe = (s) => { const xs = s.filter(num); return xs.length ? Math.min(...xs) : null; };
-
 /**
  * Ajuste residual da máxima e da mínima depois do viés horário: viés diário (ajustarVies) entre o extremo da
- * série já corrigida e o extremo medido pelo INMET (máxima e mínima da hora anterior).
+ * série já corrigida e o extremo medido (maior e menor leitura horária do dia, diasHorarios).
  * @returns {{tmax: object|null, tmin: object|null}}
  */
 export function ajustarExtremos(dias, aj) {
@@ -166,7 +173,7 @@ const extremosDe = (ext, est) => ({ tmax: ext.tmax?.porEstacao[est].vies ?? 0, t
  * @param {object[]} dias0 diasHorarios da antecedência 0 (base); pode ser vazio
  * @param {(treino: (mes: string) => boolean) => ((estacao: string) => {tmax:number, tmin:number})|null} metodoDiario
  *   recebe o filtro dos meses de treino e devolve a correção diária por estação do ano ajustada só com eles
- * @returns {{porDia:Map<string, {tmax:number|null, tmin:number|null, horaria:number[], diaria:number[]}>, dias:number, meses:number, horaria:object,
+ * @returns {{porDia:Map<string, {tmax:number|null, tmin:number|null, obsTmax:number|null, obsTmin:number|null, horaria:number[], diaria:number[]}>, dias:number, meses:number, horaria:object,
  *   tarde:object, tmax:object, tmin:object, usar:boolean}|null}
  */
 export function validarHorario(dias, dias0, metodoDiario) {
@@ -197,7 +204,7 @@ export function validarHorario(dias, dias0, metodoDiario) {
           if (h >= t0 && h <= t1) T[nome].push(par);
         }
         const mx = maxDe(s), mn = minDe(s);
-        if (nome === 'horaria') porDia.set(d.data, { ...(porDia.get(d.data) || {}), tmax: mx, tmin: mn, horaria: s });
+        if (nome === 'horaria') porDia.set(d.data, { ...(porDia.get(d.data) || {}), tmax: mx, tmin: mn, obsTmax: d.tmax, obsTmin: d.tmin, horaria: s });
         if (nome === 'diaria') porDia.set(d.data, { ...(porDia.get(d.data) || {}), diaria: s });
         if (num(mx) && num(d.tmax)) MX[nome].push({ prev: mx, obs: d.tmax });
         if (num(mn) && num(d.tmin)) MN[nome].push({ prev: mn, obs: d.tmin });
@@ -210,7 +217,8 @@ export function validarHorario(dias, dias0, metodoDiario) {
   }));
   const r = { porDia, dias: dias.length, meses: meses.length, horaria: resumo(H), tarde: resumo(T), tmax: resumo(MX), tmin: resumo(MN) };
   // Horário só entra se, fora da amostra, reduzir o erro hora a hora em relação ao método diário (ganho mínimo
-  // igual ao da calibração diária) sem piorar a máxima e a mínima do dia.
+  // igual ao da calibração diária) sem piorar a máxima e a mínima do dia. Na antecedência 0 não há método
+  // diário: a comparação é com a previsão bruta.
   const g = (x) => x.horaria.mae <= (1 - PARAM.ganhoMinimo) * x.diaria.mae;
   const naoPiora = (x) => !x.diaria.n || x.horaria.mae <= x.diaria.mae + 0.05;
   r.usar = num(r.horaria.horaria.mae) && g(r.horaria) && naoPiora(r.tmax) && naoPiora(r.tmin);

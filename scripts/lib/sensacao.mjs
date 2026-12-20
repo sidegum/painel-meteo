@@ -21,7 +21,7 @@ const r2 = (v) => Math.round(v * 100) / 100;
  * @returns {{usar:boolean, dias:number, vies:Record<string, number[]>, validacao:{antes:object, depois:object}, porDia:Map<string, number[]>}|null}
  */
 export function calibrarOrvalho(horario, modelo) {
-  const dias = diasHorarios(horario, modelo, 'd1', null, 'od');
+  const dias = diasHorarios(horario, modelo, 'd1', 'od');
   if (dias.length < PARAM_HORARIO.minDias) return null;
   const antes = [], depois = [], porDia = new Map();
   for (const mes of new Set(dias.map((d) => d.mes))) {
