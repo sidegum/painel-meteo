@@ -1362,3 +1362,29 @@ continua uma hipótese.
   janela útil fica antes e depois da passagem (`ladosDoMeridiano`), e a linha do acompanhamento diz quantos pixels
   vale 1″ de erro na escala da imagem (1 / escala). A ficha em duas colunas (≥ 1900 px) agora usa a largura toda:
   a regra de 980 px do computador vinha depois e vencia a de duas colunas.
+
+### 12.q Bússola para achar o astro (1.21.0)
+
+- **Onde aparece.** No bloco "Onde olhar" de cada item do "Céu de hoje" (`bussolaDoItem` em `globo-ceu.js`) e na
+  ficha do alvo do Observatório, abaixo de "Para onde apontar agora". No computador, sem sensores, mostra o rumo e a
+  altura com o norte em cima. No celular, o botão "Apontar com o celular" liga os sensores (no iPhone o acesso é
+  pedido dentro do toque, por `DeviceOrientationEvent.requestPermission`).
+- **Como o aparelho é lido** (`leituraDoAparelho` em `globo-bussola.js`). O celular é segurado deitado e a borda de
+  cima é o ponteiro. Rumo: `webkitCompassHeading` no iPhone (horário, a partir do norte magnético); nos demais, o
+  evento `deviceorientationabsolute`, com rumo = 360° − alfa. Altura apontada: o ângulo beta. As leituras passam por
+  média móvel no círculo (`BUSSOLA.suavizacao`).
+- **Norte verdadeiro.** O azimute dos astros é contado do norte verdadeiro e a bússola mede o magnético. A diferença
+  é a declinação magnética, calculada em `js/magnetismo.js` pelo World Magnetic Model 2025 (coeficientes em
+  `vendor/wmm/wmm-2025.js`, válidos até novembro de 2029). Em Campo Bom ela é de 18,0° para oeste em dezembro de
+  2026: sem a correção, o erro seria maior que o campo de um binóculo. `test/magnetismo.test.mjs` confere a
+  declinação com 20 valores de teste oficiais do WMM2025 (diferença máxima aceita de 0,011°).
+- **Acerto.** `correcao` dá quanto virar e quanto levantar; o alvo conta como apontado quando as duas diferenças
+  cabem em `BUSSOLA.toleranciaGraus` (4°), com a de rumo medida como arco no céu (× cos da altura). O acerto muda a
+  cor do mostrador e vibra onde o navegador permite (o Safari do iPhone não vibra).
+- **Alvo.** Lua e planetas já acima do horizonte são acompanhados ao vivo (posição recalculada a cada segundo); nos
+  outros casos a bússola aponta para a posição do horário da instrução.
+- **Limites.** Suposição a confirmar no aparelho: que `webkitCompassHeading` e o alfa absoluto são magnéticos (é o
+  que a documentação da Apple descreve para o primeiro; o padrão do W3C não fixa a referência do segundo). A
+  precisão de uma bússola de celular é de alguns graus e piora perto de metal e ímãs; com incerteza informada acima
+  de `BUSSOLA.incertezaMaxGraus` a tela pede para calibrar. Com o aparelho quase em pé (beta > 80°) o rumo da borda
+  de cima deixa de valer e a tela pede para deitá-lo. Em modo paisagem os eixos trocam: use em pé.
