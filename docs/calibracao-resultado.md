@@ -1,6 +1,6 @@
 # Resultado da calibração (gerado automaticamente)
 
-Gerado em 2026-12-20 23:00 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
+Gerado em 2026-12-20 23:06 UTC por `scripts/calibrar.mjs`. Método em [CALIBRACAO.md](CALIBRACAO.md).
 
 Estação: INMET A884 Campo Bom. Medições de 2021-03-01 a 2026-11-30 (2101 dias válidos).
 
@@ -215,19 +215,19 @@ Antecedências de 1 a 5 dias somadas. Usada quando o acerto sim/não sobe pelo m
 | ICON | 3 | 81% | 82% | 36% | 1,27 | 0,99 | 4,7 |
 | ICON | 5 | 77% | 77% | 42% | 1,32 | 1,10 | 5,5 |
 
-## Porto Alegre Jardim Botânico (A801), sem correção: 2101 dias de 2021-03-01 a 2026-11-30
+## Porto Alegre Jardim Botânico (A801), sem correção: 2109 dias de 2021-03-01 a 2026-12-19
 
 | Modelo | Antecedência | Acerto sim/não | Erro chuva (mm) | Erro máxima (°C) | Erro rajada (km/h) | Dias |
 |---|---|---|---|---|---|---|
-| ECMWF IFS | 1 | 78% | 3,3 | 1,6 | – | 413 |
-| ECMWF IFS | 3 | 73% | 3,7 | 1,8 | – | 400 |
-| ECMWF IFS | 5 | 71% | 4,4 | 2,1 | – | 409 |
-| ECMWF AIFS | 1 | 77% | 2,8 | 1,9 | – | 638 |
-| ECMWF AIFS | 3 | 75% | 2,9 | 1,8 | – | 636 |
-| ECMWF AIFS | 5 | 70% | 3,5 | 2,0 | – | 622 |
-| UKMO 10 km | 1 | 81% | 3,4 | 1,4 | 23,8 | 677 |
-| UKMO 10 km | 3 | 78% | 4,2 | 1,7 | 27,1 | 677 |
-| UKMO 10 km | 5 | 74% | 4,8 | 2,1 | 23,3 | 672 |
+| ECMWF IFS | 1 | 78% | 3,4 | 1,6 | – | 420 |
+| ECMWF IFS | 3 | 74% | 3,9 | 1,9 | – | 407 |
+| ECMWF IFS | 5 | 71% | 4,5 | 2,1 | – | 416 |
+| ECMWF AIFS | 1 | 77% | 2,9 | 1,9 | – | 645 |
+| ECMWF AIFS | 3 | 75% | 3,0 | 1,8 | – | 643 |
+| ECMWF AIFS | 5 | 71% | 3,6 | 2,0 | – | 629 |
+| UKMO 10 km | 1 | 81% | 3,5 | 1,4 | 23,7 | 684 |
+| UKMO 10 km | 3 | 78% | 4,3 | 1,7 | 26,8 | 684 |
+| UKMO 10 km | 5 | 74% | 4,9 | 2,1 | 23,1 | 679 |
 
 ## Canoas (SBCO), sem correção: 2120 dias de 2021-03-01 a 2026-12-19
 

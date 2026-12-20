@@ -6,7 +6,7 @@
     "lat": -29.945,
     "lon": -51.144
   },
-  "atualizadoEm": "2026-12-20T23:00:29.889Z",
+  "atualizadoEm": "2026-12-20T23:06:19.241Z",
   "fontes": {
     "medicoes": "METAR SBCO Canoas, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
     "previsoes": "Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes"

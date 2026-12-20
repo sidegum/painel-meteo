@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "geradoEm": "2026-12-20T23:00:51.033Z",
+ "geradoEm": "2026-12-20T23:06:40.595Z",
  "estacao": {
   "id": "A884",
   "nome": "Campo Bom",
@@ -278,123 +278,123 @@
    },
    "periodo": {
     "ini": "2021-03-01",
-    "fim": "2026-11-30",
-    "diasComMedicao": 2101
+    "fim": "2026-12-19",
+    "diasComMedicao": 2109
    },
    "fontes": {
-    "medicoes": "INMET, BDMEP (portal.inmet.gov.br/dadoshistoricos), estação automática A801 Porto Alegre Jardim Botânico",
+    "medicoes": "INMET, BDMEP (portal.inmet.gov.br/dadoshistoricos), estação automática A801 Porto Alegre Jardim Botânico; dias depois do arquivo anual: leituras horárias do INMET guardadas pelo Worker do painel",
     "previsoes": "Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes"
    },
    "modelos": {
     "ecmwf_ifs": {
      "1": {
-      "n": 413,
-      "acertoChuva": 0.775,
-      "maeChuva": 3.32,
-      "maeTmax": 1.61,
+      "n": 420,
+      "acertoChuva": 0.776,
+      "maeChuva": 3.39,
+      "maeTmax": 1.6,
       "maeRajada": null
      },
      "2": {
-      "n": 406,
-      "acertoChuva": 0.764,
-      "maeChuva": 3.81,
-      "maeTmax": 1.72,
+      "n": 413,
+      "acertoChuva": 0.765,
+      "maeChuva": 3.95,
+      "maeTmax": 1.73,
       "maeRajada": null
      },
      "3": {
-      "n": 400,
-      "acertoChuva": 0.733,
-      "maeChuva": 3.74,
-      "maeTmax": 1.84,
+      "n": 407,
+      "acertoChuva": 0.735,
+      "maeChuva": 3.94,
+      "maeTmax": 1.85,
       "maeRajada": null
      },
      "4": {
-      "n": 417,
-      "acertoChuva": 0.734,
-      "maeChuva": 3.66,
-      "maeTmax": 2,
+      "n": 424,
+      "acertoChuva": 0.736,
+      "maeChuva": 3.87,
+      "maeTmax": 2.02,
       "maeRajada": null
      },
      "5": {
-      "n": 409,
-      "acertoChuva": 0.711,
-      "maeChuva": 4.39,
-      "maeTmax": 2.11,
+      "n": 416,
+      "acertoChuva": 0.714,
+      "maeChuva": 4.52,
+      "maeTmax": 2.12,
       "maeRajada": null
      }
     },
     "ecmwf_aifs025_single": {
      "1": {
-      "n": 638,
-      "acertoChuva": 0.772,
-      "maeChuva": 2.82,
+      "n": 645,
+      "acertoChuva": 0.773,
+      "maeChuva": 2.89,
       "maeTmax": 1.86,
       "maeRajada": null
      },
      "2": {
-      "n": 637,
+      "n": 644,
       "acertoChuva": 0.758,
-      "maeChuva": 2.9,
+      "maeChuva": 2.96,
       "maeTmax": 1.85,
       "maeRajada": null
      },
      "3": {
-      "n": 636,
-      "acertoChuva": 0.752,
-      "maeChuva": 2.92,
+      "n": 643,
+      "acertoChuva": 0.753,
+      "maeChuva": 3.02,
       "maeTmax": 1.82,
       "maeRajada": null
      },
      "4": {
-      "n": 622,
-      "acertoChuva": 0.741,
-      "maeChuva": 3.24,
+      "n": 629,
+      "acertoChuva": 0.743,
+      "maeChuva": 3.34,
       "maeTmax": 1.89,
       "maeRajada": null
      },
      "5": {
-      "n": 622,
-      "acertoChuva": 0.704,
-      "maeChuva": 3.53,
+      "n": 629,
+      "acertoChuva": 0.706,
+      "maeChuva": 3.63,
       "maeTmax": 2.03,
       "maeRajada": null
      }
     },
     "ukmo_global_deterministic_10km": {
      "1": {
-      "n": 677,
-      "acertoChuva": 0.812,
-      "maeChuva": 3.42,
+      "n": 684,
+      "acertoChuva": 0.814,
+      "maeChuva": 3.5,
       "maeTmax": 1.44,
-      "maeRajada": 23.83
+      "maeRajada": 23.67
      },
      "2": {
-      "n": 716,
+      "n": 723,
       "acertoChuva": 0.798,
-      "maeChuva": 3.82,
-      "maeTmax": 1.69,
-      "maeRajada": 11.67
+      "maeChuva": 3.89,
+      "maeTmax": 1.68,
+      "maeRajada": 11.63
      },
      "3": {
-      "n": 677,
-      "acertoChuva": 0.777,
-      "maeChuva": 4.19,
+      "n": 684,
+      "acertoChuva": 0.776,
+      "maeChuva": 4.3,
       "maeTmax": 1.72,
-      "maeRajada": 27.06
+      "maeRajada": 26.83
      },
      "4": {
-      "n": 627,
-      "acertoChuva": 0.755,
-      "maeChuva": 4.61,
-      "maeTmax": 1.87,
-      "maeRajada": 12.11
+      "n": 634,
+      "acertoChuva": 0.754,
+      "maeChuva": 4.66,
+      "maeTmax": 1.88,
+      "maeRajada": 12.08
      },
      "5": {
-      "n": 672,
-      "acertoChuva": 0.735,
-      "maeChuva": 4.83,
-      "maeTmax": 2.06,
-      "maeRajada": 23.27
+      "n": 679,
+      "acertoChuva": 0.736,
+      "maeChuva": 4.89,
+      "maeTmax": 2.07,
+      "maeRajada": 23.07
      }
     }
    }
