@@ -70,6 +70,20 @@ export function fraseDaCorrecao(c, nome) {
   return texto ? `${texto[0].toUpperCase()}${texto.slice(1)}.` : 'Quase: ajuste devagar.';
 }
 
+/**
+ * Folha de estilos da bússola, carregada uma vez pelo próprio módulo (ver o comentário em globo-bussola.css).
+ * @returns {Promise<void>} resolve quando as regras estão aplicadas, ou se a folha não pôde ser lida
+ */
+let estilo = null;
+function carregarEstilo() {
+  estilo ||= new Promise((ok) => {
+    const link = el('link', { rel: 'stylesheet', href: new URL('../globo-bussola.css', import.meta.url).href });
+    link.addEventListener('load', ok); link.addEventListener('error', ok);
+    document.head.append(link);
+  });
+  return estilo;
+}
+
 const temSensores = () => typeof window !== 'undefined' && 'DeviceOrientationEvent' in window && (navigator.maxTouchPoints || 0) > 0;
 
 /** Mostrador: rosa dos ventos que gira, marca do alvo no aro e escala de altura ao lado. */
@@ -133,7 +147,8 @@ export function blocoBussola({ nome, alvo, local, quando = 'agora' }) {
   const m = mostrador();
   const leitura = el('p', { class: 'bussola-leitura' }), frase = el('p', { class: 'bussola-frase', 'aria-live': 'polite' });
   const nota = el('p', { class: 'nota bussola-nota' });
-  const raiz = el('div', { class: 'bussola' }, m.svg, leitura, frase);
+  const raiz = el('div', { class: 'bussola', hidden: '' }, m.svg, leitura, frase);
+  carregarEstilo().then(() => { raiz.hidden = false; }); // só aparece com o estilo aplicado
   const declinacao = declinacaoMagnetica(local.lat, local.lon, Date.now());
   let pos = alvo(), posEm = Date.now(), aparelho = null, suave = null, vibrou = false, ligada = false, semLeitura = 0;
 

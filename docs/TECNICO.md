@@ -1385,6 +1385,11 @@ continua uma hipótese.
   cor do mostrador e vibra onde o navegador permite (o Safari do iPhone não vibra).
 - **Alvo.** Lua e planetas já acima do horizonte são acompanhados ao vivo (posição recalculada a cada segundo); nos
   outros casos a bússola aponta para a posição do horário da instrução.
+- **Estilo próprio (1.22.1).** As regras da bússola ficam em `globo-bussola.css`, que o módulo carrega sozinho
+  (`carregarEstilo`), e não no `app.css`. Motivo: o `app.css` é servido do cache do service worker até a versão nova
+  terminar de instalar, e o código do Universo vem sempre da rede; na 1.21.0 o iPhone mostrou a bússola nova com o
+  `app.css` antigo, e o SVG sem regras saiu todo preto. O bloco só aparece depois que a folha carrega. Vale como
+  regra para o Universo: módulo novo que precise de CSS novo leva a própria folha.
 - **Limites.** Suposição a confirmar no aparelho: que `webkitCompassHeading` e o alfa absoluto são magnéticos (é o
   que a documentação da Apple descreve para o primeiro; o padrão do W3C não fixa a referência do segundo). A
   precisão de uma bússola de celular é de alguns graus e piora perto de metal e ímãs; com incerteza informada acima

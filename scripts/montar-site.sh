@@ -17,7 +17,7 @@ rm -rf "$saida" && mkdir -p "$saida"
 mkdir -p "$saida/dados"
 [ -z "$globo" ] || globo=$(cd "$globo" && pwd)
 cd "$raiz"
-cp index.html privacidade.html manifest.json sw.js app.css "$saida/"
+cp index.html privacidade.html manifest.json sw.js app.css globo-bussola.css "$saida/"
 cp -R js vendor icones "$saida/"
 cp dados/*.json "$saida/dados/"
 cp cloudflare/_headers cloudflare/404.html "$saida/"
