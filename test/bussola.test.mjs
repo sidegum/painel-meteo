@@ -49,6 +49,7 @@ test('mira: astro no centro, acima, à direita e atrás', () => {
   const direita = naMira(eixosDoAparelho(0, 90, 0), { azimute: 15, altura: 0 });
   perto(direita.separacao, 15, 1e-6); perto(direita.angulo, 0, 1e-6);
   perto(naMira(e, { azimute: 180, altura: 10 }).separacao, 132, 1e-6);
+  assert.equal(fraseDaMira(centro, 'Lua'), 'Vendo Lua');
   assert.equal(fraseDaMira(acima, 'Lua'), 'Vire o aparelho para cima: faltam 20°.');
   assert.equal(fraseDaMira(direita, 'Lua'), 'Vire o aparelho para a direita: faltam 15°.');
   assert.ok(BUSSOLA.toleranciaGraus < BUSSOLA.campoGraus);

@@ -93,7 +93,7 @@ export function giroParaONorte(e) {
 
 /** Frase do que fazer, em linguagem simples. */
 export function fraseDaMira(m, nome) {
-  if (m.naMira) return `É aí. ${nome} está bem na frente do aparelho.`;
+  if (m.naMira) return `Vendo ${nome}`;
   const a = norm360(m.angulo), lado = a < 22.5 || a >= 337.5 ? 'para a direita' : a < 67.5 ? 'para cima e para a direita' : a < 112.5 ? 'para cima' : a < 157.5 ? 'para cima e para a esquerda'
     : a < 202.5 ? 'para a esquerda' : a < 247.5 ? 'para baixo e para a esquerda' : a < 292.5 ? 'para baixo' : 'para baixo e para a direita';
   return `Vire o aparelho ${lado}: faltam ${inteiro(m.separacao)}°.`;
