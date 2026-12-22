@@ -1394,7 +1394,8 @@ continua uma hipótese.
   `vendor/wmm/wmm-2025.js`, válidos até novembro de 2029). Em Campo Bom ela é de 18,0° para oeste em dezembro de
   2026. `test/magnetismo.test.mjs` confere a declinação com 20 valores de teste oficiais do WMM2025 (diferença
   máxima aceita de 0,011°).
-- **Acerto.** O astro a menos de `BUSSOLA.toleranciaGraus` (4°) do centro conta como na mira: muda a cor e vibra
+- **Acerto.** O astro a menos de `BUSSOLA.toleranciaGraus` (4°) do centro conta como na mira: a frase passa a ser
+  só "Vendo X" (1.22.2, pedido do Gustavo), muda a cor e vibra
   onde o navegador permite (o Safari do iPhone não vibra).
 - **Alvo.** Lua e planetas já acima do horizonte são acompanhados ao vivo (posição recalculada a cada segundo); nos
   outros casos a bússola aponta para a posição do horário da instrução.
