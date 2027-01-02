@@ -1,0 +1,11425 @@
+{
+ "versao": 1,
+ "geradoEm": "2027-01-01T18:33:55.314Z",
+ "estacao": {
+  "id": "A884",
+  "nome": "Campo Bom",
+  "lat": -29.67416666,
+  "lon": -51.06416666
+ },
+ "periodo": {
+  "ini": "2021-03-01",
+  "fim": "2026-12-31",
+  "diasComMedicao": 2121
+ },
+ "fontes": {
+  "medicoes": "INMET, BDMEP (portal.inmet.gov.br/dadoshistoricos), estação automática A884 Campo Bom; dias depois do arquivo anual: leituras horárias do INMET guardadas pelo Worker do painel",
+  "previsoes": "Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes"
+ },
+ "metodo": {
+  "validacao": "leave-one-month-out",
+  "encolhimentoDias": 20,
+  "ganhoMinimo": 0.02,
+  "limitesFatorVento": [
+   0.5,
+   1.6
+  ],
+  "documento": "docs/CALIBRACAO.md"
+ },
+ "cobertura": {
+  "ecmwf_ifs": {
+   "ini": "2022-01-01",
+   "fim": "2026-12-31",
+   "dias": 1826
+  },
+  "ecmwf_aifs025_single": {
+   "ini": "2025-02-18",
+   "fim": "2026-12-31",
+   "dias": 682
+  },
+  "ukmo_global_deterministic_10km": {
+   "ini": "2022-03-01",
+   "fim": "2026-12-31",
+   "dias": 1767
+  },
+  "ecmwf_ifs025": {
+   "ini": "2024-02-04",
+   "fim": "2026-12-31",
+   "dias": 1062
+  },
+  "ncep_gfs_seamless": {
+   "ini": "2021-03-24",
+   "fim": "2026-12-31",
+   "dias": 2109
+  },
+  "dwd_icon_global": {
+   "ini": "2022-11-17",
+   "fim": "2026-12-31",
+   "dias": 1506
+  }
+ },
+ "pesos": {
+  "ecmwf_ifs": 1.007,
+  "ecmwf_aifs025_single": 1.107,
+  "ukmo_global_deterministic_10km": 0.927
+ },
+ "maeComum": {
+  "ecmwf_ifs": {
+   "chuva": 4.47,
+   "tmax": 2.22,
+   "rajada": null
+  },
+  "ecmwf_aifs025_single": {
+   "chuva": 3.37,
+   "tmax": 2.47,
+   "rajada": null
+  },
+  "ukmo_global_deterministic_10km": {
+   "chuva": 4.88,
+   "tmax": 2.4,
+   "rajada": 10.65
+  }
+ },
+ "diasComuns": 671,
+ "resumo": {
+  "temperaturaEcmwf": {
+   "tmax": {
+    "1": {
+     "n": 413,
+     "maeAntes": 1.96,
+     "maeDepois": 1.38,
+     "usar": true
+    },
+    "2": {
+     "n": 416,
+     "maeAntes": 2.07,
+     "maeDepois": 1.45,
+     "usar": true
+    },
+    "3": {
+     "n": 411,
+     "maeAntes": 2.19,
+     "maeDepois": 1.67,
+     "usar": true
+    },
+    "4": {
+     "n": 430,
+     "maeAntes": 2.37,
+     "maeDepois": 1.77,
+     "usar": true
+    },
+    "5": {
+     "n": 409,
+     "maeAntes": 2.51,
+     "maeDepois": 2,
+     "usar": true
+    }
+   },
+   "tmin": {
+    "1": {
+     "n": 413,
+     "maeAntes": 0.93,
+     "maeDepois": 0.93,
+     "usar": false
+    },
+    "2": {
+     "n": 416,
+     "maeAntes": 1.04,
+     "maeDepois": 1.04,
+     "usar": false
+    },
+    "3": {
+     "n": 411,
+     "maeAntes": 1.04,
+     "maeDepois": 1.04,
+     "usar": false
+    },
+    "4": {
+     "n": 430,
+     "maeAntes": 1.13,
+     "maeDepois": 1.13,
+     "usar": false
+    },
+    "5": {
+     "n": 409,
+     "maeAntes": 1.35,
+     "maeDepois": 1.35,
+     "usar": false
+    }
+   }
+  },
+  "rajadaMediana": {
+   "1": {
+    "n": 567,
+    "modelos": [
+     "ukmo_global_deterministic_10km"
+    ],
+    "maeAntes": 22.49,
+    "maeDepois": 15.65,
+    "viesAntes": 20.18,
+    "viesDepois": 10.3
+   },
+   "2": {
+    "n": 574,
+    "modelos": [
+     "ukmo_global_deterministic_10km"
+    ],
+    "maeAntes": 10.77,
+    "maeDepois": 6.61,
+    "viesAntes": 7.96,
+    "viesDepois": 0.43
+   },
+   "3": {
+    "n": 559,
+    "modelos": [
+     "ukmo_global_deterministic_10km"
+    ],
+    "maeAntes": 23.56,
+    "maeDepois": 17.57,
+    "viesAntes": 20.43,
+    "viesDepois": 10.7
+   },
+   "4": {
+    "n": 554,
+    "modelos": [
+     "ukmo_global_deterministic_10km"
+    ],
+    "maeAntes": 10.66,
+    "maeDepois": 6.82,
+    "viesAntes": 7.34,
+    "viesDepois": -0.12
+   },
+   "5": {
+    "n": 506,
+    "modelos": [
+     "ukmo_global_deterministic_10km"
+    ],
+    "maeAntes": 22.01,
+    "maeDepois": 16.51,
+    "viesAntes": 18.3,
+    "viesDepois": 8.98
+   }
+  }
+ },
+ "placar": {
+  "antecedencia": 1,
+  "limites": {
+   "tempC": 2,
+   "rajadaKmh": 10,
+   "dias": 30
+  },
+  "fonte": "INMET A884",
+  "ultimos": {
+   "ini": "2026-11-19",
+   "fim": "2026-12-31",
+   "dias": 30,
+   "chuva": {
+    "n": 30,
+    "acertos": 25,
+    "pct": 0.833
+   },
+   "tmax": {
+    "n": 30,
+    "acertos": 17,
+    "pct": 0.567,
+    "erroMedio": 2.03
+   },
+   "tmin": {
+    "n": 30,
+    "acertos": 26,
+    "pct": 0.867,
+    "erroMedio": 1.17
+   },
+   "rajada": {
+    "n": 30,
+    "acertos": 21,
+    "pct": 0.7,
+    "erroMedio": 8.53
+   }
+  },
+  "completo": {
+   "ini": "2025-10-16",
+   "fim": "2026-12-31",
+   "dias": 367,
+   "chuva": {
+    "n": 367,
+    "acertos": 311,
+    "pct": 0.847
+   },
+   "tmax": {
+    "n": 351,
+    "acertos": 278,
+    "pct": 0.792,
+    "erroMedio": 1.37
+   },
+   "tmin": {
+    "n": 351,
+    "acertos": 328,
+    "pct": 0.934,
+    "erroMedio": 0.93
+   },
+   "rajada": {
+    "n": 345,
+    "acertos": 270,
+    "pct": 0.783,
+    "erroMedio": 6.92
+   }
+  }
+ },
+ "outras": {
+  "A801": {
+   "estacao": {
+    "id": "A801",
+    "tipo": "inmet",
+    "nome": "Porto Alegre Jardim Botânico",
+    "lat": -30.05361111,
+    "lon": -51.17472221,
+    "altitude": 41.18
+   },
+   "periodo": {
+    "ini": "2021-03-01",
+    "fim": "2026-12-31",
+    "diasComMedicao": 2121
+   },
+   "fontes": {
+    "medicoes": "INMET, BDMEP (portal.inmet.gov.br/dadoshistoricos), estação automática A801 Porto Alegre Jardim Botânico; dias depois do arquivo anual: leituras horárias do INMET guardadas pelo Worker do painel",
+    "previsoes": "Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes"
+   },
+   "modelos": {
+    "ecmwf_ifs": {
+     "1": {
+      "n": 432,
+      "acertoChuva": 0.778,
+      "maeChuva": 3.58,
+      "maeTmax": 1.64,
+      "maeRajada": null
+     },
+     "2": {
+      "n": 425,
+      "acertoChuva": 0.767,
+      "maeChuva": 4.11,
+      "maeTmax": 1.78,
+      "maeRajada": null
+     },
+     "3": {
+      "n": 419,
+      "acertoChuva": 0.738,
+      "maeChuva": 4.05,
+      "maeTmax": 1.92,
+      "maeRajada": null
+     },
+     "4": {
+      "n": 436,
+      "acertoChuva": 0.739,
+      "maeChuva": 3.91,
+      "maeTmax": 2.05,
+      "maeRajada": null
+     },
+     "5": {
+      "n": 428,
+      "acertoChuva": 0.715,
+      "maeChuva": 4.64,
+      "maeTmax": 2.16,
+      "maeRajada": null
+     }
+    },
+    "ecmwf_aifs025_single": {
+     "1": {
+      "n": 657,
+      "acertoChuva": 0.774,
+      "maeChuva": 2.99,
+      "maeTmax": 1.88,
+      "maeRajada": null
+     },
+     "2": {
+      "n": 656,
+      "acertoChuva": 0.759,
+      "maeChuva": 3.07,
+      "maeTmax": 1.87,
+      "maeRajada": null
+     },
+     "3": {
+      "n": 655,
+      "acertoChuva": 0.754,
+      "maeChuva": 3.12,
+      "maeTmax": 1.85,
+      "maeRajada": null
+     },
+     "4": {
+      "n": 641,
+      "acertoChuva": 0.746,
+      "maeChuva": 3.44,
+      "maeTmax": 1.92,
+      "maeRajada": null
+     },
+     "5": {
+      "n": 641,
+      "acertoChuva": 0.707,
+      "maeChuva": 3.73,
+      "maeTmax": 2.07,
+      "maeRajada": null
+     }
+    },
+    "ukmo_global_deterministic_10km": {
+     "1": {
+      "n": 696,
+      "acertoChuva": 0.816,
+      "maeChuva": 3.6,
+      "maeTmax": 1.47,
+      "maeRajada": 23.4
+     },
+     "2": {
+      "n": 735,
+      "acertoChuva": 0.796,
+      "maeChuva": 4.08,
+      "maeTmax": 1.72,
+      "maeRajada": 11.61
+     },
+     "3": {
+      "n": 696,
+      "acertoChuva": 0.774,
+      "maeChuva": 4.48,
+      "maeTmax": 1.76,
+      "maeRajada": 26.47
+     },
+     "4": {
+      "n": 646,
+      "acertoChuva": 0.754,
+      "maeChuva": 4.85,
+      "maeTmax": 1.93,
+      "maeRajada": 12.05
+     },
+     "5": {
+      "n": 691,
+      "acertoChuva": 0.733,
+      "maeChuva": 5.07,
+      "maeTmax": 2.1,
+      "maeRajada": 22.79
+     }
+    }
+   }
+  },
+  "SBCO": {
+   "estacao": {
+    "id": "SBCO",
+    "tipo": "metar",
+    "nome": "Canoas",
+    "lat": -29.945,
+    "lon": -51.144
+   },
+   "periodo": {
+    "ini": "2021-03-01",
+    "fim": "2026-12-30",
+    "diasComMedicao": 2131
+   },
+   "fontes": {
+    "medicoes": "METAR SBCO Canoas, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
+    "previsoes": "Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes"
+   },
+   "modelos": {
+    "ecmwf_ifs": {
+     "1": {
+      "n": 396,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.29,
+      "maeRajada": null
+     },
+     "2": {
+      "n": 398,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.48,
+      "maeRajada": null
+     },
+     "3": {
+      "n": 392,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.56,
+      "maeRajada": null
+     },
+     "4": {
+      "n": 410,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.71,
+      "maeRajada": null
+     },
+     "5": {
+      "n": 388,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.87,
+      "maeRajada": null
+     }
+    },
+    "ecmwf_aifs025_single": {
+     "1": {
+      "n": 636,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.33,
+      "maeRajada": null
+     },
+     "2": {
+      "n": 635,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.38,
+      "maeRajada": null
+     },
+     "3": {
+      "n": 634,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.41,
+      "maeRajada": null
+     },
+     "4": {
+      "n": 619,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.51,
+      "maeRajada": null
+     },
+     "5": {
+      "n": 618,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.71,
+      "maeRajada": null
+     }
+    },
+    "ukmo_global_deterministic_10km": {
+     "1": {
+      "n": 636,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.32,
+      "maeRajada": 22.04
+     },
+     "2": {
+      "n": 712,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.46,
+      "maeRajada": 11.35
+     },
+     "3": {
+      "n": 672,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.54,
+      "maeRajada": 25.14
+     },
+     "4": {
+      "n": 620,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.72,
+      "maeRajada": 12.01
+     },
+     "5": {
+      "n": 666,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.93,
+      "maeRajada": 21.76
+     }
+    }
+   }
+  },
+  "SBPA": {
+   "estacao": {
+    "id": "SBPA",
+    "tipo": "metar",
+    "nome": "Porto Alegre aeroporto",
+    "lat": -29.994,
+    "lon": -51.171
+   },
+   "periodo": {
+    "ini": "2021-03-01",
+    "fim": "2026-12-30",
+    "diasComMedicao": 1974
+   },
+   "fontes": {
+    "medicoes": "METAR SBPA Porto Alegre aeroporto, arquivo da Iowa Environmental Mesonet (mesonet.agron.iastate.edu)",
+    "previsoes": "Open-Meteo Previous Runs API (CC BY 4.0), valores previstos 1 a 5 dias antes"
+   },
+   "modelos": {
+    "ecmwf_ifs": {
+     "1": {
+      "n": 397,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.25,
+      "maeRajada": null
+     },
+     "2": {
+      "n": 399,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.41,
+      "maeRajada": null
+     },
+     "3": {
+      "n": 393,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.56,
+      "maeRajada": null
+     },
+     "4": {
+      "n": 411,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.65,
+      "maeRajada": null
+     },
+     "5": {
+      "n": 389,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.77,
+      "maeRajada": null
+     }
+    },
+    "ecmwf_aifs025_single": {
+     "1": {
+      "n": 637,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.28,
+      "maeRajada": null
+     },
+     "2": {
+      "n": 636,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.34,
+      "maeRajada": null
+     },
+     "3": {
+      "n": 635,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.36,
+      "maeRajada": null
+     },
+     "4": {
+      "n": 620,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.47,
+      "maeRajada": null
+     },
+     "5": {
+      "n": 619,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.65,
+      "maeRajada": null
+     }
+    },
+    "ukmo_global_deterministic_10km": {
+     "1": {
+      "n": 586,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.23,
+      "maeRajada": 13.04
+     },
+     "2": {
+      "n": 661,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.39,
+      "maeRajada": 12.7
+     },
+     "3": {
+      "n": 588,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.49,
+      "maeRajada": 13.03
+     },
+     "4": {
+      "n": 581,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.65,
+      "maeRajada": 13.44
+     },
+     "5": {
+      "n": 583,
+      "acertoChuva": null,
+      "maeChuva": null,
+      "maeTmax": 1.89,
+      "maeRajada": 13.28
+     }
+    }
+   }
+  }
+ },
+ "temperaturaHoraria": {
+  "fontes": {
+   "o": "INMET A884, temperatura do ar (bulbo seco) na hora cheia; od: ponto de orvalho; ow: vento médio (km/h)",
+   "h0": "Open-Meteo Historical Forecast API (CC BY 4.0): primeiras horas de cada rodada",
+   "p": "Open-Meteo Previous Runs API (CC BY 4.0): temperatura prevista 1 a 5 dias antes (p1 a p5); na véspera, ponto de orvalho (d1) e vento em km/h (w1)"
+  },
+  "metodo": {
+   "minHorasDia": 20,
+   "minHorasExtremos": 22,
+   "encolhimento": 20,
+   "minDias": 60,
+   "tarde": [
+    12,
+    18
+   ],
+   "documento": "docs/CALIBRACAO.md"
+  },
+  "modelos": {
+   "ecmwf_ifs": {
+    "nome": "ECMWF IFS",
+    "curtoPrazo": {
+     "dias": 1690,
+     "ini": "2022-01-01",
+     "fim": "2026-12-31",
+     "validacao": {
+      "horaria": {
+       "bruta": {
+        "n": 40149,
+        "mae": 1.22,
+        "vies": -0.4
+       },
+       "diaria": {
+        "n": 40149,
+        "mae": 1.22,
+        "vies": -0.4
+       },
+       "horaria": {
+        "n": 40149,
+        "mae": 1.14,
+        "vies": 0.13
+       }
+      },
+      "tarde": {
+       "bruta": {
+        "n": 11701,
+        "mae": 1.55,
+        "vies": -0.73
+       },
+       "diaria": {
+        "n": 11701,
+        "mae": 1.55,
+        "vies": -0.73
+       },
+       "horaria": {
+        "n": 11701,
+        "mae": 1.37,
+        "vies": 0.26
+       }
+      },
+      "tmax": {
+       "bruta": {
+        "n": 1676,
+        "mae": 1.61,
+        "vies": -1.09
+       },
+       "diaria": {
+        "n": 1676,
+        "mae": 1.61,
+        "vies": -1.09
+       },
+       "horaria": {
+        "n": 1676,
+        "mae": 1.18,
+        "vies": 0
+       }
+      },
+      "tmin": {
+       "bruta": {
+        "n": 1676,
+        "mae": 0.87,
+        "vies": -0.28
+       },
+       "diaria": {
+        "n": 1676,
+        "mae": 0.87,
+        "vies": -0.28
+       },
+       "horaria": {
+        "n": 1676,
+        "mae": 0.83,
+        "vies": 0
+       }
+      }
+     }
+    },
+    "leads": {
+     "0": {
+      "usar": true,
+      "dias": 1690,
+      "nEstacao": {
+       "verao": 439,
+       "outono": 459,
+       "inverno": 382,
+       "primavera": 410
+      },
+      "vies": {
+       "verao": [
+        -0.31,
+        -0.3,
+        -0.26,
+        -0.26,
+        -0.27,
+        -0.27,
+        -0.21,
+        0.25,
+        0.12,
+        -0.22,
+        -0.23,
+        -0.27,
+        -0.46,
+        -0.68,
+        -0.97,
+        -1.22,
+        -1.29,
+        -1.14,
+        -1.11,
+        -0.74,
+        -0.63,
+        -0.48,
+        -0.41,
+        -0.34
+       ],
+       "outono": [
+        -0.26,
+        -0.27,
+        -0.33,
+        -0.29,
+        -0.28,
+        -0.27,
+        -0.31,
+        -0.33,
+        0.01,
+        -0.01,
+        -0.02,
+        -0.19,
+        -0.31,
+        -0.5,
+        -0.71,
+        -0.76,
+        -0.73,
+        -0.7,
+        -0.52,
+        -0.23,
+        -0.19,
+        -0.18,
+        -0.23,
+        -0.24
+       ],
+       "inverno": [
+        -0.13,
+        -0.14,
+        -0.14,
+        -0.14,
+        -0.13,
+        -0.19,
+        -0.25,
+        -0.25,
+        0.07,
+        0.16,
+        0.04,
+        -0.14,
+        -0.31,
+        -0.37,
+        -0.51,
+        -0.62,
+        -0.32,
+        -0.29,
+        -0.22,
+        -0.12,
+        -0.18,
+        -0.09,
+        -0.12,
+        -0.14
+       ],
+       "primavera": [
+        -0.36,
+        -0.3,
+        -0.37,
+        -0.31,
+        -0.36,
+        -0.48,
+        -0.43,
+        -0.21,
+        -0.35,
+        -0.41,
+        -0.52,
+        -0.58,
+        -0.66,
+        -0.77,
+        -0.9,
+        -1.01,
+        -1.08,
+        -1.18,
+        -1.01,
+        -0.9,
+        -0.74,
+        -0.59,
+        -0.51,
+        -0.48
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.31,
+        "outono": -0.32,
+        "inverno": -0.28,
+        "primavera": -0.3
+       },
+       "tmin": {
+        "verao": 0.04,
+        "outono": 0.07,
+        "inverno": -0.06,
+        "primavera": -0.03
+       }
+      },
+      "ini": "2022-01-01",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 40149,
+         "mae": 1.22,
+         "vies": -0.4
+        },
+        "diaria": {
+         "n": 40149,
+         "mae": 1.22,
+         "vies": -0.4
+        },
+        "horaria": {
+         "n": 40149,
+         "mae": 1.14,
+         "vies": 0.13
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 11701,
+         "mae": 1.55,
+         "vies": -0.73
+        },
+        "diaria": {
+         "n": 11701,
+         "mae": 1.55,
+         "vies": -0.73
+        },
+        "horaria": {
+         "n": 11701,
+         "mae": 1.37,
+         "vies": 0.26
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 1676,
+         "mae": 1.61,
+         "vies": -1.09
+        },
+        "diaria": {
+         "n": 1676,
+         "mae": 1.61,
+         "vies": -1.09
+        },
+        "horaria": {
+         "n": 1676,
+         "mae": 1.18,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 1676,
+         "mae": 0.87,
+         "vies": -0.28
+        },
+        "diaria": {
+         "n": 1676,
+         "mae": 0.87,
+         "vies": -0.28
+        },
+        "horaria": {
+         "n": 1676,
+         "mae": 0.83,
+         "vies": 0
+        }
+       }
+      }
+     },
+     "1": {
+      "usar": true,
+      "dias": 413,
+      "nEstacao": {
+       "verao": 109,
+       "outono": 77,
+       "inverno": 90,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.66,
+        -0.52,
+        -0.46,
+        -0.48,
+        -0.42,
+        -0.39,
+        -0.21,
+        0.55,
+        0.68,
+        0.15,
+        0.08,
+        0.07,
+        -0.18,
+        -0.38,
+        -0.73,
+        -1.39,
+        -1.58,
+        -1.38,
+        -1.56,
+        -1.38,
+        -1.2,
+        -0.82,
+        -0.83,
+        -0.72
+       ],
+       "outono": [
+        -0.48,
+        -0.44,
+        -0.49,
+        -0.57,
+        -0.54,
+        -0.53,
+        -0.45,
+        -0.31,
+        0.4,
+        0.26,
+        0.06,
+        -0.2,
+        -0.29,
+        -0.5,
+        -0.8,
+        -1.11,
+        -1.4,
+        -1.45,
+        -1.13,
+        -0.56,
+        -0.36,
+        -0.43,
+        -0.6,
+        -0.56
+       ],
+       "inverno": [
+        -0.38,
+        -0.28,
+        -0.26,
+        -0.16,
+        -0.26,
+        -0.41,
+        -0.48,
+        -0.5,
+        -0.21,
+        -0.22,
+        -0.14,
+        -0.07,
+        -0.05,
+        0.06,
+        -0.07,
+        -0.22,
+        -0.06,
+        -0.32,
+        -0.31,
+        -0.31,
+        -0.31,
+        -0.23,
+        -0.32,
+        -0.38
+       ],
+       "primavera": [
+        -0.79,
+        -0.69,
+        -0.67,
+        -0.64,
+        -0.59,
+        -0.63,
+        -0.5,
+        -0.06,
+        -0.27,
+        -0.23,
+        -0.13,
+        -0.03,
+        0.06,
+        -0.21,
+        -0.45,
+        -0.76,
+        -1.11,
+        -1.37,
+        -1.47,
+        -1.35,
+        -1.1,
+        -0.92,
+        -0.93,
+        -0.89
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.18,
+        "outono": -0.08,
+        "inverno": 0.03,
+        "primavera": -0.04
+       },
+       "tmin": {
+        "verao": -0.04,
+        "outono": 0.05,
+        "inverno": 0.02,
+        "primavera": 0.05
+       }
+      },
+      "ini": "2025-10-16",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 9830,
+         "mae": 1.42,
+         "vies": -0.54
+        },
+        "diaria": {
+         "n": 9830,
+         "mae": 1.37,
+         "vies": 0
+        },
+        "horaria": {
+         "n": 9830,
+         "mae": 1.28,
+         "vies": -0.01
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 2860,
+         "mae": 1.8,
+         "vies": -0.73
+        },
+        "diaria": {
+         "n": 2860,
+         "mae": 1.65,
+         "vies": 0.29
+        },
+        "horaria": {
+         "n": 2860,
+         "mae": 1.58,
+         "vies": 0.05
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 404,
+         "mae": 1.67,
+         "vies": -0.76
+        },
+        "diaria": {
+         "n": 404,
+         "mae": 1.36,
+         "vies": 0.47
+        },
+        "horaria": {
+         "n": 404,
+         "mae": 1.36,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 404,
+         "mae": 0.99,
+         "vies": -0.43
+        },
+        "diaria": {
+         "n": 404,
+         "mae": 0.99,
+         "vies": -0.43
+        },
+        "horaria": {
+         "n": 404,
+         "mae": 0.97,
+         "vies": -0.03
+        }
+       }
+      }
+     },
+     "2": {
+      "usar": true,
+      "dias": 412,
+      "nEstacao": {
+       "verao": 109,
+       "outono": 76,
+       "inverno": 90,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.69,
+        -0.52,
+        -0.4,
+        -0.42,
+        -0.3,
+        -0.24,
+        -0.09,
+        0.57,
+        0.62,
+        0.08,
+        0.04,
+        0.07,
+        -0.09,
+        -0.35,
+        -0.64,
+        -1.15,
+        -1.6,
+        -1.56,
+        -1.79,
+        -1.49,
+        -1.25,
+        -0.96,
+        -0.91,
+        -0.81
+       ],
+       "outono": [
+        -0.59,
+        -0.44,
+        -0.49,
+        -0.56,
+        -0.55,
+        -0.54,
+        -0.55,
+        -0.38,
+        0.37,
+        0.35,
+        0.13,
+        -0.22,
+        -0.33,
+        -0.61,
+        -0.99,
+        -1.22,
+        -1.51,
+        -1.48,
+        -1.18,
+        -0.52,
+        -0.31,
+        -0.38,
+        -0.6,
+        -0.61
+       ],
+       "inverno": [
+        -0.37,
+        -0.29,
+        -0.22,
+        -0.18,
+        -0.3,
+        -0.42,
+        -0.5,
+        -0.52,
+        -0.15,
+        -0.19,
+        -0.27,
+        -0.27,
+        -0.25,
+        -0.14,
+        -0.16,
+        -0.26,
+        -0.07,
+        -0.4,
+        -0.36,
+        -0.37,
+        -0.37,
+        -0.37,
+        -0.39,
+        -0.45
+       ],
+       "primavera": [
+        -0.72,
+        -0.62,
+        -0.61,
+        -0.55,
+        -0.5,
+        -0.56,
+        -0.49,
+        -0.13,
+        -0.32,
+        -0.3,
+        -0.27,
+        -0.19,
+        -0.18,
+        -0.4,
+        -0.55,
+        -0.95,
+        -1.23,
+        -1.57,
+        -1.56,
+        -1.3,
+        -1.02,
+        -0.87,
+        -0.91,
+        -0.83
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.21,
+        "outono": -0.15,
+        "inverno": -0.04,
+        "primavera": -0.1
+       },
+       "tmin": {
+        "verao": -0.06,
+        "outono": -0.08,
+        "inverno": 0.03,
+        "primavera": 0.04
+       }
+      },
+      "ini": "2025-10-16",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 9806,
+         "mae": 1.52,
+         "vies": -0.57
+        },
+        "diaria": {
+         "n": 9806,
+         "mae": 1.47,
+         "vies": 0.01
+        },
+        "horaria": {
+         "n": 9806,
+         "mae": 1.38,
+         "vies": 0.02
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 2853,
+         "mae": 1.95,
+         "vies": -0.83
+        },
+        "diaria": {
+         "n": 2853,
+         "mae": 1.79,
+         "vies": 0.25
+        },
+        "horaria": {
+         "n": 2853,
+         "mae": 1.7,
+         "vies": 0.09
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 403,
+         "mae": 1.78,
+         "vies": -0.84
+        },
+        "diaria": {
+         "n": 403,
+         "mae": 1.45,
+         "vies": 0.46
+        },
+        "horaria": {
+         "n": 403,
+         "mae": 1.47,
+         "vies": 0.02
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 403,
+         "mae": 1.07,
+         "vies": -0.44
+        },
+        "diaria": {
+         "n": 403,
+         "mae": 1.07,
+         "vies": -0.44
+        },
+        "horaria": {
+         "n": 403,
+         "mae": 1.05,
+         "vies": -0.03
+        }
+       }
+      }
+     },
+     "3": {
+      "usar": true,
+      "dias": 411,
+      "nEstacao": {
+       "verao": 109,
+       "outono": 75,
+       "inverno": 90,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.64,
+        -0.47,
+        -0.4,
+        -0.33,
+        -0.2,
+        -0.13,
+        0.03,
+        0.57,
+        0.61,
+        0.01,
+        -0.15,
+        -0.06,
+        -0.38,
+        -0.62,
+        -1.03,
+        -1.27,
+        -1.72,
+        -1.59,
+        -1.86,
+        -1.58,
+        -1.28,
+        -1.01,
+        -0.92,
+        -0.78
+       ],
+       "outono": [
+        -0.59,
+        -0.58,
+        -0.68,
+        -0.57,
+        -0.46,
+        -0.44,
+        -0.46,
+        -0.32,
+        0.35,
+        0.28,
+        0.03,
+        -0.24,
+        -0.37,
+        -0.68,
+        -0.88,
+        -1.17,
+        -1.46,
+        -1.38,
+        -1.06,
+        -0.49,
+        -0.22,
+        -0.34,
+        -0.53,
+        -0.57
+       ],
+       "inverno": [
+        -0.36,
+        -0.35,
+        -0.3,
+        -0.33,
+        -0.48,
+        -0.57,
+        -0.66,
+        -0.66,
+        -0.27,
+        -0.19,
+        -0.25,
+        -0.2,
+        -0.19,
+        -0.07,
+        -0.1,
+        -0.37,
+        -0.25,
+        -0.47,
+        -0.43,
+        -0.4,
+        -0.38,
+        -0.44,
+        -0.42,
+        -0.39
+       ],
+       "primavera": [
+        -0.67,
+        -0.56,
+        -0.49,
+        -0.44,
+        -0.42,
+        -0.47,
+        -0.36,
+        0.03,
+        -0.19,
+        -0.14,
+        -0.15,
+        -0.13,
+        -0.1,
+        -0.35,
+        -0.54,
+        -0.73,
+        -1.12,
+        -1.41,
+        -1.49,
+        -1.31,
+        -1,
+        -0.85,
+        -0.84,
+        -0.78
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.25,
+        "outono": -0.15,
+        "inverno": 0,
+        "primavera": -0.09
+       },
+       "tmin": {
+        "verao": -0.05,
+        "outono": -0.16,
+        "inverno": -0.02,
+        "primavera": 0.13
+       }
+      },
+      "ini": "2025-10-16",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 9782,
+         "mae": 1.6,
+         "vies": -0.57
+        },
+        "diaria": {
+         "n": 9782,
+         "mae": 1.56,
+         "vies": 0.01
+        },
+        "horaria": {
+         "n": 9782,
+         "mae": 1.48,
+         "vies": 0.02
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 2846,
+         "mae": 2.09,
+         "vies": -0.86
+        },
+        "diaria": {
+         "n": 2846,
+         "mae": 1.91,
+         "vies": 0.21
+        },
+        "horaria": {
+         "n": 2846,
+         "mae": 1.84,
+         "vies": 0.07
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 402,
+         "mae": 1.95,
+         "vies": -0.87
+        },
+        "diaria": {
+         "n": 402,
+         "mae": 1.65,
+         "vies": 0.45
+        },
+        "horaria": {
+         "n": 402,
+         "mae": 1.64,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 402,
+         "mae": 1.07,
+         "vies": -0.41
+        },
+        "diaria": {
+         "n": 402,
+         "mae": 1.07,
+         "vies": -0.41
+        },
+        "horaria": {
+         "n": 402,
+         "mae": 1.07,
+         "vies": -0.04
+        }
+       }
+      }
+     },
+     "4": {
+      "usar": true,
+      "dias": 428,
+      "nEstacao": {
+       "verao": 109,
+       "outono": 92,
+       "inverno": 90,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.76,
+        -0.6,
+        -0.51,
+        -0.33,
+        -0.34,
+        -0.39,
+        -0.08,
+        0.45,
+        0.45,
+        -0.25,
+        -0.47,
+        -0.4,
+        -0.57,
+        -0.79,
+        -1.22,
+        -1.57,
+        -2.06,
+        -1.91,
+        -2.04,
+        -1.43,
+        -1.13,
+        -1,
+        -1.05,
+        -0.89
+       ],
+       "outono": [
+        -0.61,
+        -0.61,
+        -0.74,
+        -0.71,
+        -0.71,
+        -0.81,
+        -0.56,
+        0.21,
+        0.82,
+        0.29,
+        -0.03,
+        -0.19,
+        -0.24,
+        -0.52,
+        -0.81,
+        -1.17,
+        -1.64,
+        -1.77,
+        -1.11,
+        -0.4,
+        -0.27,
+        -0.42,
+        -0.63,
+        -0.61
+       ],
+       "inverno": [
+        -0.45,
+        -0.42,
+        -0.37,
+        -0.12,
+        -0.31,
+        -0.56,
+        -0.55,
+        -0.13,
+        0.28,
+        -0.21,
+        -0.45,
+        -0.25,
+        -0.13,
+        -0.07,
+        -0.15,
+        -0.63,
+        -0.75,
+        -1.15,
+        -0.67,
+        -0.59,
+        -0.56,
+        -0.36,
+        -0.38,
+        -0.44
+       ],
+       "primavera": [
+        -0.72,
+        -0.65,
+        -0.61,
+        -0.48,
+        -0.53,
+        -0.6,
+        -0.35,
+        0.03,
+        -0.16,
+        -0.09,
+        -0.18,
+        -0.11,
+        -0.08,
+        -0.31,
+        -0.46,
+        -0.72,
+        -1.22,
+        -1.68,
+        -1.47,
+        -0.89,
+        -0.79,
+        -0.93,
+        -0.97,
+        -0.87
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.38,
+        "outono": -0.08,
+        "inverno": 0.01,
+        "primavera": -0.22
+       },
+       "tmin": {
+        "verao": 0.04,
+        "outono": -0.04,
+        "inverno": 0,
+        "primavera": 0.11
+       }
+      },
+      "ini": "2025-10-16",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 10196,
+         "mae": 1.69,
+         "vies": -0.63
+        },
+        "diaria": {
+         "n": 10196,
+         "mae": 1.64,
+         "vies": 0.03
+        },
+        "horaria": {
+         "n": 10196,
+         "mae": 1.55,
+         "vies": 0.02
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 2965,
+         "mae": 2.27,
+         "vies": -1.01
+        },
+        "diaria": {
+         "n": 2965,
+         "mae": 2.06,
+         "vies": 0.19
+        },
+        "horaria": {
+         "n": 2965,
+         "mae": 1.97,
+         "vies": 0.1
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 419,
+         "mae": 2.11,
+         "vies": -1
+        },
+        "diaria": {
+         "n": 419,
+         "mae": 1.77,
+         "vies": 0.47
+        },
+        "horaria": {
+         "n": 419,
+         "mae": 1.8,
+         "vies": 0.01
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 419,
+         "mae": 1.16,
+         "vies": -0.46
+        },
+        "diaria": {
+         "n": 419,
+         "mae": 1.16,
+         "vies": -0.46
+        },
+        "horaria": {
+         "n": 419,
+         "mae": 1.14,
+         "vies": -0.01
+        }
+       }
+      }
+     },
+     "5": {
+      "usar": true,
+      "dias": 409,
+      "nEstacao": {
+       "verao": 109,
+       "outono": 73,
+       "inverno": 90,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.76,
+        -0.59,
+        -0.52,
+        -0.38,
+        -0.42,
+        -0.48,
+        -0.17,
+        0.36,
+        0.39,
+        -0.34,
+        -0.52,
+        -0.37,
+        -0.49,
+        -0.72,
+        -1.26,
+        -1.63,
+        -2.11,
+        -1.92,
+        -2.02,
+        -1.42,
+        -1.08,
+        -1.09,
+        -1.12,
+        -0.94
+       ],
+       "outono": [
+        -0.7,
+        -0.68,
+        -0.81,
+        -0.66,
+        -0.67,
+        -0.72,
+        -0.46,
+        0.27,
+        0.92,
+        0.51,
+        0.02,
+        -0.29,
+        -0.4,
+        -0.73,
+        -1.04,
+        -1.08,
+        -1.59,
+        -1.73,
+        -1.16,
+        -0.42,
+        -0.24,
+        -0.42,
+        -0.68,
+        -0.7
+       ],
+       "inverno": [
+        -0.59,
+        -0.5,
+        -0.4,
+        -0.53,
+        -0.69,
+        -0.87,
+        -0.8,
+        -0.33,
+        0.12,
+        -0.48,
+        -0.75,
+        -0.59,
+        -0.49,
+        -0.43,
+        -0.46,
+        -0.59,
+        -0.69,
+        -1.08,
+        -0.6,
+        -0.57,
+        -0.56,
+        -0.44,
+        -0.5,
+        -0.57
+       ],
+       "primavera": [
+        -0.77,
+        -0.72,
+        -0.69,
+        -0.54,
+        -0.62,
+        -0.73,
+        -0.47,
+        -0.09,
+        -0.19,
+        -0.1,
+        -0.15,
+        -0.03,
+        0,
+        -0.31,
+        -0.58,
+        -0.7,
+        -1.2,
+        -1.63,
+        -1.41,
+        -0.82,
+        -0.7,
+        -0.95,
+        -1,
+        -0.91
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.32,
+        "outono": -0.19,
+        "inverno": 0.1,
+        "primavera": -0.07
+       },
+       "tmin": {
+        "verao": 0.04,
+        "outono": -0.03,
+        "inverno": -0.19,
+        "primavera": -0.01
+       }
+      },
+      "ini": "2025-10-16",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 9734,
+         "mae": 1.88,
+         "vies": -0.7
+        },
+        "diaria": {
+         "n": 9734,
+         "mae": 1.82,
+         "vies": -0.07
+        },
+        "horaria": {
+         "n": 9734,
+         "mae": 1.74,
+         "vies": 0.01
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 2832,
+         "mae": 2.48,
+         "vies": -1.06
+        },
+        "diaria": {
+         "n": 2832,
+         "mae": 2.26,
+         "vies": 0.09
+        },
+        "horaria": {
+         "n": 2832,
+         "mae": 2.18,
+         "vies": 0.04
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 400,
+         "mae": 2.27,
+         "vies": -0.96
+        },
+        "diaria": {
+         "n": 400,
+         "mae": 1.99,
+         "vies": 0.45
+        },
+        "horaria": {
+         "n": 400,
+         "mae": 2.01,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 400,
+         "mae": 1.38,
+         "vies": -0.63
+        },
+        "diaria": {
+         "n": 400,
+         "mae": 1.38,
+         "vies": -0.63
+        },
+        "horaria": {
+         "n": 400,
+         "mae": 1.4,
+         "vies": -0.02
+        }
+       }
+      }
+     }
+    }
+   },
+   "ecmwf_aifs025_single": {
+    "nome": "ECMWF AIFS",
+    "curtoPrazo": {
+     "dias": 547,
+     "ini": "2025-02-17",
+     "fim": "2026-12-31",
+     "validacao": {
+      "horaria": {
+       "bruta": {
+        "n": 13019,
+        "mae": 1.21,
+        "vies": -0.25
+       },
+       "diaria": {
+        "n": 13019,
+        "mae": 1.21,
+        "vies": -0.25
+       },
+       "horaria": {
+        "n": 13019,
+        "mae": 1.04,
+        "vies": 0.18
+       }
+      },
+      "tarde": {
+       "bruta": {
+        "n": 3786,
+        "mae": 1.41,
+        "vies": -0.81
+       },
+       "diaria": {
+        "n": 3786,
+        "mae": 1.41,
+        "vies": -0.81
+       },
+       "horaria": {
+        "n": 3786,
+        "mae": 1.22,
+        "vies": 0.59
+       }
+      },
+      "tmax": {
+       "bruta": {
+        "n": 537,
+        "mae": 1.58,
+        "vies": -1.5
+       },
+       "diaria": {
+        "n": 537,
+        "mae": 1.58,
+        "vies": -1.5
+       },
+       "horaria": {
+        "n": 537,
+        "mae": 0.88,
+        "vies": 0
+       }
+      },
+      "tmin": {
+       "bruta": {
+        "n": 537,
+        "mae": 0.85,
+        "vies": 0.46
+       },
+       "diaria": {
+        "n": 537,
+        "mae": 0.85,
+        "vies": 0.46
+       },
+       "horaria": {
+        "n": 537,
+        "mae": 0.93,
+        "vies": -0.01
+       }
+      }
+     }
+    },
+    "leads": {
+     "0": {
+      "usar": false,
+      "dias": 547,
+      "nEstacao": {
+       "verao": 121,
+       "outono": 183,
+       "inverno": 106,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.81,
+        -0.72,
+        -0.57,
+        -0.23,
+        0.4,
+        1.23,
+        2.13,
+        2.38,
+        1.51,
+        0.01,
+        -0.86,
+        -1.13,
+        -1.22,
+        -1.05,
+        -1.04,
+        -1.08,
+        -1.37,
+        -1.14,
+        -1.21,
+        -0.79,
+        -0.6,
+        -0.55,
+        -0.7,
+        -0.75
+       ],
+       "outono": [
+        -0.64,
+        -0.59,
+        -0.46,
+        -0.22,
+        0.23,
+        0.74,
+        1.25,
+        1.66,
+        1.08,
+        -0.31,
+        -1.28,
+        -1.64,
+        -1.51,
+        -1.2,
+        -0.79,
+        -0.52,
+        -0.48,
+        -0.34,
+        0.31,
+        0.46,
+        0.09,
+        -0.29,
+        -0.51,
+        -0.6
+       ],
+       "inverno": [
+        -0.51,
+        -0.43,
+        -0.23,
+        -0.01,
+        0.2,
+        0.47,
+        0.8,
+        1.16,
+        1.17,
+        0.09,
+        -0.83,
+        -1.28,
+        -1.29,
+        -1,
+        -0.75,
+        -0.72,
+        -0.45,
+        -0.32,
+        0.36,
+        0.27,
+        -0.02,
+        -0.25,
+        -0.38,
+        -0.48
+       ],
+       "primavera": [
+        -0.63,
+        -0.56,
+        -0.4,
+        -0.11,
+        0.44,
+        1.13,
+        1.83,
+        1.88,
+        0.87,
+        -0.08,
+        -0.78,
+        -1.02,
+        -0.95,
+        -0.93,
+        -0.77,
+        -0.74,
+        -0.93,
+        -1.1,
+        -0.83,
+        -0.36,
+        -0.35,
+        -0.47,
+        -0.59,
+        -0.66
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.84,
+        "outono": -0.8,
+        "inverno": -0.45,
+        "primavera": -0.69
+       },
+       "tmin": {
+        "verao": 0.17,
+        "outono": 0.38,
+        "inverno": 0.24,
+        "primavera": 0.27
+       }
+      },
+      "ini": "2025-02-17",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 13019,
+         "mae": 1.21,
+         "vies": -0.25
+        },
+        "diaria": {
+         "n": 13019,
+         "mae": 1.21,
+         "vies": -0.25
+        },
+        "horaria": {
+         "n": 13019,
+         "mae": 1.04,
+         "vies": 0.18
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 3786,
+         "mae": 1.41,
+         "vies": -0.81
+        },
+        "diaria": {
+         "n": 3786,
+         "mae": 1.41,
+         "vies": -0.81
+        },
+        "horaria": {
+         "n": 3786,
+         "mae": 1.22,
+         "vies": 0.59
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 537,
+         "mae": 1.58,
+         "vies": -1.5
+        },
+        "diaria": {
+         "n": 537,
+         "mae": 1.58,
+         "vies": -1.5
+        },
+        "horaria": {
+         "n": 537,
+         "mae": 0.88,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 537,
+         "mae": 0.85,
+         "vies": 0.46
+        },
+        "diaria": {
+         "n": 537,
+         "mae": 0.85,
+         "vies": 0.46
+        },
+        "horaria": {
+         "n": 537,
+         "mae": 0.93,
+         "vies": -0.01
+        }
+       }
+      }
+     },
+     "1": {
+      "usar": false,
+      "dias": 546,
+      "nEstacao": {
+       "verao": 120,
+       "outono": 183,
+       "inverno": 106,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.98,
+        -0.85,
+        -0.68,
+        -0.32,
+        0.34,
+        1.19,
+        2.1,
+        2.31,
+        1.39,
+        -0.17,
+        -1.04,
+        -1.26,
+        -1.34,
+        -1.15,
+        -1.14,
+        -1.18,
+        -1.51,
+        -1.28,
+        -1.46,
+        -1.05,
+        -0.83,
+        -0.76,
+        -0.91,
+        -0.93
+       ],
+       "outono": [
+        -0.65,
+        -0.64,
+        -0.55,
+        -0.35,
+        0.08,
+        0.52,
+        0.98,
+        1.35,
+        0.73,
+        -0.7,
+        -1.7,
+        -2.08,
+        -1.93,
+        -1.63,
+        -1.19,
+        -0.88,
+        -0.8,
+        -0.58,
+        0.19,
+        0.41,
+        0.09,
+        -0.27,
+        -0.5,
+        -0.59
+       ],
+       "inverno": [
+        -0.61,
+        -0.55,
+        -0.37,
+        -0.19,
+        -0.06,
+        0.11,
+        0.32,
+        0.64,
+        0.71,
+        -0.37,
+        -1.27,
+        -1.71,
+        -1.68,
+        -1.31,
+        -1.01,
+        -0.97,
+        -0.61,
+        -0.44,
+        0.32,
+        0.19,
+        -0.11,
+        -0.34,
+        -0.45,
+        -0.57
+       ],
+       "primavera": [
+        -0.92,
+        -0.89,
+        -0.74,
+        -0.46,
+        0.09,
+        0.78,
+        1.47,
+        1.47,
+        0.4,
+        -0.52,
+        -1.21,
+        -1.45,
+        -1.39,
+        -1.39,
+        -1.24,
+        -1.21,
+        -1.4,
+        -1.56,
+        -1.28,
+        -0.74,
+        -0.69,
+        -0.77,
+        -0.89,
+        -0.95
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -1.01,
+        "outono": -0.86,
+        "inverno": -0.52,
+        "primavera": -0.79
+       },
+       "tmin": {
+        "verao": 0.15,
+        "outono": 0.42,
+        "inverno": 0.34,
+        "primavera": 0.23
+       }
+      },
+      "ini": "2025-02-18",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 12995,
+         "mae": 1.44,
+         "vies": -0.54
+        },
+        "diaria": {
+         "n": 12995,
+         "mae": 1.39,
+         "vies": 0.31
+        },
+        "horaria": {
+         "n": 12995,
+         "mae": 1.21,
+         "vies": 0.18
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 3779,
+         "mae": 1.8,
+         "vies": -1.15
+        },
+        "diaria": {
+         "n": 3779,
+         "mae": 1.53,
+         "vies": 0.87
+        },
+        "horaria": {
+         "n": 3779,
+         "mae": 1.42,
+         "vies": 0.64
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 536,
+         "mae": 2.02,
+         "vies": -1.91
+        },
+        "diaria": {
+         "n": 536,
+         "mae": 1.14,
+         "vies": 0.48
+        },
+        "horaria": {
+         "n": 536,
+         "mae": 1.04,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 536,
+         "mae": 0.96,
+         "vies": 0.3
+        },
+        "diaria": {
+         "n": 536,
+         "mae": 0.95,
+         "vies": -0.17
+        },
+        "horaria": {
+         "n": 536,
+         "mae": 1.03,
+         "vies": -0.01
+        }
+       }
+      }
+     },
+     "2": {
+      "usar": false,
+      "dias": 545,
+      "nEstacao": {
+       "verao": 119,
+       "outono": 183,
+       "inverno": 106,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -1.05,
+        -0.91,
+        -0.73,
+        -0.36,
+        0.29,
+        1.16,
+        2.09,
+        2.34,
+        1.44,
+        -0.11,
+        -0.95,
+        -1.14,
+        -1.19,
+        -0.96,
+        -0.92,
+        -0.98,
+        -1.29,
+        -1.12,
+        -1.35,
+        -1,
+        -0.83,
+        -0.79,
+        -0.96,
+        -1
+       ],
+       "outono": [
+        -0.67,
+        -0.65,
+        -0.55,
+        -0.34,
+        0.09,
+        0.54,
+        0.99,
+        1.37,
+        0.77,
+        -0.66,
+        -1.66,
+        -2.04,
+        -1.89,
+        -1.59,
+        -1.16,
+        -0.86,
+        -0.77,
+        -0.57,
+        0.19,
+        0.4,
+        0.08,
+        -0.3,
+        -0.52,
+        -0.6
+       ],
+       "inverno": [
+        -0.62,
+        -0.57,
+        -0.39,
+        -0.21,
+        -0.08,
+        0.09,
+        0.3,
+        0.61,
+        0.69,
+        -0.39,
+        -1.3,
+        -1.73,
+        -1.69,
+        -1.32,
+        -1,
+        -0.97,
+        -0.61,
+        -0.44,
+        0.31,
+        0.19,
+        -0.12,
+        -0.34,
+        -0.47,
+        -0.6
+       ],
+       "primavera": [
+        -0.97,
+        -0.93,
+        -0.8,
+        -0.52,
+        0.04,
+        0.74,
+        1.43,
+        1.45,
+        0.4,
+        -0.51,
+        -1.2,
+        -1.45,
+        -1.39,
+        -1.41,
+        -1.26,
+        -1.24,
+        -1.42,
+        -1.58,
+        -1.29,
+        -0.74,
+        -0.69,
+        -0.78,
+        -0.89,
+        -0.98
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.98,
+        "outono": -0.83,
+        "inverno": -0.52,
+        "primavera": -0.79
+       },
+       "tmin": {
+        "verao": 0.14,
+        "outono": 0.45,
+        "inverno": 0.28,
+        "primavera": 0.28
+       }
+      },
+      "ini": "2025-02-19",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 12971,
+         "mae": 1.5,
+         "vies": -0.53
+        },
+        "diaria": {
+         "n": 12971,
+         "mae": 1.45,
+         "vies": 0.3
+        },
+        "horaria": {
+         "n": 12971,
+         "mae": 1.28,
+         "vies": 0.17
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 3772,
+         "mae": 1.84,
+         "vies": -1.1
+        },
+        "diaria": {
+         "n": 3772,
+         "mae": 1.59,
+         "vies": 0.86
+        },
+        "horaria": {
+         "n": 3772,
+         "mae": 1.5,
+         "vies": 0.64
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 535,
+         "mae": 2.01,
+         "vies": -1.84
+        },
+        "diaria": {
+         "n": 535,
+         "mae": 1.22,
+         "vies": 0.48
+        },
+        "horaria": {
+         "n": 535,
+         "mae": 1.15,
+         "vies": 0.01
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 535,
+         "mae": 1.01,
+         "vies": 0.26
+        },
+        "diaria": {
+         "n": 535,
+         "mae": 1.01,
+         "vies": -0.17
+        },
+        "horaria": {
+         "n": 535,
+         "mae": 1.09,
+         "vies": -0.02
+        }
+       }
+      }
+     },
+     "3": {
+      "usar": true,
+      "dias": 544,
+      "nEstacao": {
+       "verao": 118,
+       "outono": 183,
+       "inverno": 106,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -1.04,
+        -0.89,
+        -0.7,
+        -0.32,
+        0.33,
+        1.2,
+        2.12,
+        2.37,
+        1.46,
+        -0.09,
+        -0.95,
+        -1.12,
+        -1.18,
+        -0.96,
+        -0.92,
+        -0.99,
+        -1.33,
+        -1.14,
+        -1.37,
+        -1.02,
+        -0.85,
+        -0.81,
+        -0.96,
+        -1
+       ],
+       "outono": [
+        -0.61,
+        -0.6,
+        -0.5,
+        -0.29,
+        0.15,
+        0.6,
+        1.07,
+        1.46,
+        0.86,
+        -0.57,
+        -1.57,
+        -1.96,
+        -1.82,
+        -1.53,
+        -1.12,
+        -0.8,
+        -0.74,
+        -0.53,
+        0.24,
+        0.44,
+        0.13,
+        -0.25,
+        -0.47,
+        -0.55
+       ],
+       "inverno": [
+        -0.58,
+        -0.52,
+        -0.36,
+        -0.18,
+        -0.06,
+        0.12,
+        0.34,
+        0.67,
+        0.74,
+        -0.33,
+        -1.24,
+        -1.68,
+        -1.67,
+        -1.32,
+        -1.03,
+        -0.99,
+        -0.64,
+        -0.45,
+        0.32,
+        0.21,
+        -0.08,
+        -0.29,
+        -0.41,
+        -0.54
+       ],
+       "primavera": [
+        -0.86,
+        -0.84,
+        -0.7,
+        -0.42,
+        0.13,
+        0.83,
+        1.53,
+        1.55,
+        0.5,
+        -0.4,
+        -1.07,
+        -1.3,
+        -1.22,
+        -1.21,
+        -1.05,
+        -1.02,
+        -1.21,
+        -1.38,
+        -1.11,
+        -0.59,
+        -0.56,
+        -0.66,
+        -0.78,
+        -0.87
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -1,
+        "outono": -0.87,
+        "inverno": -0.51,
+        "primavera": -0.78
+       },
+       "tmin": {
+        "verao": 0.18,
+        "outono": 0.41,
+        "inverno": 0.28,
+        "primavera": 0.29
+       }
+      },
+      "ini": "2025-02-20",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 12948,
+         "mae": 1.5,
+         "vies": -0.46
+        },
+        "diaria": {
+         "n": 12948,
+         "mae": 1.49,
+         "vies": 0.3
+        },
+        "horaria": {
+         "n": 12948,
+         "mae": 1.32,
+         "vies": 0.17
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 3765,
+         "mae": 1.83,
+         "vies": -1.03
+        },
+        "diaria": {
+         "n": 3765,
+         "mae": 1.64,
+         "vies": 0.86
+        },
+        "horaria": {
+         "n": 3765,
+         "mae": 1.54,
+         "vies": 0.64
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 534,
+         "mae": 1.99,
+         "vies": -1.77
+        },
+        "diaria": {
+         "n": 534,
+         "mae": 1.27,
+         "vies": 0.48
+        },
+        "horaria": {
+         "n": 534,
+         "mae": 1.19,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 534,
+         "mae": 1.07,
+         "vies": 0.33
+        },
+        "diaria": {
+         "n": 534,
+         "mae": 1.06,
+         "vies": -0.17
+        },
+        "horaria": {
+         "n": 534,
+         "mae": 1.1,
+         "vies": -0.02
+        }
+       }
+      }
+     },
+     "4": {
+      "usar": true,
+      "dias": 529,
+      "nEstacao": {
+       "verao": 117,
+       "outono": 169,
+       "inverno": 106,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -1.05,
+        -0.89,
+        -0.69,
+        -0.31,
+        0.36,
+        1.23,
+        2.15,
+        2.39,
+        1.47,
+        -0.1,
+        -0.96,
+        -1.16,
+        -1.21,
+        -1,
+        -0.97,
+        -1.04,
+        -1.42,
+        -1.18,
+        -1.42,
+        -1.08,
+        -0.91,
+        -0.86,
+        -1,
+        -1.03
+       ],
+       "outono": [
+        -0.64,
+        -0.61,
+        -0.48,
+        -0.27,
+        0.19,
+        0.64,
+        1.11,
+        1.48,
+        0.82,
+        -0.64,
+        -1.65,
+        -2.02,
+        -1.87,
+        -1.57,
+        -1.14,
+        -0.81,
+        -0.7,
+        -0.46,
+        0.3,
+        0.42,
+        0.07,
+        -0.32,
+        -0.53,
+        -0.62
+       ],
+       "inverno": [
+        -0.49,
+        -0.45,
+        -0.3,
+        -0.12,
+        0.02,
+        0.21,
+        0.46,
+        0.82,
+        0.9,
+        -0.16,
+        -1.07,
+        -1.5,
+        -1.52,
+        -1.2,
+        -0.92,
+        -0.88,
+        -0.53,
+        -0.35,
+        0.44,
+        0.32,
+        0.03,
+        -0.18,
+        -0.3,
+        -0.45
+       ],
+       "primavera": [
+        -0.72,
+        -0.7,
+        -0.57,
+        -0.28,
+        0.27,
+        0.96,
+        1.66,
+        1.68,
+        0.62,
+        -0.28,
+        -0.96,
+        -1.18,
+        -1.11,
+        -1.1,
+        -0.94,
+        -0.91,
+        -1.1,
+        -1.27,
+        -1.01,
+        -0.47,
+        -0.43,
+        -0.52,
+        -0.65,
+        -0.74
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -1.02,
+        "outono": -0.91,
+        "inverno": -0.47,
+        "primavera": -0.77
+       },
+       "tmin": {
+        "verao": 0.14,
+        "outono": 0.41,
+        "inverno": 0.23,
+        "primavera": 0.27
+       }
+      },
+      "ini": "2025-02-21",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 12589,
+         "mae": 1.58,
+         "vies": -0.41
+        },
+        "diaria": {
+         "n": 12589,
+         "mae": 1.6,
+         "vies": 0.33
+        },
+        "horaria": {
+         "n": 12589,
+         "mae": 1.42,
+         "vies": 0.19
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 3661,
+         "mae": 1.93,
+         "vies": -0.98
+        },
+        "diaria": {
+         "n": 3661,
+         "mae": 1.8,
+         "vies": 0.88
+        },
+        "horaria": {
+         "n": 3661,
+         "mae": 1.7,
+         "vies": 0.65
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 519,
+         "mae": 2.06,
+         "vies": -1.74
+        },
+        "diaria": {
+         "n": 519,
+         "mae": 1.41,
+         "vies": 0.48
+        },
+        "horaria": {
+         "n": 519,
+         "mae": 1.38,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 519,
+         "mae": 1.15,
+         "vies": 0.36
+        },
+        "diaria": {
+         "n": 519,
+         "mae": 1.15,
+         "vies": -0.18
+        },
+        "horaria": {
+         "n": 519,
+         "mae": 1.18,
+         "vies": -0.01
+        }
+       }
+      }
+     },
+     "5": {
+      "usar": true,
+      "dias": 528,
+      "nEstacao": {
+       "verao": 116,
+       "outono": 169,
+       "inverno": 106,
+       "primavera": 137
+      },
+      "vies": {
+       "verao": [
+        -0.99,
+        -0.83,
+        -0.63,
+        -0.27,
+        0.38,
+        1.23,
+        2.12,
+        2.32,
+        1.39,
+        -0.2,
+        -1.07,
+        -1.29,
+        -1.33,
+        -1.13,
+        -1.08,
+        -1.16,
+        -1.47,
+        -1.25,
+        -1.45,
+        -1.08,
+        -0.88,
+        -0.8,
+        -0.92,
+        -0.96
+       ],
+       "outono": [
+        -0.56,
+        -0.52,
+        -0.38,
+        -0.16,
+        0.28,
+        0.73,
+        1.19,
+        1.54,
+        0.87,
+        -0.6,
+        -1.61,
+        -1.98,
+        -1.85,
+        -1.52,
+        -1.1,
+        -0.79,
+        -0.67,
+        -0.43,
+        0.32,
+        0.45,
+        0.1,
+        -0.29,
+        -0.5,
+        -0.58
+       ],
+       "inverno": [
+        -0.49,
+        -0.47,
+        -0.34,
+        -0.17,
+        -0.03,
+        0.19,
+        0.45,
+        0.82,
+        0.94,
+        -0.12,
+        -1.02,
+        -1.46,
+        -1.48,
+        -1.13,
+        -0.82,
+        -0.79,
+        -0.45,
+        -0.24,
+        0.53,
+        0.42,
+        0.15,
+        -0.11,
+        -0.25,
+        -0.41
+       ],
+       "primavera": [
+        -0.7,
+        -0.67,
+        -0.54,
+        -0.25,
+        0.3,
+        1.01,
+        1.72,
+        1.75,
+        0.69,
+        -0.21,
+        -0.9,
+        -1.15,
+        -1.09,
+        -1.1,
+        -0.96,
+        -0.93,
+        -1.13,
+        -1.29,
+        -1.01,
+        -0.46,
+        -0.42,
+        -0.51,
+        -0.63,
+        -0.72
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -1,
+        "outono": -0.92,
+        "inverno": -0.55,
+        "primavera": -0.77
+       },
+       "tmin": {
+        "verao": 0.18,
+        "outono": 0.45,
+        "inverno": 0.22,
+        "primavera": 0.32
+       }
+      },
+      "ini": "2025-02-22",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 12566,
+         "mae": 1.69,
+         "vies": -0.38
+        },
+        "diaria": {
+         "n": 12566,
+         "mae": 1.73,
+         "vies": 0.33
+        },
+        "horaria": {
+         "n": 12566,
+         "mae": 1.56,
+         "vies": 0.2
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 3654,
+         "mae": 2.09,
+         "vies": -0.98
+        },
+        "diaria": {
+         "n": 3654,
+         "mae": 1.96,
+         "vies": 0.89
+        },
+        "horaria": {
+         "n": 3654,
+         "mae": 1.88,
+         "vies": 0.67
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 518,
+         "mae": 2.3,
+         "vies": -1.78
+        },
+        "diaria": {
+         "n": 518,
+         "mae": 1.68,
+         "vies": 0.46
+        },
+        "horaria": {
+         "n": 518,
+         "mae": 1.65,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 518,
+         "mae": 1.21,
+         "vies": 0.41
+        },
+        "diaria": {
+         "n": 518,
+         "mae": 1.21,
+         "vies": -0.18
+        },
+        "horaria": {
+         "n": 518,
+         "mae": 1.26,
+         "vies": -0.02
+        }
+       }
+      }
+     }
+    }
+   },
+   "ukmo_global_deterministic_10km": {
+    "nome": "UKMO 10 km",
+    "curtoPrazo": {
+     "dias": 1631,
+     "ini": "2022-03-01",
+     "fim": "2026-12-31",
+     "validacao": {
+      "horaria": {
+       "bruta": {
+        "n": 38733,
+        "mae": 1.24,
+        "vies": -0.53
+       },
+       "diaria": {
+        "n": 38733,
+        "mae": 1.24,
+        "vies": -0.53
+       },
+       "horaria": {
+        "n": 38733,
+        "mae": 1.12,
+        "vies": 0.13
+       }
+      },
+      "tarde": {
+       "bruta": {
+        "n": 11288,
+        "mae": 1.59,
+        "vies": -0.83
+       },
+       "diaria": {
+        "n": 11288,
+        "mae": 1.59,
+        "vies": -0.83
+       },
+       "horaria": {
+        "n": 11288,
+        "mae": 1.35,
+        "vies": 0.23
+       }
+      },
+      "tmax": {
+       "bruta": {
+        "n": 1617,
+        "mae": 1.63,
+        "vies": -1.22
+       },
+       "diaria": {
+        "n": 1617,
+        "mae": 1.63,
+        "vies": -1.22
+       },
+       "horaria": {
+        "n": 1617,
+        "mae": 1.16,
+        "vies": 0
+       }
+      },
+      "tmin": {
+       "bruta": {
+        "n": 1617,
+        "mae": 0.9,
+        "vies": -0.35
+       },
+       "diaria": {
+        "n": 1617,
+        "mae": 0.9,
+        "vies": -0.35
+       },
+       "horaria": {
+        "n": 1617,
+        "mae": 0.85,
+        "vies": 0
+       }
+      }
+     }
+    },
+    "leads": {
+     "0": {
+      "usar": true,
+      "dias": 1631,
+      "nEstacao": {
+       "verao": 380,
+       "outono": 459,
+       "inverno": 382,
+       "primavera": 410
+      },
+      "vies": {
+       "verao": [
+        -0.07,
+        -0.07,
+        -0.14,
+        -0.41,
+        -0.37,
+        -0.36,
+        -0.11,
+        -0.16,
+        -1.1,
+        -1.42,
+        -1.58,
+        -1.41,
+        -1.22,
+        -1.02,
+        -1.09,
+        -1.24,
+        -1.03,
+        -0.66,
+        -0.37,
+        0.03,
+        0.06,
+        -0.2,
+        -0.19,
+        -0.1
+       ],
+       "outono": [
+        -0.14,
+        -0.14,
+        -0.19,
+        -0.5,
+        -0.49,
+        -0.54,
+        -0.59,
+        -0.52,
+        -0.46,
+        -0.92,
+        -1.21,
+        -1.29,
+        -1.2,
+        -1.08,
+        -1.04,
+        -0.79,
+        -0.53,
+        -0.36,
+        -0.12,
+        0.18,
+        0.3,
+        0.01,
+        -0.11,
+        -0.11
+       ],
+       "inverno": [
+        0.08,
+        0.07,
+        0.05,
+        -0.22,
+        -0.32,
+        -0.36,
+        -0.41,
+        -0.43,
+        -0.15,
+        -0.7,
+        -1.07,
+        -1.29,
+        -1.32,
+        -1.22,
+        -1.12,
+        -0.88,
+        -0.38,
+        -0.2,
+        -0.05,
+        0.35,
+        0.47,
+        0.23,
+        0.15,
+        0.11
+       ],
+       "primavera": [
+        -0.2,
+        -0.24,
+        -0.32,
+        -0.43,
+        -0.49,
+        -0.52,
+        -0.36,
+        -0.46,
+        -1.09,
+        -1.17,
+        -1.28,
+        -1.19,
+        -1.07,
+        -1.05,
+        -0.98,
+        -1.01,
+        -0.96,
+        -0.82,
+        -0.49,
+        -0.35,
+        -0.19,
+        -0.38,
+        -0.35,
+        -0.3
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.33,
+        "outono": -0.34,
+        "inverno": -0.21,
+        "primavera": -0.21
+       },
+       "tmin": {
+        "verao": -0.09,
+        "outono": -0.03,
+        "inverno": 0.06,
+        "primavera": -0.03
+       }
+      },
+      "ini": "2022-03-01",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 38733,
+         "mae": 1.24,
+         "vies": -0.53
+        },
+        "diaria": {
+         "n": 38733,
+         "mae": 1.24,
+         "vies": -0.53
+        },
+        "horaria": {
+         "n": 38733,
+         "mae": 1.12,
+         "vies": 0.13
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 11288,
+         "mae": 1.59,
+         "vies": -0.83
+        },
+        "diaria": {
+         "n": 11288,
+         "mae": 1.59,
+         "vies": -0.83
+        },
+        "horaria": {
+         "n": 11288,
+         "mae": 1.35,
+         "vies": 0.23
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 1617,
+         "mae": 1.63,
+         "vies": -1.22
+        },
+        "diaria": {
+         "n": 1617,
+         "mae": 1.63,
+         "vies": -1.22
+        },
+        "horaria": {
+         "n": 1617,
+         "mae": 1.16,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 1617,
+         "mae": 0.9,
+         "vies": -0.35
+        },
+        "diaria": {
+         "n": 1617,
+         "mae": 0.9,
+         "vies": -0.35
+        },
+        "horaria": {
+         "n": 1617,
+         "mae": 0.85,
+         "vies": 0
+        }
+       }
+      }
+     },
+     "1": {
+      "usar": true,
+      "dias": 559,
+      "nEstacao": {
+       "verao": 155,
+       "outono": 103,
+       "inverno": 109,
+       "primavera": 192
+      },
+      "vies": {
+       "verao": [
+        -0.09,
+        -0.09,
+        -0.19,
+        -0.34,
+        -0.29,
+        -0.33,
+        -0.04,
+        0.3,
+        -0.35,
+        -1.07,
+        -1.18,
+        -0.98,
+        -0.82,
+        -0.67,
+        -0.8,
+        -0.8,
+        -0.72,
+        -0.39,
+        -0.25,
+        -0.02,
+        -0.03,
+        -0.07,
+        -0.17,
+        -0.04
+       ],
+       "outono": [
+        -0.24,
+        -0.23,
+        -0.27,
+        -0.56,
+        -0.55,
+        -0.54,
+        -0.61,
+        -0.37,
+        -0.34,
+        -1.01,
+        -1.33,
+        -1.44,
+        -1.41,
+        -1.44,
+        -1.39,
+        -1.26,
+        -1.08,
+        -0.79,
+        -0.26,
+        0.09,
+        0.22,
+        0.06,
+        -0.04,
+        -0.14
+       ],
+       "inverno": [
+        -0.11,
+        0.03,
+        0.13,
+        0.02,
+        -0.05,
+        -0.09,
+        -0.18,
+        -0.31,
+        0.11,
+        -0.36,
+        -0.84,
+        -1.13,
+        -1.18,
+        -1.09,
+        -0.99,
+        -0.88,
+        -0.54,
+        -0.68,
+        -0.39,
+        -0.09,
+        -0.01,
+        0.07,
+        0.01,
+        -0.08
+       ],
+       "primavera": [
+        -0.37,
+        -0.37,
+        -0.45,
+        -0.53,
+        -0.56,
+        -0.63,
+        -0.39,
+        -0.31,
+        -0.94,
+        -1.17,
+        -1.32,
+        -1.11,
+        -0.93,
+        -0.97,
+        -0.86,
+        -0.93,
+        -0.95,
+        -0.93,
+        -0.7,
+        -0.47,
+        -0.35,
+        -0.4,
+        -0.49,
+        -0.48
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.2,
+        "outono": -0.29,
+        "inverno": -0.23,
+        "primavera": -0.13
+       },
+       "tmin": {
+        "verao": -0.18,
+        "outono": -0.07,
+        "inverno": 0.09,
+        "primavera": -0.1
+       }
+      },
+      "ini": "2024-08-09",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 13309,
+         "mae": 1.45,
+         "vies": -0.53
+        },
+        "diaria": {
+         "n": 13309,
+         "mae": 1.37,
+         "vies": 0.36
+        },
+        "horaria": {
+         "n": 13309,
+         "mae": 1.32,
+         "vies": 0.12
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 3880,
+         "mae": 1.87,
+         "vies": -0.84
+        },
+        "diaria": {
+         "n": 3880,
+         "mae": 1.64,
+         "vies": 0.59
+        },
+        "horaria": {
+         "n": 3880,
+         "mae": 1.63,
+         "vies": 0.18
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 553,
+         "mae": 1.86,
+         "vies": -1.13
+        },
+        "diaria": {
+         "n": 553,
+         "mae": 1.43,
+         "vies": 0.53
+        },
+        "horaria": {
+         "n": 553,
+         "mae": 1.43,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 553,
+         "mae": 1.06,
+         "vies": -0.4
+        },
+        "diaria": {
+         "n": 553,
+         "mae": 1.01,
+         "vies": -0.18
+        },
+        "horaria": {
+         "n": 553,
+         "mae": 0.99,
+         "vies": -0.03
+        }
+       }
+      }
+     },
+     "2": {
+      "usar": true,
+      "dias": 631,
+      "nEstacao": {
+       "verao": 151,
+       "outono": 183,
+       "inverno": 115,
+       "primavera": 182
+      },
+      "vies": {
+       "verao": [
+        0.09,
+        0.06,
+        -0.03,
+        -0.08,
+        -0.11,
+        -0.12,
+        0.15,
+        0.24,
+        -0.24,
+        -0.89,
+        -1.08,
+        -0.95,
+        -0.73,
+        -0.64,
+        -0.69,
+        -0.62,
+        -0.6,
+        -0.42,
+        -0.25,
+        0.26,
+        0.38,
+        0.11,
+        0.08,
+        0.12
+       ],
+       "outono": [
+        -0.07,
+        -0.09,
+        -0.21,
+        -0.29,
+        -0.4,
+        -0.6,
+        -0.54,
+        -0.05,
+        -0.18,
+        -1.1,
+        -1.52,
+        -1.67,
+        -1.56,
+        -1.41,
+        -1.22,
+        -1,
+        -1.1,
+        -1.07,
+        -0.22,
+        0.4,
+        0.51,
+        0.17,
+        0.02,
+        0.02
+       ],
+       "inverno": [
+        -0.04,
+        0,
+        0.01,
+        0.02,
+        -0.12,
+        -0.24,
+        -0.18,
+        0.18,
+        0.42,
+        -0.45,
+        -0.97,
+        -1.19,
+        -1.25,
+        -1.19,
+        -1.08,
+        -1.11,
+        -1.06,
+        -1.22,
+        -0.47,
+        -0.18,
+        -0.03,
+        0.04,
+        0.02,
+        0
+       ],
+       "primavera": [
+        -0.36,
+        -0.31,
+        -0.41,
+        -0.46,
+        -0.48,
+        -0.47,
+        -0.25,
+        -0.27,
+        -0.92,
+        -1.21,
+        -1.36,
+        -1.22,
+        -0.94,
+        -0.98,
+        -0.91,
+        -0.92,
+        -1.12,
+        -1.26,
+        -0.76,
+        -0.13,
+        -0.1,
+        -0.37,
+        -0.46,
+        -0.49
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.48,
+        "outono": -0.66,
+        "inverno": -0.35,
+        "primavera": -0.47
+       },
+       "tmin": {
+        "verao": 0.01,
+        "outono": 0.04,
+        "inverno": 0.23,
+        "primavera": 0.16
+       }
+      },
+      "ini": "2024-08-07",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 15006,
+         "mae": 1.57,
+         "vies": -0.48
+        },
+        "diaria": {
+         "n": 15006,
+         "mae": 1.54,
+         "vies": 0.43
+        },
+        "horaria": {
+         "n": 15006,
+         "mae": 1.46,
+         "vies": 0.17
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 4368,
+         "mae": 2.04,
+         "vies": -0.93
+        },
+        "diaria": {
+         "n": 4368,
+         "mae": 1.77,
+         "vies": 0.72
+        },
+        "horaria": {
+         "n": 4368,
+         "mae": 1.74,
+         "vies": 0.4
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 621,
+         "mae": 2.03,
+         "vies": -1.42
+        },
+        "diaria": {
+         "n": 621,
+         "mae": 1.5,
+         "vies": 0.54
+        },
+        "horaria": {
+         "n": 621,
+         "mae": 1.47,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 621,
+         "mae": 1.11,
+         "vies": -0.15
+        },
+        "diaria": {
+         "n": 621,
+         "mae": 1.11,
+         "vies": -0.15
+        },
+        "horaria": {
+         "n": 621,
+         "mae": 1.13,
+         "vies": -0.02
+        }
+       }
+      }
+     },
+     "3": {
+      "usar": true,
+      "dias": 606,
+      "nEstacao": {
+       "verao": 162,
+       "outono": 117,
+       "inverno": 117,
+       "primavera": 210
+      },
+      "vies": {
+       "verao": [
+        -0.05,
+        -0.04,
+        -0.11,
+        -0.18,
+        -0.17,
+        -0.16,
+        0.1,
+        0.14,
+        -0.34,
+        -0.97,
+        -1.2,
+        -0.98,
+        -0.97,
+        -0.86,
+        -0.97,
+        -1.1,
+        -1.17,
+        -0.87,
+        -0.73,
+        -0.05,
+        0.1,
+        -0.14,
+        -0.26,
+        -0.15
+       ],
+       "outono": [
+        -0.01,
+        -0.03,
+        -0.13,
+        -0.3,
+        -0.4,
+        -0.5,
+        -0.41,
+        0.1,
+        -0.06,
+        -1.02,
+        -1.49,
+        -1.6,
+        -1.53,
+        -1.35,
+        -1.23,
+        -1.06,
+        -1.13,
+        -1.08,
+        -0.24,
+        0.34,
+        0.42,
+        0.17,
+        0.02,
+        0.02
+       ],
+       "inverno": [
+        0,
+        0.05,
+        0.13,
+        0.11,
+        -0.01,
+        -0.11,
+        -0.04,
+        0.31,
+        0.51,
+        -0.35,
+        -0.87,
+        -1.03,
+        -1.06,
+        -1.06,
+        -0.98,
+        -1,
+        -0.93,
+        -1.05,
+        -0.24,
+        0.1,
+        0.24,
+        0.27,
+        0.17,
+        0.08
+       ],
+       "primavera": [
+        -0.19,
+        -0.17,
+        -0.25,
+        -0.22,
+        -0.22,
+        -0.22,
+        0.02,
+        -0.03,
+        -0.66,
+        -1.13,
+        -1.33,
+        -1.18,
+        -0.97,
+        -1.05,
+        -0.95,
+        -0.9,
+        -1.06,
+        -1.13,
+        -0.56,
+        0.05,
+        0.01,
+        -0.22,
+        -0.3,
+        -0.3
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.53,
+        "outono": -0.7,
+        "inverno": -0.36,
+        "primavera": -0.55
+       },
+       "tmin": {
+        "verao": -0.06,
+        "outono": 0.14,
+        "inverno": 0.2,
+        "primavera": 0.15
+       }
+      },
+      "ini": "2024-08-08",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 14443,
+         "mae": 1.6,
+         "vies": -0.46
+        },
+        "diaria": {
+         "n": 14443,
+         "mae": 1.61,
+         "vies": 0.49
+        },
+        "horaria": {
+         "n": 14443,
+         "mae": 1.51,
+         "vies": 0.2
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 4205,
+         "mae": 2.13,
+         "vies": -0.98
+        },
+        "diaria": {
+         "n": 4205,
+         "mae": 1.93,
+         "vies": 0.74
+        },
+        "horaria": {
+         "n": 4205,
+         "mae": 1.87,
+         "vies": 0.43
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 602,
+         "mae": 2.18,
+         "vies": -1.52
+        },
+        "diaria": {
+         "n": 602,
+         "mae": 1.68,
+         "vies": 0.51
+        },
+        "horaria": {
+         "n": 602,
+         "mae": 1.65,
+         "vies": 0
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 602,
+         "mae": 1.11,
+         "vies": -0.04
+        },
+        "diaria": {
+         "n": 602,
+         "mae": 1.11,
+         "vies": -0.04
+        },
+        "horaria": {
+         "n": 602,
+         "mae": 1.12,
+         "vies": -0.02
+        }
+       }
+      }
+     },
+     "4": {
+      "usar": true,
+      "dias": 576,
+      "nEstacao": {
+       "verao": 157,
+       "outono": 101,
+       "inverno": 108,
+       "primavera": 210
+      },
+      "vies": {
+       "verao": [
+        0.06,
+        0.1,
+        0.04,
+        0.02,
+        0.01,
+        0.01,
+        0.23,
+        0.28,
+        -0.26,
+        -0.93,
+        -1.11,
+        -0.92,
+        -0.84,
+        -0.8,
+        -0.93,
+        -1.16,
+        -1.23,
+        -0.79,
+        -0.63,
+        0,
+        0.16,
+        -0.09,
+        -0.21,
+        -0.05
+       ],
+       "outono": [
+        0.14,
+        0.03,
+        -0.06,
+        -0.19,
+        -0.39,
+        -0.56,
+        -0.44,
+        0.15,
+        0.17,
+        -0.63,
+        -1.06,
+        -1.16,
+        -1.02,
+        -1.01,
+        -0.93,
+        -0.82,
+        -0.95,
+        -0.91,
+        -0.1,
+        0.56,
+        0.66,
+        0.29,
+        0.1,
+        0.2
+       ],
+       "inverno": [
+        -0.16,
+        -0.1,
+        -0.02,
+        -0.04,
+        -0.14,
+        -0.24,
+        -0.21,
+        0.12,
+        0.32,
+        -0.42,
+        -0.84,
+        -0.91,
+        -0.91,
+        -0.8,
+        -0.63,
+        -0.61,
+        -0.53,
+        -0.71,
+        -0.09,
+        0.14,
+        0.26,
+        0,
+        -0.06,
+        -0.12
+       ],
+       "primavera": [
+        -0.01,
+        0,
+        -0.11,
+        -0.14,
+        -0.2,
+        -0.24,
+        -0.05,
+        -0.06,
+        -0.66,
+        -0.96,
+        -1.12,
+        -0.93,
+        -0.74,
+        -0.78,
+        -0.66,
+        -0.65,
+        -0.81,
+        -0.91,
+        -0.35,
+        0.22,
+        0.17,
+        -0.11,
+        -0.18,
+        -0.13
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.54,
+        "outono": -0.51,
+        "inverno": -0.38,
+        "primavera": -0.49
+       },
+       "tmin": {
+        "verao": 0.1,
+        "outono": 0.04,
+        "inverno": 0.04,
+        "primavera": 0.05
+       }
+      },
+      "ini": "2024-08-17",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 13723,
+         "mae": 1.71,
+         "vies": -0.33
+        },
+        "diaria": {
+         "n": 13723,
+         "mae": 1.72,
+         "vies": 0.5
+        },
+        "horaria": {
+         "n": 13723,
+         "mae": 1.65,
+         "vies": 0.21
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 4000,
+         "mae": 2.29,
+         "vies": -0.74
+        },
+        "diaria": {
+         "n": 4000,
+         "mae": 2.13,
+         "vies": 0.77
+        },
+        "horaria": {
+         "n": 4000,
+         "mae": 2.09,
+         "vies": 0.42
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 571,
+         "mae": 2.32,
+         "vies": -1.26
+        },
+        "diaria": {
+         "n": 571,
+         "mae": 1.91,
+         "vies": 0.52
+        },
+        "horaria": {
+         "n": 571,
+         "mae": 1.91,
+         "vies": 0.01
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 571,
+         "mae": 1.19,
+         "vies": -0.03
+        },
+        "diaria": {
+         "n": 571,
+         "mae": 1.19,
+         "vies": -0.03
+        },
+        "horaria": {
+         "n": 571,
+         "mae": 1.21,
+         "vies": -0.01
+        }
+       }
+      }
+     },
+     "5": {
+      "usar": true,
+      "dias": 615,
+      "nEstacao": {
+       "verao": 191,
+       "outono": 99,
+       "inverno": 106,
+       "primavera": 219
+      },
+      "vies": {
+       "verao": [
+        0.22,
+        0.27,
+        0.2,
+        0.2,
+        0.21,
+        0.25,
+        0.48,
+        0.45,
+        -0.23,
+        -1.13,
+        -1.4,
+        -1.21,
+        -1.11,
+        -1,
+        -1.09,
+        -1.1,
+        -1.1,
+        -0.79,
+        -0.51,
+        0,
+        0.23,
+        0.05,
+        -0.05,
+        0.12
+       ],
+       "outono": [
+        -0.18,
+        -0.26,
+        -0.35,
+        -0.46,
+        -0.53,
+        -0.69,
+        -0.58,
+        -0.03,
+        0.04,
+        -0.88,
+        -1.24,
+        -1.29,
+        -1.11,
+        -1.15,
+        -1.07,
+        -0.93,
+        -0.94,
+        -0.78,
+        -0.05,
+        0.41,
+        0.43,
+        -0.01,
+        -0.19,
+        -0.16
+       ],
+       "inverno": [
+        0.05,
+        0.09,
+        0.12,
+        0.07,
+        -0.05,
+        -0.16,
+        -0.1,
+        0.29,
+        0.52,
+        -0.34,
+        -0.84,
+        -1.04,
+        -1.1,
+        -1.06,
+        -0.99,
+        -1,
+        -0.88,
+        -1.01,
+        -0.2,
+        0.24,
+        0.3,
+        0.11,
+        0.07,
+        0.04
+       ],
+       "primavera": [
+        -0.02,
+        0.01,
+        -0.04,
+        -0.06,
+        -0.1,
+        -0.17,
+        0,
+        -0.01,
+        -0.58,
+        -0.82,
+        -1,
+        -0.87,
+        -0.77,
+        -0.85,
+        -0.75,
+        -0.77,
+        -0.92,
+        -1.04,
+        -0.48,
+        0.18,
+        0.15,
+        -0.01,
+        -0.14,
+        -0.12
+       ]
+      },
+      "pico": {
+       "tmax": {
+        "verao": -0.47,
+        "outono": -0.57,
+        "inverno": -0.38,
+        "primavera": -0.47
+       },
+       "tmin": {
+        "verao": 0.06,
+        "outono": -0.03,
+        "inverno": 0.01,
+        "primavera": -0.02
+       }
+      },
+      "ini": "2024-08-10",
+      "fim": "2026-12-31",
+      "validacao": {
+       "horaria": {
+        "bruta": {
+         "n": 14630,
+         "mae": 1.92,
+         "vies": -0.35
+        },
+        "diaria": {
+         "n": 14630,
+         "mae": 1.97,
+         "vies": 0.53
+        },
+        "horaria": {
+         "n": 14630,
+         "mae": 1.87,
+         "vies": 0.22
+        }
+       },
+       "tarde": {
+        "bruta": {
+         "n": 4265,
+         "mae": 2.5,
+         "vies": -0.88
+        },
+        "diaria": {
+         "n": 4265,
+         "mae": 2.4,
+         "vies": 0.72
+        },
+        "horaria": {
+         "n": 4265,
+         "mae": 2.34,
+         "vies": 0.38
+        }
+       },
+       "tmax": {
+        "bruta": {
+         "n": 609,
+         "mae": 2.53,
+         "vies": -1.37
+        },
+        "diaria": {
+         "n": 609,
+         "mae": 2.18,
+         "vies": 0.52
+        },
+        "horaria": {
+         "n": 609,
+         "mae": 2.18,
+         "vies": -0.01
+        }
+       },
+       "tmin": {
+        "bruta": {
+         "n": 609,
+         "mae": 1.39,
+         "vies": -0.01
+        },
+        "diaria": {
+         "n": 609,
+         "mae": 1.39,
+         "vies": -0.01
+        },
+        "horaria": {
+         "n": 609,
+         "mae": 1.4,
+         "vies": -0.02
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "orvalhoHorario": {
+  "modelos": {
+   "ecmwf_ifs": {
+    "usar": true,
+    "dias": 428,
+    "vies": {
+     "verao": [
+      -0.44,
+      -0.6,
+      -0.74,
+      -0.94,
+      -0.95,
+      -0.96,
+      -0.86,
+      -0.32,
+      0.01,
+      -0.29,
+      -0.77,
+      -1.23,
+      -1.52,
+      -1.8,
+      -2.01,
+      -2.07,
+      -1.96,
+      -1.6,
+      -0.84,
+      -0.34,
+      -0.28,
+      -0.22,
+      -0.3,
+      -0.39
+     ],
+     "outono": [
+      -0.95,
+      -1.04,
+      -1.14,
+      -1.19,
+      -1.1,
+      -1.14,
+      -1.18,
+      -1.04,
+      -0.56,
+      -0.31,
+      -0.41,
+      -0.82,
+      -1.19,
+      -1.56,
+      -1.8,
+      -1.97,
+      -1.8,
+      -1.14,
+      -0.78,
+      -0.73,
+      -0.79,
+      -0.72,
+      -0.81,
+      -0.92
+     ],
+     "inverno": [
+      -1.22,
+      -1.21,
+      -1.2,
+      -1.2,
+      -1.22,
+      -1.3,
+      -1.3,
+      -1.27,
+      -1.03,
+      -0.99,
+      -0.9,
+      -0.96,
+      -0.99,
+      -1.17,
+      -1.39,
+      -1.23,
+      -1.07,
+      -0.69,
+      -0.88,
+      -1.14,
+      -1.23,
+      -1.17,
+      -1.22,
+      -1.19
+     ],
+     "primavera": [
+      -0.83,
+      -0.8,
+      -0.84,
+      -0.91,
+      -0.89,
+      -0.97,
+      -0.89,
+      -0.6,
+      -0.38,
+      -0.56,
+      -0.69,
+      -0.9,
+      -1.2,
+      -1.45,
+      -1.48,
+      -1.45,
+      -1.37,
+      -1.07,
+      -0.61,
+      -0.78,
+      -0.77,
+      -0.76,
+      -0.78,
+      -0.81
+     ]
+    },
+    "validacao": {
+     "antes": {
+      "n": 10196,
+      "mae": 1.38,
+      "vies": -0.98
+     },
+     "depois": {
+      "n": 10196,
+      "mae": 1.06,
+      "vies": -0.01
+     }
+    }
+   },
+   "ecmwf_aifs025_single": {
+    "usar": true,
+    "dias": 546,
+    "vies": {
+     "verao": [
+      -0.79,
+      -1.01,
+      -1.12,
+      -1.06,
+      -0.82,
+      -0.4,
+      -0.01,
+      0.1,
+      0.2,
+      0.09,
+      -0.09,
+      -0.28,
+      -0.49,
+      -0.79,
+      -1.01,
+      -1.09,
+      -0.93,
+      -0.65,
+      -0.38,
+      -0.18,
+      -0.11,
+      -0.2,
+      -0.37,
+      -0.62
+     ],
+     "outono": [
+      -0.53,
+      -0.68,
+      -0.75,
+      -0.68,
+      -0.42,
+      -0.19,
+      0.08,
+      0.22,
+      0.07,
+      -0.02,
+      0.29,
+      0.48,
+      0.41,
+      0.43,
+      0.43,
+      0.27,
+      0.31,
+      0.41,
+      0.54,
+      0.45,
+      0.26,
+      0.06,
+      -0.11,
+      -0.34
+     ],
+     "inverno": [
+      -0.87,
+      -0.92,
+      -0.87,
+      -0.76,
+      -0.64,
+      -0.49,
+      -0.31,
+      -0.11,
+      -0.07,
+      -0.43,
+      -0.43,
+      -0.21,
+      -0.06,
+      -0.05,
+      -0.1,
+      -0.1,
+      -0.1,
+      -0.14,
+      -0.22,
+      -0.46,
+      -0.6,
+      -0.71,
+      -0.79,
+      -0.85
+     ],
+     "primavera": [
+      -0.9,
+      -0.95,
+      -0.95,
+      -0.86,
+      -0.6,
+      -0.33,
+      -0.05,
+      -0.08,
+      -0.04,
+      -0.04,
+      -0.02,
+      0.01,
+      -0.14,
+      -0.37,
+      -0.51,
+      -0.51,
+      -0.45,
+      -0.33,
+      -0.23,
+      -0.25,
+      -0.31,
+      -0.48,
+      -0.59,
+      -0.78
+     ]
+    },
+    "validacao": {
+     "antes": {
+      "n": 12994,
+      "mae": 1,
+      "vies": -0.29
+     },
+     "depois": {
+      "n": 12994,
+      "mae": 0.93,
+      "vies": -0.01
+     }
+    }
+   },
+   "ukmo_global_deterministic_10km": {
+    "usar": true,
+    "dias": 482,
+    "vies": {
+     "verao": [
+      -0.33,
+      -0.43,
+      -0.49,
+      -0.61,
+      -0.63,
+      -0.65,
+      -0.49,
+      -0.48,
+      -0.16,
+      -0.13,
+      -0.49,
+      -1.03,
+      -1.49,
+      -1.82,
+      -2.08,
+      -2.16,
+      -1.96,
+      -1.55,
+      -0.98,
+      -0.59,
+      -0.39,
+      -0.37,
+      -0.39,
+      -0.41
+     ],
+     "outono": [
+      -0.58,
+      -0.61,
+      -0.74,
+      -0.74,
+      -0.74,
+      -0.77,
+      -0.79,
+      -0.69,
+      -0.72,
+      -0.67,
+      -0.43,
+      -0.53,
+      -0.97,
+      -1.21,
+      -1.31,
+      -1.44,
+      -1.08,
+      -0.56,
+      -0.39,
+      -0.2,
+      -0.18,
+      -0.28,
+      -0.32,
+      -0.44
+     ],
+     "inverno": [
+      -0.81,
+      -0.74,
+      -0.71,
+      -0.86,
+      -0.9,
+      -0.93,
+      -0.91,
+      -1.01,
+      -0.86,
+      -1.23,
+      -1.2,
+      -1.06,
+      -1.11,
+      -1.25,
+      -1.37,
+      -1.19,
+      -0.81,
+      -0.51,
+      -0.93,
+      -0.93,
+      -0.83,
+      -0.89,
+      -0.84,
+      -0.78
+     ],
+     "primavera": [
+      -0.68,
+      -0.62,
+      -0.62,
+      -0.78,
+      -0.77,
+      -0.82,
+      -0.67,
+      -0.72,
+      -0.59,
+      -0.55,
+      -0.53,
+      -0.63,
+      -0.92,
+      -1.1,
+      -1.26,
+      -1.26,
+      -1.2,
+      -0.96,
+      -0.64,
+      -0.69,
+      -0.74,
+      -0.71,
+      -0.69,
+      -0.73
+     ]
+    },
+    "validacao": {
+     "antes": {
+      "n": 11495,
+      "mae": 1.46,
+      "vies": -0.81
+     },
+     "depois": {
+      "n": 11495,
+      "mae": 1.34,
+      "vies": -0.04
+     }
+    }
+   }
+  }
+ },
+ "sensacao": {
+  "formula": "NWS: índice de calor (Rothfusz/WPC) e vento frio (≤ 10 °C, transição até 15 °C)",
+  "modelos": {
+   "ecmwf_ifs": {
+    "dias": 400,
+    "hora": {
+     "bruta": {
+      "n": 9512,
+      "mae": 1.75,
+      "vies": -0.84
+     },
+     "corrigida": {
+      "n": 9512,
+      "mae": 1.53,
+      "vies": -0.04
+     }
+    },
+    "tarde": {
+     "bruta": {
+      "n": 2769,
+      "mae": 2.54,
+      "vies": -1.31
+     },
+     "corrigida": {
+      "n": 2769,
+      "mae": 2.18,
+      "vies": 0.02
+     }
+    },
+    "max": {
+     "bruta": {
+      "n": 400,
+      "mae": 2.61,
+      "vies": -1.6
+     },
+     "corrigida": {
+      "n": 400,
+      "mae": 2.05,
+      "vies": -0.19
+     }
+    },
+    "min": {
+     "bruta": {
+      "n": 400,
+      "mae": 1.08,
+      "vies": -0.65
+     },
+     "corrigida": {
+      "n": 400,
+      "mae": 0.99,
+      "vies": -0.09
+     }
+    }
+   },
+   "ecmwf_aifs025_single": {
+    "dias": 544,
+    "hora": {
+     "bruta": {
+      "n": 12941,
+      "mae": 1.67,
+      "vies": -0.75
+     },
+     "corrigida": {
+      "n": 12941,
+      "mae": 1.57,
+      "vies": 0.28
+     }
+    },
+    "tarde": {
+     "bruta": {
+      "n": 3764,
+      "mae": 2.27,
+      "vies": -1.48
+     },
+     "corrigida": {
+      "n": 3764,
+      "mae": 1.92,
+      "vies": 0.9
+     }
+    },
+    "max": {
+     "bruta": {
+      "n": 544,
+      "mae": 2.61,
+      "vies": -2.48
+     },
+     "corrigida": {
+      "n": 544,
+      "mae": 1.56,
+      "vies": 0.34
+     }
+    },
+    "min": {
+     "bruta": {
+      "n": 544,
+      "mae": 1,
+      "vies": 0.09
+     },
+     "corrigida": {
+      "n": 544,
+      "mae": 1.01,
+      "vies": -0.25
+     }
+    }
+   },
+   "ukmo_global_deterministic_10km": {
+    "dias": 426,
+    "hora": {
+     "bruta": {
+      "n": 10169,
+      "mae": 1.78,
+      "vies": -0.79
+     },
+     "corrigida": {
+      "n": 10169,
+      "mae": 1.58,
+      "vies": 0.11
+     }
+    },
+    "tarde": {
+     "bruta": {
+      "n": 2960,
+      "mae": 2.61,
+      "vies": -1.41
+     },
+     "corrigida": {
+      "n": 2960,
+      "mae": 2.18,
+      "vies": 0.06
+     }
+    },
+    "max": {
+     "bruta": {
+      "n": 426,
+      "mae": 2.82,
+      "vies": -2.08
+     },
+     "corrigida": {
+      "n": 426,
+      "mae": 2.06,
+      "vies": -0.41
+     }
+    },
+    "min": {
+     "bruta": {
+      "n": 426,
+      "mae": 1.11,
+      "vies": -0.59
+     },
+     "corrigida": {
+      "n": 426,
+      "mae": 1.01,
+      "vies": -0.09
+     }
+    }
+   }
+  }
+ },
+ "modelos": {
+  "ecmwf_ifs": {
+   "nome": "ECMWF IFS",
+   "app": true,
+   "tmax": {
+    "1": {
+     "usar": true,
+     "n": 413,
+     "viesAnual": -1.236,
+     "vies": {
+      "verao": -1.619,
+      "outono": -1.593,
+      "inverno": -0.546,
+      "primavera": -1.183
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 77,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 1.96,
+     "maeDepois": 1.38,
+     "ganho": 0.294
+    },
+    "2": {
+     "usar": true,
+     "n": 416,
+     "viesAnual": -1.32,
+     "vies": {
+      "verao": -1.556,
+      "outono": -1.747,
+      "inverno": -0.677,
+      "primavera": -1.309
+     },
+     "nEstacao": {
+      "verao": 113,
+      "outono": 76,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 2.07,
+     "maeDepois": 1.45,
+     "ganho": 0.301
+    },
+    "3": {
+     "usar": true,
+     "n": 411,
+     "viesAnual": -1.323,
+     "vies": {
+      "verao": -1.771,
+      "outono": -1.702,
+      "inverno": -0.662,
+      "primavera": -1.188
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 75,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 2.19,
+     "maeDepois": 1.67,
+     "ganho": 0.239
+    },
+    "4": {
+     "usar": true,
+     "n": 430,
+     "viesAnual": -1.482,
+     "vies": {
+      "verao": -2.126,
+      "outono": -1.625,
+      "inverno": -0.801,
+      "primavera": -1.319
+     },
+     "nEstacao": {
+      "verao": 111,
+      "outono": 92,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 2.37,
+     "maeDepois": 1.77,
+     "ganho": 0.251
+    },
+    "5": {
+     "usar": true,
+     "n": 409,
+     "viesAnual": -1.424,
+     "vies": {
+      "verao": -2.041,
+      "outono": -1.744,
+      "inverno": -0.81,
+      "primavera": -1.158
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 73,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 2.51,
+     "maeDepois": 2,
+     "ganho": 0.205
+    }
+   },
+   "tmin": {
+    "1": {
+     "usar": false,
+     "n": 413,
+     "viesAnual": -0.268,
+     "vies": {
+      "verao": -0.19,
+      "outono": -0.23,
+      "inverno": -0.221,
+      "primavera": -0.388
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 77,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 0.93,
+     "maeDepois": 0.92,
+     "ganho": 0.013
+    },
+    "2": {
+     "usar": false,
+     "n": 416,
+     "viesAnual": -0.292,
+     "vies": {
+      "verao": -0.212,
+      "outono": -0.365,
+      "inverno": -0.236,
+      "primavera": -0.354
+     },
+     "nEstacao": {
+      "verao": 113,
+      "outono": 76,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 1.04,
+     "maeDepois": 1.02,
+     "ganho": 0.013
+    },
+    "3": {
+     "usar": false,
+     "n": 411,
+     "viesAnual": -0.24,
+     "vies": {
+      "verao": -0.072,
+      "outono": -0.417,
+      "inverno": -0.331,
+      "primavera": -0.207
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 75,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 1.04,
+     "maeDepois": 1.03,
+     "ganho": 0.004
+    },
+    "4": {
+     "usar": false,
+     "n": 430,
+     "viesAnual": -0.313,
+     "vies": {
+      "verao": -0.22,
+      "outono": -0.486,
+      "inverno": -0.219,
+      "primavera": -0.332
+     },
+     "nEstacao": {
+      "verao": 111,
+      "outono": 92,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 1.13,
+     "maeDepois": 1.13,
+     "ganho": 0.003
+    },
+    "5": {
+     "usar": false,
+     "n": 409,
+     "viesAnual": -0.466,
+     "vies": {
+      "verao": -0.283,
+      "outono": -0.418,
+      "inverno": -0.616,
+      "primavera": -0.54
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 73,
+      "inverno": 90,
+      "primavera": 137
+     },
+     "maeAntes": 1.35,
+     "maeDepois": 1.36,
+     "ganho": -0.009
+    }
+   },
+   "rajada": {
+    "1": {
+     "usar": true,
+     "n": 1688,
+     "fatorAnual": 0.754,
+     "fator": {
+      "verao": 0.755,
+      "outono": 0.746,
+      "inverno": 0.759,
+      "primavera": 0.756
+     },
+     "nEstacao": {
+      "verao": 439,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.24,
+     "maeDepois": 4.79,
+     "viesAntes": 7.98,
+     "viesDepois": 0,
+     "ganho": 0.481,
+     "origem": "curto prazo"
+    },
+    "2": {
+     "usar": true,
+     "n": 1688,
+     "fatorAnual": 0.754,
+     "fator": {
+      "verao": 0.755,
+      "outono": 0.746,
+      "inverno": 0.759,
+      "primavera": 0.756
+     },
+     "nEstacao": {
+      "verao": 439,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.24,
+     "maeDepois": 4.79,
+     "viesAntes": 7.98,
+     "viesDepois": 0,
+     "ganho": 0.481,
+     "origem": "curto prazo"
+    },
+    "3": {
+     "usar": true,
+     "n": 1688,
+     "fatorAnual": 0.754,
+     "fator": {
+      "verao": 0.755,
+      "outono": 0.746,
+      "inverno": 0.759,
+      "primavera": 0.756
+     },
+     "nEstacao": {
+      "verao": 439,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.24,
+     "maeDepois": 4.79,
+     "viesAntes": 7.98,
+     "viesDepois": 0,
+     "ganho": 0.481,
+     "origem": "curto prazo"
+    },
+    "4": {
+     "usar": true,
+     "n": 1688,
+     "fatorAnual": 0.754,
+     "fator": {
+      "verao": 0.755,
+      "outono": 0.746,
+      "inverno": 0.759,
+      "primavera": 0.756
+     },
+     "nEstacao": {
+      "verao": 439,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.24,
+     "maeDepois": 4.79,
+     "viesAntes": 7.98,
+     "viesDepois": 0,
+     "ganho": 0.481,
+     "origem": "curto prazo"
+    },
+    "5": {
+     "usar": true,
+     "n": 1688,
+     "fatorAnual": 0.754,
+     "fator": {
+      "verao": 0.755,
+      "outono": 0.746,
+      "inverno": 0.759,
+      "primavera": 0.756
+     },
+     "nEstacao": {
+      "verao": 439,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.24,
+     "maeDepois": 4.79,
+     "viesAntes": 7.98,
+     "viesDepois": 0,
+     "ganho": 0.481,
+     "origem": "curto prazo"
+    }
+   },
+   "vento": {
+    "1": {
+     "usar": true,
+     "n": 421,
+     "fatorAnual": 0.594,
+     "fator": {
+      "verao": 0.595,
+      "outono": 0.594,
+      "inverno": 0.623,
+      "primavera": 0.575
+     },
+     "nEstacao": {
+      "verao": 114,
+      "outono": 81,
+      "inverno": 91,
+      "primavera": 135
+     },
+     "maeAntes": 6.07,
+     "maeDepois": 2.14,
+     "viesAntes": 5.86,
+     "viesDepois": 0,
+     "ganho": 0.648
+    },
+    "2": {
+     "usar": true,
+     "n": 411,
+     "fatorAnual": 0.588,
+     "fator": {
+      "verao": 0.587,
+      "outono": 0.597,
+      "inverno": 0.625,
+      "primavera": 0.561
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 76,
+      "inverno": 91,
+      "primavera": 135
+     },
+     "maeAntes": 6.22,
+     "maeDepois": 2.13,
+     "viesAntes": 5.98,
+     "viesDepois": 0,
+     "ganho": 0.657
+    },
+    "3": {
+     "usar": true,
+     "n": 410,
+     "fatorAnual": 0.584,
+     "fator": {
+      "verao": 0.582,
+      "outono": 0.586,
+      "inverno": 0.624,
+      "primavera": 0.559
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 75,
+      "inverno": 91,
+      "primavera": 135
+     },
+     "maeAntes": 6.28,
+     "maeDepois": 2.17,
+     "viesAntes": 6.09,
+     "viesDepois": 0.01,
+     "ganho": 0.654
+    },
+    "4": {
+     "usar": true,
+     "n": 398,
+     "fatorAnual": 0.613,
+     "fator": {
+      "verao": 0.619,
+      "outono": 0.597,
+      "inverno": 0.652,
+      "primavera": 0.593
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 63,
+      "inverno": 91,
+      "primavera": 135
+     },
+     "maeAntes": 5.82,
+     "maeDepois": 2.4,
+     "viesAntes": 5.39,
+     "viesDepois": 0,
+     "ganho": 0.588
+    },
+    "5": {
+     "usar": true,
+     "n": 427,
+     "fatorAnual": 0.605,
+     "fator": {
+      "verao": 0.613,
+      "outono": 0.612,
+      "inverno": 0.632,
+      "primavera": 0.577
+     },
+     "nEstacao": {
+      "verao": 109,
+      "outono": 92,
+      "inverno": 91,
+      "primavera": 135
+     },
+     "maeAntes": 5.93,
+     "maeDepois": 2.48,
+     "viesAntes": 5.58,
+     "viesDepois": 0,
+     "ganho": 0.581
+    }
+   },
+   "chuva": {
+    "1": {
+     "n": 379,
+     "mae": 3.75,
+     "vies": 0.81,
+     "razaoVolume": 1.189,
+     "acerto": 0.765,
+     "pod": 0.895,
+     "far": 0.43,
+     "viesFrequencia": 1.57,
+     "csi": 0.534
+    },
+    "2": {
+     "n": 367,
+     "mae": 4.75,
+     "vies": 1.61,
+     "razaoVolume": 1.38,
+     "acerto": 0.736,
+     "pod": 0.865,
+     "far": 0.461,
+     "viesFrequencia": 1.604,
+     "csi": 0.497
+    },
+    "3": {
+     "n": 348,
+     "mae": 4.53,
+     "vies": 1.22,
+     "razaoVolume": 1.279,
+     "acerto": 0.713,
+     "pod": 0.857,
+     "far": 0.486,
+     "viesFrequencia": 1.667,
+     "csi": 0.474
+    },
+    "4": {
+     "n": 379,
+     "mae": 4.13,
+     "vies": 0.72,
+     "razaoVolume": 1.168,
+     "acerto": 0.731,
+     "pod": 0.842,
+     "far": 0.467,
+     "viesFrequencia": 1.579,
+     "csi": 0.485
+    },
+    "5": {
+     "n": 379,
+     "mae": 5.19,
+     "vies": 1.25,
+     "razaoVolume": 1.292,
+     "acerto": 0.723,
+     "pod": 0.833,
+     "far": 0.475,
+     "viesFrequencia": 1.588,
+     "csi": 0.475
+    }
+   },
+   "chuvaQuantis": {
+    "usar": true,
+    "n": 1852,
+    "tabela": {
+     "verao": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.08,
+       0.08,
+       0.17,
+       0.18,
+       0.28,
+       0.37,
+       0.47,
+       0.57,
+       0.67,
+       0.79,
+       0.95,
+       1.22,
+       1.42,
+       1.7,
+       2.21,
+       2.66,
+       3.17,
+       3.57,
+       4.32,
+       4.82,
+       5.31,
+       5.7,
+       6.38,
+       7.25,
+       7.85,
+       8.71,
+       9.68,
+       10.92,
+       12.29,
+       14.28,
+       15.86,
+       17.86,
+       19.91,
+       22.9,
+       27.81,
+       33.8,
+       72.52
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.2,
+       0.2,
+       0.4,
+       0.57,
+       0.91,
+       1.42,
+       2.01,
+       3.23,
+       3.77,
+       4.15,
+       4.9,
+       7.58,
+       8.57,
+       9.78,
+       9.94,
+       11.66,
+       13.47,
+       18.03,
+       22.52,
+       25.13,
+       34.98,
+       52.03
+      ],
+      "n": 545
+     },
+     "outono": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.04,
+       0.04,
+       0.06,
+       0.08,
+       0.18,
+       0.2,
+       0.3,
+       0.36,
+       0.44,
+       0.55,
+       0.68,
+       0.79,
+       0.91,
+       1.1,
+       1.6,
+       1.94,
+       2.19,
+       2.63,
+       3.36,
+       3.76,
+       4.44,
+       5.23,
+       6.09,
+       7.35,
+       8.33,
+       9.16,
+       10.01,
+       11.62,
+       14.49,
+       16.91,
+       21.75,
+       27.35,
+       58.3
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.04,
+       0.04,
+       0.24,
+       0.24,
+       0.4,
+       0.44,
+       0.52,
+       0.88,
+       1.2,
+       1.37,
+       1.77,
+       2.35,
+       3.19,
+       4.63,
+       5.25,
+       6.74,
+       8.79,
+       11.33,
+       14.38,
+       18.11,
+       23.37,
+       49.07
+      ],
+      "n": 392
+     },
+     "inverno": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.03,
+       0.13,
+       0.2,
+       0.3,
+       0.4,
+       0.5,
+       0.6,
+       0.72,
+       0.94,
+       1.17,
+       1.33,
+       1.75,
+       2.07,
+       2.35,
+       2.93,
+       3.51,
+       3.88,
+       4.47,
+       5.32,
+       6.42,
+       7.21,
+       7.9,
+       9.35,
+       10.08,
+       11.71,
+       13.8,
+       15.34,
+       19.86,
+       23.42,
+       26.66,
+       28.85,
+       33.92,
+       38.41,
+       72.49
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.14,
+       0.14,
+       0.2,
+       0.34,
+       0.4,
+       0.51,
+       0.54,
+       0.63,
+       1,
+       2.32,
+       3.4,
+       5.82,
+       7.72,
+       8.6,
+       9.49,
+       11.63,
+       16.01,
+       22.24,
+       24.82,
+       36.91,
+       38.69,
+       42.42,
+       46.98,
+       59.04
+      ],
+      "n": 235
+     },
+     "primavera": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.09,
+       0.17,
+       0.19,
+       0.29,
+       0.29,
+       0.39,
+       0.49,
+       0.59,
+       0.69,
+       0.87,
+       0.97,
+       1.09,
+       1.19,
+       1.4,
+       1.6,
+       1.76,
+       2.04,
+       2.41,
+       2.7,
+       3.33,
+       3.69,
+       4.24,
+       5.23,
+       6.45,
+       7.34,
+       8.35,
+       10.28,
+       12.07,
+       14.02,
+       16.67,
+       18.64,
+       22.32,
+       27.65,
+       32.54,
+       42.94,
+       127.7
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.17,
+       0.2,
+       0.2,
+       0.4,
+       0.4,
+       0.4,
+       0.6,
+       0.83,
+       0.85,
+       1.65,
+       2.1,
+       3.28,
+       5.74,
+       8.24,
+       10.93,
+       11.85,
+       18.1,
+       21.06,
+       23.11,
+       24.57,
+       31.31,
+       35.5,
+       75.6
+      ],
+      "n": 680
+     }
+    },
+    "validacao": {
+     "total": {
+      "antes": {
+       "acerto": 0.734,
+       "pod": 0.858,
+       "far": 0.464,
+       "viesFrequencia": 1.6,
+       "mae": 4.466,
+       "razaoVolume": 1.26
+      },
+      "depois": {
+       "acerto": 0.798,
+       "pod": 0.676,
+       "far": 0.339,
+       "viesFrequencia": 1.022,
+       "mae": 4.215,
+       "razaoVolume": 1.043
+      }
+     },
+     "porLead": {
+      "1": {
+       "n": 379,
+       "antes": {
+        "acerto": 0.765,
+        "pod": 0.895,
+        "far": 0.43,
+        "viesFrequencia": 1.57,
+        "mae": 3.749,
+        "razaoVolume": 1.189
+       },
+       "depois": {
+        "acerto": 0.826,
+        "pod": 0.719,
+        "far": 0.293,
+        "viesFrequencia": 1.018,
+        "mae": 3.608,
+        "razaoVolume": 1.001
+       }
+      },
+      "2": {
+       "n": 367,
+       "antes": {
+        "acerto": 0.736,
+        "pod": 0.865,
+        "far": 0.461,
+        "viesFrequencia": 1.604,
+        "mae": 4.746,
+        "razaoVolume": 1.38
+       },
+       "depois": {
+        "acerto": 0.809,
+        "pod": 0.712,
+        "far": 0.325,
+        "viesFrequencia": 1.054,
+        "mae": 4.426,
+        "razaoVolume": 1.139
+       }
+      },
+      "3": {
+       "n": 348,
+       "antes": {
+        "acerto": 0.713,
+        "pod": 0.857,
+        "far": 0.486,
+        "viesFrequencia": 1.667,
+        "mae": 4.528,
+        "razaoVolume": 1.279
+       },
+       "depois": {
+        "acerto": 0.796,
+        "pod": 0.714,
+        "far": 0.353,
+        "viesFrequencia": 1.105,
+        "mae": 4.273,
+        "razaoVolume": 1.054
+       }
+      },
+      "4": {
+       "n": 379,
+       "antes": {
+        "acerto": 0.731,
+        "pod": 0.842,
+        "far": 0.467,
+        "viesFrequencia": 1.579,
+        "mae": 4.129,
+        "razaoVolume": 1.168
+       },
+       "depois": {
+        "acerto": 0.786,
+        "pod": 0.623,
+        "far": 0.349,
+        "viesFrequencia": 0.956,
+        "mae": 3.874,
+        "razaoVolume": 0.947
+       }
+      },
+      "5": {
+       "n": 379,
+       "antes": {
+        "acerto": 0.723,
+        "pod": 0.833,
+        "far": 0.475,
+        "viesFrequencia": 1.588,
+        "mae": 5.193,
+        "razaoVolume": 1.292
+       },
+       "depois": {
+        "acerto": 0.773,
+        "pod": 0.614,
+        "far": 0.375,
+        "viesFrequencia": 0.982,
+        "mae": 4.903,
+        "razaoVolume": 1.08
+       }
+      }
+     }
+    }
+   },
+   "rajadaCoerencia": null,
+   "ventoCoerencia": 1.05,
+   "rajadaCurtoPrazo": {
+    "usar": true,
+    "n": 1688,
+    "fatorAnual": 0.754,
+    "fator": {
+     "verao": 0.755,
+     "outono": 0.746,
+     "inverno": 0.759,
+     "primavera": 0.756
+    },
+    "nEstacao": {
+     "verao": 439,
+     "outono": 459,
+     "inverno": 382,
+     "primavera": 408
+    },
+    "maeAntes": 9.24,
+    "maeDepois": 4.79,
+    "viesAntes": 7.98,
+    "viesDepois": 0,
+    "ganho": 0.481
+   }
+  },
+  "ecmwf_aifs025_single": {
+   "nome": "ECMWF AIFS",
+   "app": true,
+   "tmax": {
+    "1": {
+     "usar": true,
+     "n": 546,
+     "viesAnual": -2.383,
+     "vies": {
+      "verao": -2.704,
+      "outono": -2.386,
+      "inverno": -1.88,
+      "primavera": -2.497
+     },
+     "nEstacao": {
+      "verao": 120,
+      "outono": 183,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 2.45,
+     "maeDepois": 1.05,
+     "ganho": 0.57
+    },
+    "2": {
+     "usar": true,
+     "n": 545,
+     "viesAnual": -2.314,
+     "vies": {
+      "verao": -2.492,
+      "outono": -2.347,
+      "inverno": -1.831,
+      "primavera": -2.501
+     },
+     "nEstacao": {
+      "verao": 119,
+      "outono": 183,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 2.43,
+     "maeDepois": 1.15,
+     "ganho": 0.524
+    },
+    "3": {
+     "usar": true,
+     "n": 544,
+     "viesAnual": -2.244,
+     "vies": {
+      "verao": -2.504,
+      "outono": -2.284,
+      "inverno": -1.834,
+      "primavera": -2.294
+     },
+     "nEstacao": {
+      "verao": 118,
+      "outono": 183,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 2.39,
+     "maeDepois": 1.21,
+     "ganho": 0.495
+    },
+    "4": {
+     "usar": true,
+     "n": 529,
+     "viesAnual": -2.21,
+     "vies": {
+      "verao": -2.542,
+      "outono": -2.339,
+      "inverno": -1.679,
+      "primavera": -2.191
+     },
+     "nEstacao": {
+      "verao": 117,
+      "outono": 169,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 2.44,
+     "maeDepois": 1.37,
+     "ganho": 0.44
+    },
+    "5": {
+     "usar": true,
+     "n": 528,
+     "viesAnual": -2.23,
+     "vies": {
+      "verao": -2.678,
+      "outono": -2.323,
+      "inverno": -1.629,
+      "primavera": -2.213
+     },
+     "nEstacao": {
+      "verao": 116,
+      "outono": 169,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 2.65,
+     "maeDepois": 1.64,
+     "ganho": 0.382
+    }
+   },
+   "tmin": {
+    "1": {
+     "usar": true,
+     "n": 546,
+     "viesAnual": 0.466,
+     "vies": {
+      "verao": 0.485,
+      "outono": 0.645,
+      "inverno": 0.424,
+      "primavera": 0.252
+     },
+     "nEstacao": {
+      "verao": 120,
+      "outono": 183,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 1,
+     "maeDepois": 0.93,
+     "ganho": 0.068
+    },
+    "2": {
+     "usar": true,
+     "n": 545,
+     "viesAnual": 0.427,
+     "vies": {
+      "verao": 0.411,
+      "outono": 0.663,
+      "inverno": 0.327,
+      "primavera": 0.216
+     },
+     "nEstacao": {
+      "verao": 119,
+      "outono": 183,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 1.04,
+     "maeDepois": 1,
+     "ganho": 0.042
+    },
+    "3": {
+     "usar": true,
+     "n": 544,
+     "viesAnual": 0.502,
+     "vies": {
+      "verao": 0.475,
+      "outono": 0.702,
+      "inverno": 0.406,
+      "primavera": 0.343
+     },
+     "nEstacao": {
+      "verao": 118,
+      "outono": 183,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 1.13,
+     "maeDepois": 1.05,
+     "ganho": 0.071
+    },
+    "4": {
+     "usar": true,
+     "n": 529,
+     "viesAnual": 0.527,
+     "vies": {
+      "verao": 0.459,
+      "outono": 0.692,
+      "inverno": 0.43,
+      "primavera": 0.465
+     },
+     "nEstacao": {
+      "verao": 117,
+      "outono": 169,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 1.2,
+     "maeDepois": 1.14,
+     "ganho": 0.047
+    },
+    "5": {
+     "usar": true,
+     "n": 528,
+     "viesAnual": 0.585,
+     "vies": {
+      "verao": 0.499,
+      "outono": 0.837,
+      "inverno": 0.44,
+      "primavera": 0.471
+     },
+     "nEstacao": {
+      "verao": 116,
+      "outono": 169,
+      "inverno": 106,
+      "primavera": 137
+     },
+     "maeAntes": 1.27,
+     "maeDepois": 1.2,
+     "ganho": 0.053
+    }
+   },
+   "rajada": {},
+   "vento": {
+    "1": {
+     "usar": true,
+     "n": 545,
+     "fatorAnual": 0.752,
+     "fator": {
+      "verao": 0.788,
+      "outono": 0.738,
+      "inverno": 0.765,
+      "primavera": 0.726
+     },
+     "nEstacao": {
+      "verao": 120,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 135
+     },
+     "maeAntes": 3.66,
+     "maeDepois": 2.29,
+     "viesAntes": 2.71,
+     "viesDepois": 0,
+     "ganho": 0.376
+    },
+    "2": {
+     "usar": true,
+     "n": 544,
+     "fatorAnual": 0.761,
+     "fator": {
+      "verao": 0.804,
+      "outono": 0.75,
+      "inverno": 0.769,
+      "primavera": 0.732
+     },
+     "nEstacao": {
+      "verao": 119,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 135
+     },
+     "maeAntes": 3.66,
+     "maeDepois": 2.36,
+     "viesAntes": 2.57,
+     "viesDepois": 0.01,
+     "ganho": 0.355
+    },
+    "3": {
+     "usar": true,
+     "n": 543,
+     "fatorAnual": 0.773,
+     "fator": {
+      "verao": 0.825,
+      "outono": 0.773,
+      "inverno": 0.776,
+      "primavera": 0.73
+     },
+     "nEstacao": {
+      "verao": 118,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 135
+     },
+     "maeAntes": 3.6,
+     "maeDepois": 2.41,
+     "viesAntes": 2.41,
+     "viesDepois": 0.01,
+     "ganho": 0.331
+    },
+    "4": {
+     "usar": true,
+     "n": 542,
+     "fatorAnual": 0.772,
+     "fator": {
+      "verao": 0.822,
+      "outono": 0.767,
+      "inverno": 0.784,
+      "primavera": 0.729
+     },
+     "nEstacao": {
+      "verao": 117,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 135
+     },
+     "maeAntes": 3.59,
+     "maeDepois": 2.38,
+     "viesAntes": 2.43,
+     "viesDepois": 0,
+     "ganho": 0.337
+    },
+    "5": {
+     "usar": true,
+     "n": 541,
+     "fatorAnual": 0.773,
+     "fator": {
+      "verao": 0.816,
+      "outono": 0.766,
+      "inverno": 0.788,
+      "primavera": 0.734
+     },
+     "nEstacao": {
+      "verao": 116,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 135
+     },
+     "maeAntes": 3.68,
+     "maeDepois": 2.57,
+     "viesAntes": 2.42,
+     "viesDepois": 0,
+     "ganho": 0.301
+    }
+   },
+   "chuva": {
+    "1": {
+     "n": 497,
+     "mae": 3.18,
+     "vies": 0.85,
+     "razaoVolume": 1.202,
+     "acerto": 0.706,
+     "pod": 0.978,
+     "far": 0.513,
+     "viesFrequencia": 2.007,
+     "csi": 0.482
+    },
+    "2": {
+     "n": 496,
+     "mae": 3.12,
+     "vies": 0.61,
+     "razaoVolume": 1.145,
+     "acerto": 0.714,
+     "pod": 0.971,
+     "far": 0.505,
+     "viesFrequencia": 1.964,
+     "csi": 0.487
+    },
+    "3": {
+     "n": 495,
+     "mae": 3.25,
+     "vies": 0.57,
+     "razaoVolume": 1.135,
+     "acerto": 0.711,
+     "pod": 0.978,
+     "far": 0.507,
+     "viesFrequencia": 1.986,
+     "csi": 0.487
+    },
+    "4": {
+     "n": 480,
+     "mae": 3.46,
+     "vies": 0.74,
+     "razaoVolume": 1.173,
+     "acerto": 0.675,
+     "pod": 0.942,
+     "far": 0.534,
+     "viesFrequencia": 2.022,
+     "csi": 0.453
+    },
+    "5": {
+     "n": 493,
+     "mae": 3.86,
+     "vies": 1.13,
+     "razaoVolume": 1.267,
+     "acerto": 0.653,
+     "pod": 0.95,
+     "far": 0.554,
+     "viesFrequencia": 2.129,
+     "csi": 0.436
+    }
+   },
+   "chuvaQuantis": {
+    "usar": true,
+    "n": 2461,
+    "tabela": {
+     "verao": {
+      "p": [
+       -0.01,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.17,
+       0.37,
+       0.57,
+       0.6,
+       0.77,
+       1.14,
+       1.17,
+       1.54,
+       1.74,
+       1.77,
+       2.14,
+       2.69,
+       3.06,
+       3.46,
+       3.86,
+       4.23,
+       4.77,
+       5.17,
+       5.57,
+       5.88,
+       6.34,
+       6.88,
+       7.42,
+       8.08,
+       8.54,
+       9.37,
+       10.17,
+       11.03,
+       12.31,
+       14.18,
+       16.37,
+       18.14,
+       21.07,
+       28.97,
+       50.08
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.17,
+       0.2,
+       0.37,
+       0.54,
+       0.91,
+       1.43,
+       1.97,
+       2.21,
+       3.59,
+       3.88,
+       4.62,
+       5.48,
+       8.18,
+       9.62,
+       9.87,
+       11.6,
+       13.5,
+       18.03,
+       22.63,
+       26.58,
+       35.62,
+       51.74
+      ],
+      "n": 590
+     },
+     "outono": {
+      "p": [
+       -0.01,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.04,
+       0.06,
+       0.24,
+       0.44,
+       0.64,
+       0.66,
+       0.68,
+       0.88,
+       1.26,
+       1.28,
+       1.48,
+       1.7,
+       1.92,
+       2.03,
+       2.32,
+       2.72,
+       2.94,
+       3.18,
+       3.6,
+       4.05,
+       4.65,
+       5.43,
+       6.05,
+       6.87,
+       7.67,
+       8.42,
+       9.59,
+       11.01,
+       12.29,
+       15.18,
+       19.61,
+       25.16,
+       42.11
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.02,
+       0.02,
+       0.22,
+       0.22,
+       0.24,
+       0.28,
+       0.48,
+       0.56,
+       1.03,
+       1.33,
+       1.75,
+       2.64,
+       4.22,
+       5.68,
+       7.67,
+       10.25,
+       15.27,
+       20.61,
+       40.41,
+       52.8
+      ],
+      "n": 876
+     },
+     "inverno": {
+      "p": [
+       -0.02,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.15,
+       0.35,
+       0.55,
+       0.65,
+       0.99,
+       1.39,
+       1.61,
+       1.96,
+       2.31,
+       2.51,
+       2.75,
+       3.06,
+       3.54,
+       4.14,
+       4.7,
+       5.58,
+       5.83,
+       6.38,
+       6.93,
+       7.65,
+       9.07,
+       10.2,
+       11.45,
+       12.25,
+       13.39,
+       14.36,
+       17.78,
+       21.26,
+       24.12,
+       26.74,
+       28.57,
+       32,
+       35.89,
+       43.67,
+       69.4
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.15,
+       0.15,
+       0.15,
+       0.3,
+       0.3,
+       0.5,
+       0.5,
+       0.81,
+       1.16,
+       2.22,
+       3.03,
+       5.63,
+       6.06,
+       7.54,
+       8.45,
+       10.12,
+       11.01,
+       16.03,
+       22.53,
+       23.74,
+       24.94,
+       36.55,
+       40.16,
+       45.85,
+       49.65,
+       68.16
+      ],
+      "n": 315
+     },
+     "primavera": {
+      "p": [
+       -0.1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.26,
+       0.35,
+       0.52,
+       0.55,
+       0.75,
+       0.95,
+       0.95,
+       1.15,
+       1.35,
+       1.55,
+       1.75,
+       1.95,
+       2.15,
+       2.41,
+       2.55,
+       2.77,
+       3,
+       3.2,
+       3.57,
+       3.8,
+       4.2,
+       4.63,
+       5.05,
+       6.03,
+       6.81,
+       7.86,
+       8.9,
+       9.72,
+       10.7,
+       12.41,
+       13.62,
+       15.04,
+       16.72,
+       18.57,
+       23.05,
+       28.32,
+       53.36
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.17,
+       0.17,
+       0.2,
+       0.37,
+       0.37,
+       0.4,
+       0.57,
+       0.77,
+       0.83,
+       1.55,
+       2,
+       3.15,
+       5.59,
+       7.97,
+       10.82,
+       11.79,
+       18.05,
+       20.79,
+       23.12,
+       24.69,
+       31.72,
+       36.1,
+       75.6
+      ],
+      "n": 680
+     }
+    },
+    "validacao": {
+     "total": {
+      "antes": {
+       "acerto": 0.692,
+       "pod": 0.964,
+       "far": 0.523,
+       "viesFrequencia": 2.022,
+       "mae": 3.373,
+       "razaoVolume": 1.184
+      },
+      "depois": {
+       "acerto": 0.848,
+       "pod": 0.745,
+       "far": 0.275,
+       "viesFrequencia": 1.027,
+       "mae": 3.071,
+       "razaoVolume": 1.037
+      }
+     },
+     "porLead": {
+      "1": {
+       "n": 497,
+       "antes": {
+        "acerto": 0.706,
+        "pod": 0.978,
+        "far": 0.513,
+        "viesFrequencia": 2.007,
+        "mae": 3.177,
+        "razaoVolume": 1.202
+       },
+       "depois": {
+        "acerto": 0.859,
+        "pod": 0.734,
+        "far": 0.244,
+        "viesFrequencia": 0.971,
+        "mae": 2.966,
+        "razaoVolume": 1.077
+       }
+      },
+      "2": {
+       "n": 496,
+       "antes": {
+        "acerto": 0.714,
+        "pod": 0.971,
+        "far": 0.505,
+        "viesFrequencia": 1.964,
+        "mae": 3.121,
+        "razaoVolume": 1.145
+       },
+       "depois": {
+        "acerto": 0.861,
+        "pod": 0.748,
+        "far": 0.246,
+        "viesFrequencia": 0.993,
+        "mae": 2.836,
+        "razaoVolume": 0.993
+       }
+      },
+      "3": {
+       "n": 495,
+       "antes": {
+        "acerto": 0.711,
+        "pod": 0.978,
+        "far": 0.507,
+        "viesFrequencia": 1.986,
+        "mae": 3.253,
+        "razaoVolume": 1.135
+       },
+       "depois": {
+        "acerto": 0.844,
+        "pod": 0.734,
+        "far": 0.282,
+        "viesFrequencia": 1.022,
+        "mae": 2.87,
+        "razaoVolume": 0.974
+       }
+      },
+      "4": {
+       "n": 480,
+       "antes": {
+        "acerto": 0.675,
+        "pod": 0.942,
+        "far": 0.534,
+        "viesFrequencia": 2.022,
+        "mae": 3.464,
+        "razaoVolume": 1.173
+       },
+       "depois": {
+        "acerto": 0.858,
+        "pod": 0.774,
+        "far": 0.259,
+        "viesFrequencia": 1.044,
+        "mae": 3.145,
+        "razaoVolume": 1.027
+       }
+      },
+      "5": {
+       "n": 493,
+       "antes": {
+        "acerto": 0.653,
+        "pod": 0.95,
+        "far": 0.554,
+        "viesFrequencia": 2.129,
+        "mae": 3.859,
+        "razaoVolume": 1.267
+       },
+       "depois": {
+        "acerto": 0.819,
+        "pod": 0.734,
+        "far": 0.338,
+        "viesFrequencia": 1.108,
+        "mae": 3.544,
+        "razaoVolume": 1.112
+       }
+      }
+     }
+    }
+   },
+   "rajadaCoerencia": null,
+   "ventoCoerencia": 1.028
+  },
+  "ukmo_global_deterministic_10km": {
+   "nome": "UKMO 10 km",
+   "app": true,
+   "tmax": {
+    "1": {
+     "usar": true,
+     "n": 559,
+     "viesAnual": -1.665,
+     "vies": {
+      "verao": -1.585,
+      "outono": -2.075,
+      "inverno": -1.502,
+      "primavera": -1.593
+     },
+     "nEstacao": {
+      "verao": 155,
+      "outono": 103,
+      "inverno": 109,
+      "primavera": 192
+     },
+     "maeAntes": 2.21,
+     "maeDepois": 1.47,
+     "ganho": 0.337
+    },
+    "2": {
+     "usar": true,
+     "n": 632,
+     "viesAnual": -1.956,
+     "vies": {
+      "verao": -1.743,
+      "outono": -2.268,
+      "inverno": -1.767,
+      "primavera": -1.952
+     },
+     "nEstacao": {
+      "verao": 152,
+      "outono": 183,
+      "inverno": 115,
+      "primavera": 182
+     },
+     "maeAntes": 2.41,
+     "maeDepois": 1.51,
+     "ganho": 0.371
+    },
+    "3": {
+     "usar": true,
+     "n": 606,
+     "viesAnual": -2.033,
+     "vies": {
+      "verao": -2.106,
+      "outono": -2.311,
+      "inverno": -1.692,
+      "primavera": -2.014
+     },
+     "nEstacao": {
+      "verao": 162,
+      "outono": 117,
+      "inverno": 117,
+      "primavera": 210
+     },
+     "maeAntes": 2.53,
+     "maeDepois": 1.68,
+     "ganho": 0.338
+    },
+    "4": {
+     "usar": true,
+     "n": 577,
+     "viesAnual": -1.768,
+     "vies": {
+      "verao": -2.1,
+      "outono": -1.888,
+      "inverno": -1.341,
+      "primavera": -1.685
+     },
+     "nEstacao": {
+      "verao": 158,
+      "outono": 101,
+      "inverno": 108,
+      "primavera": 210
+     },
+     "maeAntes": 2.62,
+     "maeDepois": 1.92,
+     "ganho": 0.267
+    },
+    "5": {
+     "usar": true,
+     "n": 615,
+     "viesAnual": -1.902,
+     "vies": {
+      "verao": -2.095,
+      "outono": -2.046,
+      "inverno": -1.68,
+      "primavera": -1.776
+     },
+     "nEstacao": {
+      "verao": 191,
+      "outono": 99,
+      "inverno": 106,
+      "primavera": 219
+     },
+     "maeAntes": 2.83,
+     "maeDepois": 2.17,
+     "ganho": 0.232
+    }
+   },
+   "tmin": {
+    "1": {
+     "usar": true,
+     "n": 559,
+     "viesAnual": -0.23,
+     "vies": {
+      "verao": -0.174,
+      "outono": -0.31,
+      "inverno": 0.091,
+      "primavera": -0.425
+     },
+     "nEstacao": {
+      "verao": 155,
+      "outono": 103,
+      "inverno": 109,
+      "primavera": 192
+     },
+     "maeAntes": 1,
+     "maeDepois": 0.97,
+     "ganho": 0.034
+    },
+    "2": {
+     "usar": false,
+     "n": 632,
+     "viesAnual": 0.01,
+     "vies": {
+      "verao": 0.123,
+      "outono": -0.153,
+      "inverno": 0.301,
+      "primavera": -0.116
+     },
+     "nEstacao": {
+      "verao": 152,
+      "outono": 183,
+      "inverno": 115,
+      "primavera": 182
+     },
+     "maeAntes": 1.1,
+     "maeDepois": 1.11,
+     "ganho": -0.013
+    },
+    "3": {
+     "usar": false,
+     "n": 606,
+     "viesAnual": 0.128,
+     "vies": {
+      "verao": -0.016,
+      "outono": 0.033,
+      "inverno": 0.417,
+      "primavera": 0.127
+     },
+     "nEstacao": {
+      "verao": 162,
+      "outono": 117,
+      "inverno": 117,
+      "primavera": 210
+     },
+     "maeAntes": 1.1,
+     "maeDepois": 1.1,
+     "ganho": -0.002
+    },
+    "4": {
+     "usar": false,
+     "n": 577,
+     "viesAnual": 0.141,
+     "vies": {
+      "verao": 0.279,
+      "outono": -0.006,
+      "inverno": 0.139,
+      "primavera": 0.113
+     },
+     "nEstacao": {
+      "verao": 158,
+      "outono": 101,
+      "inverno": 108,
+      "primavera": 210
+     },
+     "maeAntes": 1.19,
+     "maeDepois": 1.2,
+     "ganho": -0.008
+    },
+    "5": {
+     "usar": false,
+     "n": 615,
+     "viesAnual": 0.157,
+     "vies": {
+      "verao": 0.474,
+      "outono": -0.232,
+      "inverno": 0.193,
+      "primavera": 0.053
+     },
+     "nEstacao": {
+      "verao": 191,
+      "outono": 99,
+      "inverno": 106,
+      "primavera": 219
+     },
+     "maeAntes": 1.4,
+     "maeDepois": 1.38,
+     "ganho": 0.014
+    }
+   },
+   "rajada": {
+    "1": {
+     "usar": true,
+     "n": 1629,
+     "fatorAnual": 0.76,
+     "fator": {
+      "verao": 0.721,
+      "outono": 0.772,
+      "inverno": 0.831,
+      "primavera": 0.735
+     },
+     "nEstacao": {
+      "verao": 380,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.98,
+     "maeDepois": 5.57,
+     "viesAntes": 7.67,
+     "viesDepois": 0.01,
+     "ganho": 0.442,
+     "origem": "curto prazo",
+     "arquivoLead": {
+      "fatorAnual": 0.538,
+      "motivo": "fator varia 1.42× entre antecedências"
+     }
+    },
+    "2": {
+     "usar": true,
+     "n": 1629,
+     "fatorAnual": 0.76,
+     "fator": {
+      "verao": 0.721,
+      "outono": 0.772,
+      "inverno": 0.831,
+      "primavera": 0.735
+     },
+     "nEstacao": {
+      "verao": 380,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.98,
+     "maeDepois": 5.57,
+     "viesAntes": 7.67,
+     "viesDepois": 0.01,
+     "ganho": 0.442,
+     "origem": "curto prazo",
+     "arquivoLead": {
+      "fatorAnual": 0.742,
+      "motivo": "fator varia 1.42× entre antecedências"
+     }
+    },
+    "3": {
+     "usar": true,
+     "n": 1629,
+     "fatorAnual": 0.76,
+     "fator": {
+      "verao": 0.721,
+      "outono": 0.772,
+      "inverno": 0.831,
+      "primavera": 0.735
+     },
+     "nEstacao": {
+      "verao": 380,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.98,
+     "maeDepois": 5.57,
+     "viesAntes": 7.67,
+     "viesDepois": 0.01,
+     "ganho": 0.442,
+     "origem": "curto prazo",
+     "arquivoLead": {
+      "fatorAnual": 0.534,
+      "motivo": "fator varia 1.42× entre antecedências"
+     }
+    },
+    "4": {
+     "usar": true,
+     "n": 1629,
+     "fatorAnual": 0.76,
+     "fator": {
+      "verao": 0.721,
+      "outono": 0.772,
+      "inverno": 0.831,
+      "primavera": 0.735
+     },
+     "nEstacao": {
+      "verao": 380,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.98,
+     "maeDepois": 5.57,
+     "viesAntes": 7.67,
+     "viesDepois": 0.01,
+     "ganho": 0.442,
+     "origem": "curto prazo",
+     "arquivoLead": {
+      "fatorAnual": 0.759,
+      "motivo": "fator varia 1.42× entre antecedências"
+     }
+    },
+    "5": {
+     "usar": true,
+     "n": 1629,
+     "fatorAnual": 0.76,
+     "fator": {
+      "verao": 0.721,
+      "outono": 0.772,
+      "inverno": 0.831,
+      "primavera": 0.735
+     },
+     "nEstacao": {
+      "verao": 380,
+      "outono": 459,
+      "inverno": 382,
+      "primavera": 408
+     },
+     "maeAntes": 9.98,
+     "maeDepois": 5.57,
+     "viesAntes": 7.67,
+     "viesDepois": 0.01,
+     "ganho": 0.442,
+     "origem": "curto prazo",
+     "arquivoLead": {
+      "fatorAnual": 0.56,
+      "motivo": "fator varia 1.42× entre antecedências"
+     }
+    }
+   },
+   "vento": {
+    "1": {
+     "usar": true,
+     "n": 568,
+     "fatorAnual": 0.595,
+     "fator": {
+      "verao": 0.569,
+      "outono": 0.586,
+      "inverno": 0.665,
+      "primavera": 0.586
+     },
+     "nEstacao": {
+      "verao": 136,
+      "outono": 132,
+      "inverno": 104,
+      "primavera": 196
+     },
+     "maeAntes": 6,
+     "maeDepois": 2.23,
+     "viesAntes": 5.77,
+     "viesDepois": 0,
+     "ganho": 0.629
+    },
+    "2": {
+     "usar": true,
+     "n": 609,
+     "fatorAnual": 0.619,
+     "fator": {
+      "verao": 0.584,
+      "outono": 0.604,
+      "inverno": 0.697,
+      "primavera": 0.618
+     },
+     "nEstacao": {
+      "verao": 169,
+      "outono": 129,
+      "inverno": 115,
+      "primavera": 196
+     },
+     "maeAntes": 5.67,
+     "maeDepois": 2.47,
+     "viesAntes": 5.25,
+     "viesDepois": 0,
+     "ganho": 0.565
+    },
+    "3": {
+     "usar": true,
+     "n": 586,
+     "fatorAnual": 0.628,
+     "fator": {
+      "verao": 0.616,
+      "outono": 0.618,
+      "inverno": 0.711,
+      "primavera": 0.603
+     },
+     "nEstacao": {
+      "verao": 163,
+      "outono": 123,
+      "inverno": 109,
+      "primavera": 191
+     },
+     "maeAntes": 5.5,
+     "maeDepois": 2.43,
+     "viesAntes": 5.06,
+     "viesDepois": -0.01,
+     "ganho": 0.559
+    },
+    "4": {
+     "usar": true,
+     "n": 581,
+     "fatorAnual": 0.621,
+     "fator": {
+      "verao": 0.606,
+      "outono": 0.61,
+      "inverno": 0.702,
+      "primavera": 0.596
+     },
+     "nEstacao": {
+      "verao": 163,
+      "outono": 114,
+      "inverno": 121,
+      "primavera": 183
+     },
+     "maeAntes": 5.64,
+     "maeDepois": 2.54,
+     "viesAntes": 5.18,
+     "viesDepois": -0.01,
+     "ganho": 0.55
+    },
+    "5": {
+     "usar": true,
+     "n": 600,
+     "fatorAnual": 0.625,
+     "fator": {
+      "verao": 0.597,
+      "outono": 0.616,
+      "inverno": 0.707,
+      "primavera": 0.619
+     },
+     "nEstacao": {
+      "verao": 183,
+      "outono": 115,
+      "inverno": 104,
+      "primavera": 198
+     },
+     "maeAntes": 5.67,
+     "maeDepois": 2.72,
+     "viesAntes": 5.09,
+     "viesDepois": 0,
+     "ganho": 0.52
+    }
+   },
+   "chuva": {
+    "1": {
+     "n": 578,
+     "mae": 4.21,
+     "vies": 0.66,
+     "razaoVolume": 1.153,
+     "acerto": 0.796,
+     "pod": 0.85,
+     "far": 0.396,
+     "viesFrequencia": 1.407,
+     "csi": 0.546
+    },
+    "2": {
+     "n": 543,
+     "mae": 4.34,
+     "vies": 0.87,
+     "razaoVolume": 1.211,
+     "acerto": 0.77,
+     "pod": 0.769,
+     "far": 0.417,
+     "viesFrequencia": 1.319,
+     "csi": 0.496
+    },
+    "3": {
+     "n": 448,
+     "mae": 5.2,
+     "vies": 1.05,
+     "razaoVolume": 1.241,
+     "acerto": 0.763,
+     "pod": 0.824,
+     "far": 0.435,
+     "viesFrequencia": 1.458,
+     "csi": 0.505
+    },
+    "4": {
+     "n": 506,
+     "mae": 5.03,
+     "vies": 0.95,
+     "razaoVolume": 1.219,
+     "acerto": 0.731,
+     "pod": 0.804,
+     "far": 0.463,
+     "viesFrequencia": 1.497,
+     "csi": 0.475
+    },
+    "5": {
+     "n": 536,
+     "mae": 5.77,
+     "vies": 1.1,
+     "razaoVolume": 1.252,
+     "acerto": 0.72,
+     "pod": 0.741,
+     "far": 0.474,
+     "viesFrequencia": 1.407,
+     "csi": 0.444
+    }
+   },
+   "chuvaQuantis": {
+    "usar": true,
+    "n": 2611,
+    "tabela": {
+     "verao": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.09,
+       0.09,
+       0.18,
+       0.28,
+       0.29,
+       0.3,
+       0.39,
+       0.57,
+       0.59,
+       0.78,
+       0.97,
+       1.25,
+       1.64,
+       2.03,
+       2.48,
+       3.26,
+       4.17,
+       4.71,
+       5.56,
+       6.99,
+       7.94,
+       8.98,
+       10.58,
+       11.83,
+       14.09,
+       16.11,
+       19.92,
+       22.44,
+       25.68,
+       29.57,
+       38.27,
+       48.88,
+       119.7
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.2,
+       0.2,
+       0.38,
+       0.58,
+       0.93,
+       1.13,
+       2.04,
+       2.24,
+       3.59,
+       4.11,
+       4.73,
+       5.53,
+       8.24,
+       9.71,
+       10.87,
+       12.09,
+       15.6,
+       17.97,
+       22.53,
+       27.17,
+       36.03,
+       61.6
+      ],
+      "n": 777
+     },
+     "outono": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.03,
+       0.04,
+       0.13,
+       0.21,
+       0.33,
+       0.34,
+       0.36,
+       0.6,
+       0.77,
+       1.07,
+       1.46,
+       1.6,
+       1.83,
+       2.31,
+       2.79,
+       3.32,
+       3.94,
+       4.68,
+       5.54,
+       6.62,
+       7.91,
+       9.36,
+       11.26,
+       13.04,
+       15.53,
+       17.86,
+       22.68,
+       32.12,
+       62.53
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.03,
+       0.03,
+       0.03,
+       0.06,
+       0.23,
+       0.26,
+       0.29,
+       0.32,
+       0.58,
+       1.01,
+       1.18,
+       1.64,
+       1.82,
+       2.92,
+       4.53,
+       5.52,
+       6.91,
+       9.67,
+       13.82,
+       18.39,
+       40.51,
+       53.96
+      ],
+      "n": 576
+     },
+     "inverno": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.12,
+       0.3,
+       0.35,
+       0.45,
+       0.58,
+       0.75,
+       0.93,
+       1.13,
+       1.56,
+       1.96,
+       2.33,
+       2.59,
+       3.02,
+       3.64,
+       4.44,
+       5.21,
+       5.8,
+       6.67,
+       7.79,
+       9.8,
+       11.24,
+       13.08,
+       15.71,
+       18.5,
+       25.36,
+       28.54,
+       34.83,
+       41.72,
+       104.82
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.15,
+       0.15,
+       0.15,
+       0.35,
+       0.35,
+       0.5,
+       0.55,
+       0.74,
+       1.21,
+       2.32,
+       3.13,
+       3.42,
+       5.92,
+       7.78,
+       8.6,
+       9.04,
+       11.62,
+       16.43,
+       21.87,
+       24.4,
+       25.9,
+       39.56,
+       43.64,
+       49.66,
+       68.16
+      ],
+      "n": 315
+     },
+     "primavera": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.11,
+       0.21,
+       0.3,
+       0.3,
+       0.41,
+       0.6,
+       0.7,
+       0.9,
+       1.02,
+       1.23,
+       1.53,
+       1.83,
+       2.29,
+       2.66,
+       3.36,
+       3.97,
+       4.66,
+       5.4,
+       6.23,
+       7.2,
+       8.58,
+       10.02,
+       12.05,
+       15.34,
+       18.72,
+       22.48,
+       28.21,
+       36.33,
+       72.14
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.18,
+       0.2,
+       0.2,
+       0.38,
+       0.4,
+       0.4,
+       0.6,
+       0.8,
+       1,
+       1.6,
+       2.02,
+       2.68,
+       3.84,
+       5.76,
+       8.42,
+       11.1,
+       14.17,
+       18.85,
+       22.01,
+       24.66,
+       32.41,
+       39.5,
+       75.6
+      ],
+      "n": 943
+     }
+    },
+    "validacao": {
+     "total": {
+      "antes": {
+       "acerto": 0.757,
+       "pod": 0.797,
+       "far": 0.437,
+       "viesFrequencia": 1.415,
+       "mae": 4.884,
+       "razaoVolume": 1.214
+      },
+      "depois": {
+       "acerto": 0.791,
+       "pod": 0.649,
+       "far": 0.353,
+       "viesFrequencia": 1.004,
+       "mae": 4.453,
+       "razaoVolume": 1.017
+      }
+     },
+     "porLead": {
+      "1": {
+       "n": 578,
+       "antes": {
+        "acerto": 0.796,
+        "pod": 0.85,
+        "far": 0.396,
+        "viesFrequencia": 1.407,
+        "mae": 4.207,
+        "razaoVolume": 1.153
+       },
+       "depois": {
+        "acerto": 0.818,
+        "pod": 0.701,
+        "far": 0.32,
+        "viesFrequencia": 1.03,
+        "mae": 3.862,
+        "razaoVolume": 0.964
+       }
+      },
+      "2": {
+       "n": 543,
+       "antes": {
+        "acerto": 0.77,
+        "pod": 0.769,
+        "far": 0.417,
+        "viesFrequencia": 1.319,
+        "mae": 4.341,
+        "razaoVolume": 1.211
+       },
+       "depois": {
+        "acerto": 0.818,
+        "pod": 0.656,
+        "far": 0.295,
+        "viesFrequencia": 0.931,
+        "mae": 4.055,
+        "razaoVolume": 1.013
+       }
+      },
+      "3": {
+       "n": 448,
+       "antes": {
+        "acerto": 0.763,
+        "pod": 0.824,
+        "far": 0.435,
+        "viesFrequencia": 1.458,
+        "mae": 5.198,
+        "razaoVolume": 1.241
+       },
+       "depois": {
+        "acerto": 0.792,
+        "pod": 0.672,
+        "far": 0.362,
+        "viesFrequencia": 1.053,
+        "mae": 4.646,
+        "razaoVolume": 1.034
+       }
+      },
+      "4": {
+       "n": 506,
+       "antes": {
+        "acerto": 0.731,
+        "pod": 0.804,
+        "far": 0.463,
+        "viesFrequencia": 1.497,
+        "mae": 5.028,
+        "razaoVolume": 1.219
+       },
+       "depois": {
+        "acerto": 0.769,
+        "pod": 0.641,
+        "far": 0.388,
+        "viesFrequencia": 1.046,
+        "mae": 4.658,
+        "razaoVolume": 1.042
+       }
+      },
+      "5": {
+       "n": 536,
+       "antes": {
+        "acerto": 0.72,
+        "pod": 0.741,
+        "far": 0.474,
+        "viesFrequencia": 1.407,
+        "mae": 5.767,
+        "razaoVolume": 1.252
+       },
+       "depois": {
+        "acerto": 0.756,
+        "pod": 0.58,
+        "far": 0.401,
+        "viesFrequencia": 0.969,
+        "mae": 5.137,
+        "razaoVolume": 1.04
+       }
+      }
+     }
+    }
+   },
+   "rajadaCoerencia": 1.421,
+   "ventoCoerencia": 1.055,
+   "rajadaCurtoPrazo": {
+    "usar": true,
+    "n": 1629,
+    "fatorAnual": 0.76,
+    "fator": {
+     "verao": 0.721,
+     "outono": 0.772,
+     "inverno": 0.831,
+     "primavera": 0.735
+    },
+    "nEstacao": {
+     "verao": 380,
+     "outono": 459,
+     "inverno": 382,
+     "primavera": 408
+    },
+    "maeAntes": 9.98,
+    "maeDepois": 5.57,
+    "viesAntes": 7.67,
+    "viesDepois": 0.01,
+    "ganho": 0.442
+   }
+  },
+  "ecmwf_ifs025": {
+   "nome": "ECMWF IFS 0,25°",
+   "app": false,
+   "tmax": {
+    "1": {
+     "usar": true,
+     "n": 926,
+     "viesAnual": -1.746,
+     "vies": {
+      "verao": -2.477,
+      "outono": -1.701,
+      "inverno": -0.932,
+      "primavera": -1.794
+     },
+     "nEstacao": {
+      "verao": 225,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 2.29,
+     "maeDepois": 1.47,
+     "ganho": 0.359
+    },
+    "2": {
+     "usar": true,
+     "n": 925,
+     "viesAnual": -1.838,
+     "vies": {
+      "verao": -2.38,
+      "outono": -1.834,
+      "inverno": -1.103,
+      "primavera": -1.955
+     },
+     "nEstacao": {
+      "verao": 224,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 2.43,
+     "maeDepois": 1.58,
+     "ganho": 0.348
+    },
+    "3": {
+     "usar": true,
+     "n": 924,
+     "viesAnual": -1.89,
+     "vies": {
+      "verao": -2.497,
+      "outono": -1.889,
+      "inverno": -1.167,
+      "primavera": -1.932
+     },
+     "nEstacao": {
+      "verao": 223,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 2.54,
+     "maeDepois": 1.7,
+     "ganho": 0.33
+    },
+    "4": {
+     "usar": true,
+     "n": 923,
+     "viesAnual": -1.887,
+     "vies": {
+      "verao": -2.482,
+      "outono": -1.873,
+      "inverno": -1.207,
+      "primavera": -1.922
+     },
+     "nEstacao": {
+      "verao": 222,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 2.61,
+     "maeDepois": 1.84,
+     "ganho": 0.296
+    },
+    "5": {
+     "usar": true,
+     "n": 922,
+     "viesAnual": -1.862,
+     "vies": {
+      "verao": -2.66,
+      "outono": -1.793,
+      "inverno": -1.11,
+      "primavera": -1.831
+     },
+     "nEstacao": {
+      "verao": 221,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 2.82,
+     "maeDepois": 2.09,
+     "ganho": 0.26
+    }
+   },
+   "tmin": {
+    "1": {
+     "usar": false,
+     "n": 926,
+     "viesAnual": -0.098,
+     "vies": {
+      "verao": -0.208,
+      "outono": -0.037,
+      "inverno": 0.109,
+      "primavera": -0.243
+     },
+     "nEstacao": {
+      "verao": 225,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 0.91,
+     "maeDepois": 0.91,
+     "ganho": 0.005
+    },
+    "2": {
+     "usar": false,
+     "n": 925,
+     "viesAnual": -0.137,
+     "vies": {
+      "verao": -0.201,
+      "outono": -0.109,
+      "inverno": -0.022,
+      "primavera": -0.21
+     },
+     "nEstacao": {
+      "verao": 224,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 0.99,
+     "maeDepois": 0.99,
+     "ganho": -0.003
+    },
+    "3": {
+     "usar": false,
+     "n": 924,
+     "viesAnual": -0.152,
+     "vies": {
+      "verao": -0.145,
+      "outono": -0.124,
+      "inverno": -0.174,
+      "primavera": -0.171
+     },
+     "nEstacao": {
+      "verao": 223,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.03,
+     "maeDepois": 1.04,
+     "ganho": -0.003
+    },
+    "4": {
+     "usar": false,
+     "n": 923,
+     "viesAnual": -0.143,
+     "vies": {
+      "verao": -0.105,
+      "outono": -0.159,
+      "inverno": -0.032,
+      "primavera": -0.26
+     },
+     "nEstacao": {
+      "verao": 222,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.14,
+     "maeDepois": 1.15,
+     "ganho": -0.007
+    },
+    "5": {
+     "usar": false,
+     "n": 922,
+     "viesAnual": -0.175,
+     "vies": {
+      "verao": -0.05,
+      "outono": -0.052,
+      "inverno": -0.339,
+      "primavera": -0.299
+     },
+     "nEstacao": {
+      "verao": 221,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.33,
+     "maeDepois": 1.34,
+     "ganho": -0.007
+    }
+   },
+   "rajada": {
+    "1": {
+     "usar": true,
+     "n": 643,
+     "fatorAnual": 0.749,
+     "fator": {
+      "verao": 0.76,
+      "outono": 0.731,
+      "inverno": 0.757,
+      "primavera": 0.746
+     },
+     "nEstacao": {
+      "verao": 199,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 154
+     },
+     "maeAntes": 9.65,
+     "maeDepois": 5.3,
+     "viesAntes": 7.82,
+     "viesDepois": 0.02,
+     "ganho": 0.451,
+     "origem": "curto prazo"
+    },
+    "2": {
+     "usar": true,
+     "n": 643,
+     "fatorAnual": 0.749,
+     "fator": {
+      "verao": 0.76,
+      "outono": 0.731,
+      "inverno": 0.757,
+      "primavera": 0.746
+     },
+     "nEstacao": {
+      "verao": 199,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 154
+     },
+     "maeAntes": 9.65,
+     "maeDepois": 5.3,
+     "viesAntes": 7.82,
+     "viesDepois": 0.02,
+     "ganho": 0.451,
+     "origem": "curto prazo"
+    },
+    "3": {
+     "usar": true,
+     "n": 643,
+     "fatorAnual": 0.749,
+     "fator": {
+      "verao": 0.76,
+      "outono": 0.731,
+      "inverno": 0.757,
+      "primavera": 0.746
+     },
+     "nEstacao": {
+      "verao": 199,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 154
+     },
+     "maeAntes": 9.65,
+     "maeDepois": 5.3,
+     "viesAntes": 7.82,
+     "viesDepois": 0.02,
+     "ganho": 0.451,
+     "origem": "curto prazo"
+    },
+    "4": {
+     "usar": true,
+     "n": 643,
+     "fatorAnual": 0.749,
+     "fator": {
+      "verao": 0.76,
+      "outono": 0.731,
+      "inverno": 0.757,
+      "primavera": 0.746
+     },
+     "nEstacao": {
+      "verao": 199,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 154
+     },
+     "maeAntes": 9.65,
+     "maeDepois": 5.3,
+     "viesAntes": 7.82,
+     "viesDepois": 0.02,
+     "ganho": 0.451,
+     "origem": "curto prazo"
+    },
+    "5": {
+     "usar": true,
+     "n": 643,
+     "fatorAnual": 0.749,
+     "fator": {
+      "verao": 0.76,
+      "outono": 0.731,
+      "inverno": 0.757,
+      "primavera": 0.746
+     },
+     "nEstacao": {
+      "verao": 199,
+      "outono": 183,
+      "inverno": 107,
+      "primavera": 154
+     },
+     "maeAntes": 9.65,
+     "maeDepois": 5.3,
+     "viesAntes": 7.82,
+     "viesDepois": 0.02,
+     "ganho": 0.451,
+     "origem": "curto prazo"
+    }
+   },
+   "vento": {
+    "1": {
+     "usar": true,
+     "n": 925,
+     "fatorAnual": 0.589,
+     "fator": {
+      "verao": 0.595,
+      "outono": 0.589,
+      "inverno": 0.608,
+      "primavera": 0.569
+     },
+     "nEstacao": {
+      "verao": 225,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 6.05,
+     "maeDepois": 2.2,
+     "viesAntes": 5.76,
+     "viesDepois": 0,
+     "ganho": 0.637
+    },
+    "2": {
+     "usar": true,
+     "n": 924,
+     "fatorAnual": 0.588,
+     "fator": {
+      "verao": 0.583,
+      "outono": 0.585,
+      "inverno": 0.615,
+      "primavera": 0.575
+     },
+     "nEstacao": {
+      "verao": 224,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 6.17,
+     "maeDepois": 2.24,
+     "viesAntes": 5.79,
+     "viesDepois": 0,
+     "ganho": 0.637
+    },
+    "3": {
+     "usar": true,
+     "n": 923,
+     "fatorAnual": 0.585,
+     "fator": {
+      "verao": 0.582,
+      "outono": 0.582,
+      "inverno": 0.617,
+      "primavera": 0.566
+     },
+     "nEstacao": {
+      "verao": 223,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 6.19,
+     "maeDepois": 2.34,
+     "viesAntes": 5.87,
+     "viesDepois": 0,
+     "ganho": 0.622
+    },
+    "4": {
+     "usar": true,
+     "n": 922,
+     "fatorAnual": 0.585,
+     "fator": {
+      "verao": 0.592,
+      "outono": 0.578,
+      "inverno": 0.621,
+      "primavera": 0.56
+     },
+     "nEstacao": {
+      "verao": 222,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 6.27,
+     "maeDepois": 2.37,
+     "viesAntes": 5.86,
+     "viesDepois": 0,
+     "ganho": 0.622
+    },
+    "5": {
+     "usar": true,
+     "n": 921,
+     "fatorAnual": 0.572,
+     "fator": {
+      "verao": 0.588,
+      "outono": 0.569,
+      "inverno": 0.599,
+      "primavera": 0.54
+     },
+     "nEstacao": {
+      "verao": 221,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 6.59,
+     "maeDepois": 2.56,
+     "viesAntes": 6.18,
+     "viesDepois": 0,
+     "ganho": 0.612
+    }
+   },
+   "chuva": {
+    "1": {
+     "n": 876,
+     "mae": 3.99,
+     "vies": 0.43,
+     "razaoVolume": 1.089,
+     "acerto": 0.807,
+     "pod": 0.903,
+     "far": 0.37,
+     "viesFrequencia": 1.435,
+     "csi": 0.59
+    },
+    "2": {
+     "n": 875,
+     "mae": 4.34,
+     "vies": 0.6,
+     "razaoVolume": 1.124,
+     "acerto": 0.803,
+     "pod": 0.892,
+     "far": 0.373,
+     "viesFrequencia": 1.424,
+     "csi": 0.583
+    },
+    "3": {
+     "n": 874,
+     "mae": 4.47,
+     "vies": 0.46,
+     "razaoVolume": 1.095,
+     "acerto": 0.775,
+     "pod": 0.859,
+     "far": 0.408,
+     "viesFrequencia": 1.45,
+     "csi": 0.54
+    },
+    "4": {
+     "n": 873,
+     "mae": 4.55,
+     "vies": 0.07,
+     "razaoVolume": 1.014,
+     "acerto": 0.772,
+     "pod": 0.818,
+     "far": 0.405,
+     "viesFrequencia": 1.375,
+     "csi": 0.525
+    },
+    "5": {
+     "n": 866,
+     "mae": 5.43,
+     "vies": 0.21,
+     "razaoVolume": 1.043,
+     "acerto": 0.756,
+     "pod": 0.81,
+     "far": 0.423,
+     "viesFrequencia": 1.405,
+     "csi": 0.508
+    }
+   },
+   "chuvaQuantis": {
+    "usar": true,
+    "n": 4364,
+    "tabela": {
+     "verao": {
+      "p": [
+       -0.02,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.09,
+       0.28,
+       0.28,
+       0.28,
+       0.29,
+       0.58,
+       0.58,
+       0.58,
+       0.88,
+       0.88,
+       1.18,
+       1.36,
+       1.75,
+       2,
+       2.08,
+       2.64,
+       2.95,
+       3.55,
+       4.13,
+       5.03,
+       5.63,
+       6.54,
+       8.08,
+       9.2,
+       10.08,
+       11.35,
+       13.07,
+       14.98,
+       16.88,
+       19.36,
+       22.89,
+       26.37,
+       30.7,
+       68.58
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.2,
+       0.2,
+       0.2,
+       0.4,
+       0.6,
+       0.98,
+       1.7,
+       2.13,
+       2.73,
+       3.98,
+       4.79,
+       5.36,
+       6.73,
+       9.61,
+       10.95,
+       13.16,
+       15.9,
+       18.17,
+       23.76,
+       27.4,
+       35.82,
+       63.5
+      ],
+      "n": 1115
+     },
+     "outono": {
+      "p": [
+       -0.02,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.02,
+       0.3,
+       0.3,
+       0.32,
+       0.51,
+       0.62,
+       0.62,
+       0.92,
+       1.22,
+       1.52,
+       1.82,
+       2.12,
+       2.53,
+       3.13,
+       3.82,
+       4.81,
+       5.65,
+       6.57,
+       7.49,
+       8.58,
+       10.24,
+       12.33,
+       15.01,
+       18.46,
+       22.3,
+       25.96,
+       32.67,
+       41.44,
+       79.3
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.2,
+       0.2,
+       0.2,
+       0.21,
+       0.23,
+       0.43,
+       0.63,
+       0.84,
+       1.26,
+       1.48,
+       2.3,
+       3.69,
+       5.07,
+       6.41,
+       8.35,
+       9.54,
+       15.11,
+       21.21,
+       23.99,
+       41.7,
+       55.06,
+       104.8
+      ],
+      "n": 1344
+     },
+     "inverno": {
+      "p": [
+       -0.03,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.03,
+       0.03,
+       0.12,
+       0.25,
+       0.33,
+       0.63,
+       0.67,
+       1.02,
+       1.23,
+       1.45,
+       1.92,
+       2.4,
+       3.27,
+       3.83,
+       4.47,
+       5.34,
+       6.1,
+       7.22,
+       8.38,
+       10.36,
+       11.98,
+       14.17,
+       17.94,
+       19.89,
+       22.33,
+       25.56,
+       33.1,
+       39.65,
+       78.89
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.18,
+       0.18,
+       0.18,
+       0.2,
+       0.2,
+       0.2,
+       0.38,
+       0.58,
+       0.78,
+       1.15,
+       1.71,
+       2.64,
+       2.89,
+       3.66,
+       3.95,
+       7.47,
+       9.49,
+       12.14,
+       14.65,
+       17.84,
+       20.72,
+       25.99,
+       29.43,
+       43.17,
+       50.77,
+       75.57
+      ],
+      "n": 775
+     },
+     "primavera": {
+      "p": [
+       -0.3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.29,
+       0.3,
+       0.3,
+       0.58,
+       0.6,
+       0.88,
+       0.9,
+       0.99,
+       1.2,
+       1.5,
+       1.71,
+       2.06,
+       2.41,
+       2.72,
+       3.12,
+       3.45,
+       3.98,
+       4.8,
+       5.94,
+       7.18,
+       8.47,
+       9.79,
+       11.85,
+       14.19,
+       17.2,
+       20.86,
+       24.66,
+       31.38,
+       41.84,
+       112.9
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.2,
+       0.2,
+       0.2,
+       0.38,
+       0.4,
+       0.6,
+       0.8,
+       1,
+       1.4,
+       1.63,
+       2.05,
+       2.68,
+       3.52,
+       5.36,
+       8.23,
+       11.13,
+       12.15,
+       18.84,
+       21.58,
+       24.85,
+       32.6,
+       44.16,
+       77.97
+      ],
+      "n": 1130
+     }
+    },
+    "validacao": {
+     "total": {
+      "antes": {
+       "acerto": 0.783,
+       "pod": 0.857,
+       "far": 0.396,
+       "viesFrequencia": 1.418,
+       "mae": 4.557,
+       "razaoVolume": 1.073
+      },
+      "depois": {
+       "acerto": 0.815,
+       "pod": 0.691,
+       "far": 0.297,
+       "viesFrequencia": 0.983,
+       "mae": 4.553,
+       "razaoVolume": 0.988
+      }
+     },
+     "porLead": {
+      "1": {
+       "n": 876,
+       "antes": {
+        "acerto": 0.807,
+        "pod": 0.903,
+        "far": 0.37,
+        "viesFrequencia": 1.435,
+        "mae": 3.995,
+        "razaoVolume": 1.089
+       },
+       "depois": {
+        "acerto": 0.834,
+        "pod": 0.725,
+        "far": 0.267,
+        "viesFrequencia": 0.989,
+        "mae": 3.993,
+        "razaoVolume": 1.002
+       }
+      },
+      "2": {
+       "n": 875,
+       "antes": {
+        "acerto": 0.803,
+        "pod": 0.892,
+        "far": 0.373,
+        "viesFrequencia": 1.424,
+        "mae": 4.34,
+        "razaoVolume": 1.124
+       },
+       "depois": {
+        "acerto": 0.845,
+        "pod": 0.751,
+        "far": 0.255,
+        "viesFrequencia": 1.007,
+        "mae": 4.39,
+        "razaoVolume": 1.056
+       }
+      },
+      "3": {
+       "n": 874,
+       "antes": {
+        "acerto": 0.775,
+        "pod": 0.859,
+        "far": 0.408,
+        "viesFrequencia": 1.45,
+        "mae": 4.472,
+        "razaoVolume": 1.095
+       },
+       "depois": {
+        "acerto": 0.803,
+        "pod": 0.684,
+        "far": 0.321,
+        "viesFrequencia": 1.007,
+        "mae": 4.36,
+        "razaoVolume": 1.008
+       }
+      },
+      "4": {
+       "n": 873,
+       "antes": {
+        "acerto": 0.772,
+        "pod": 0.818,
+        "far": 0.405,
+        "viesFrequencia": 1.375,
+        "mae": 4.552,
+        "razaoVolume": 1.014
+       },
+       "depois": {
+        "acerto": 0.806,
+        "pod": 0.658,
+        "far": 0.303,
+        "viesFrequencia": 0.944,
+        "mae": 4.596,
+        "razaoVolume": 0.925
+       }
+      },
+      "5": {
+       "n": 866,
+       "antes": {
+        "acerto": 0.756,
+        "pod": 0.81,
+        "far": 0.423,
+        "viesFrequencia": 1.405,
+        "mae": 5.434,
+        "razaoVolume": 1.043
+       },
+       "depois": {
+        "acerto": 0.784,
+        "pod": 0.636,
+        "far": 0.342,
+        "viesFrequencia": 0.967,
+        "mae": 5.436,
+        "razaoVolume": 0.95
+       }
+      }
+     }
+    }
+   },
+   "rajadaCoerencia": null,
+   "ventoCoerencia": 1.03,
+   "rajadaCurtoPrazo": {
+    "usar": true,
+    "n": 643,
+    "fatorAnual": 0.749,
+    "fator": {
+     "verao": 0.76,
+     "outono": 0.731,
+     "inverno": 0.757,
+     "primavera": 0.746
+    },
+    "nEstacao": {
+     "verao": 199,
+     "outono": 183,
+     "inverno": 107,
+     "primavera": 154
+    },
+    "maeAntes": 9.65,
+    "maeDepois": 5.3,
+    "viesAntes": 7.82,
+    "viesDepois": 0.02,
+    "ganho": 0.451
+   }
+  },
+  "ncep_gfs_seamless": {
+   "nome": "GFS",
+   "app": false,
+   "tmax": {
+    "1": {
+     "usar": true,
+     "n": 1952,
+     "viesAnual": -0.401,
+     "vies": {
+      "verao": 0.435,
+      "outono": -0.409,
+      "inverno": -0.709,
+      "primavera": -0.852
+     },
+     "nEstacao": {
+      "verao": 449,
+      "outono": 528,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.68,
+     "maeDepois": 1.54,
+     "ganho": 0.085
+    },
+    "2": {
+     "usar": true,
+     "n": 1950,
+     "viesAnual": -0.275,
+     "vies": {
+      "verao": 0.671,
+      "outono": -0.303,
+      "inverno": -0.552,
+      "primavera": -0.833
+     },
+     "nEstacao": {
+      "verao": 448,
+      "outono": 527,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.81,
+     "maeDepois": 1.69,
+     "ganho": 0.067
+    },
+    "3": {
+     "usar": true,
+     "n": 1948,
+     "viesAnual": -0.22,
+     "vies": {
+      "verao": 0.697,
+      "outono": -0.318,
+      "inverno": -0.455,
+      "primavera": -0.717
+     },
+     "nEstacao": {
+      "verao": 447,
+      "outono": 526,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.91,
+     "maeDepois": 1.81,
+     "ganho": 0.054
+    },
+    "4": {
+     "usar": true,
+     "n": 1946,
+     "viesAnual": -0.079,
+     "vies": {
+      "verao": 0.888,
+      "outono": -0.238,
+      "inverno": -0.477,
+      "primavera": -0.4
+     },
+     "nEstacao": {
+      "verao": 446,
+      "outono": 525,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 2.04,
+     "maeDepois": 1.96,
+     "ganho": 0.038
+    },
+    "5": {
+     "usar": false,
+     "n": 1944,
+     "viesAnual": -0.148,
+     "vies": {
+      "verao": 0.585,
+      "outono": -0.141,
+      "inverno": -0.492,
+      "primavera": -0.486
+     },
+     "nEstacao": {
+      "verao": 445,
+      "outono": 524,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 2.23,
+     "maeDepois": 2.2,
+     "ganho": 0.015
+    }
+   },
+   "tmin": {
+    "1": {
+     "usar": true,
+     "n": 1952,
+     "viesAnual": -0.069,
+     "vies": {
+      "verao": -0.635,
+      "outono": -0.146,
+      "inverno": 0.737,
+      "primavera": -0.243
+     },
+     "nEstacao": {
+      "verao": 449,
+      "outono": 528,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.15,
+     "maeDepois": 1.08,
+     "ganho": 0.058
+    },
+    "2": {
+     "usar": true,
+     "n": 1950,
+     "viesAnual": 0.01,
+     "vies": {
+      "verao": -0.529,
+      "outono": -0.064,
+      "inverno": 0.837,
+      "primavera": -0.211
+     },
+     "nEstacao": {
+      "verao": 448,
+      "outono": 527,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.23,
+     "maeDepois": 1.18,
+     "ganho": 0.043
+    },
+    "3": {
+     "usar": true,
+     "n": 1948,
+     "viesAnual": 0.11,
+     "vies": {
+      "verao": -0.366,
+      "outono": 0.046,
+      "inverno": 0.914,
+      "primavera": -0.158
+     },
+     "nEstacao": {
+      "verao": 447,
+      "outono": 526,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.31,
+     "maeDepois": 1.27,
+     "ganho": 0.03
+    },
+    "4": {
+     "usar": true,
+     "n": 1946,
+     "viesAnual": 0.119,
+     "vies": {
+      "verao": -0.349,
+      "outono": 0.066,
+      "inverno": 0.952,
+      "primavera": -0.197
+     },
+     "nEstacao": {
+      "verao": 446,
+      "outono": 525,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.43,
+     "maeDepois": 1.38,
+     "ganho": 0.038
+    },
+    "5": {
+     "usar": true,
+     "n": 1944,
+     "viesAnual": 0.07,
+     "vies": {
+      "verao": -0.443,
+      "outono": 0.031,
+      "inverno": 1.011,
+      "primavera": -0.323
+     },
+     "nEstacao": {
+      "verao": 445,
+      "outono": 524,
+      "inverno": 474,
+      "primavera": 501
+     },
+     "maeAntes": 1.56,
+     "maeDepois": 1.5,
+     "ganho": 0.041
+    }
+   },
+   "rajada": {
+    "1": {
+     "usar": true,
+     "n": 940,
+     "fatorAnual": 0.856,
+     "fator": {
+      "verao": 0.854,
+      "outono": 0.827,
+      "inverno": 0.893,
+      "primavera": 0.861
+     },
+     "nEstacao": {
+      "verao": 240,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 8.22,
+     "maeDepois": 6.67,
+     "viesAntes": 3.95,
+     "viesDepois": 0,
+     "ganho": 0.189
+    },
+    "2": {
+     "usar": true,
+     "n": 939,
+     "fatorAnual": 0.848,
+     "fator": {
+      "verao": 0.822,
+      "outono": 0.83,
+      "inverno": 0.893,
+      "primavera": 0.863
+     },
+     "nEstacao": {
+      "verao": 239,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 8.39,
+     "maeDepois": 6.68,
+     "viesAntes": 4.2,
+     "viesDepois": 0.01,
+     "ganho": 0.204
+    },
+    "3": {
+     "usar": true,
+     "n": 938,
+     "fatorAnual": 0.85,
+     "fator": {
+      "verao": 0.835,
+      "outono": 0.822,
+      "inverno": 0.894,
+      "primavera": 0.863
+     },
+     "nEstacao": {
+      "verao": 238,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 8.53,
+     "maeDepois": 6.86,
+     "viesAntes": 4.15,
+     "viesDepois": 0,
+     "ganho": 0.196
+    },
+    "4": {
+     "usar": true,
+     "n": 937,
+     "fatorAnual": 0.838,
+     "fator": {
+      "verao": 0.831,
+      "outono": 0.804,
+      "inverno": 0.88,
+      "primavera": 0.853
+     },
+     "nEstacao": {
+      "verao": 237,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 8.9,
+     "maeDepois": 7.11,
+     "viesAntes": 4.52,
+     "viesDepois": 0,
+     "ganho": 0.201
+    },
+    "5": {
+     "usar": true,
+     "n": 936,
+     "fatorAnual": 0.878,
+     "fator": {
+      "verao": 0.903,
+      "outono": 0.838,
+      "inverno": 0.922,
+      "primavera": 0.863
+     },
+     "nEstacao": {
+      "verao": 236,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 8.89,
+     "maeDepois": 7.64,
+     "viesAntes": 3.25,
+     "viesDepois": 0,
+     "ganho": 0.14
+    }
+   },
+   "vento": {
+    "1": {
+     "usar": true,
+     "n": 940,
+     "fatorAnual": 0.713,
+     "fator": {
+      "verao": 0.633,
+      "outono": 0.707,
+      "inverno": 0.864,
+      "primavera": 0.716
+     },
+     "nEstacao": {
+      "verao": 240,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 3.94,
+     "maeDepois": 2.24,
+     "viesAntes": 3.32,
+     "viesDepois": 0,
+     "ganho": 0.433
+    },
+    "2": {
+     "usar": true,
+     "n": 939,
+     "fatorAnual": 0.714,
+     "fator": {
+      "verao": 0.62,
+      "outono": 0.723,
+      "inverno": 0.874,
+      "primavera": 0.715
+     },
+     "nEstacao": {
+      "verao": 239,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.11,
+     "maeDepois": 2.31,
+     "viesAntes": 3.31,
+     "viesDepois": 0.01,
+     "ganho": 0.437
+    },
+    "3": {
+     "usar": true,
+     "n": 938,
+     "fatorAnual": 0.713,
+     "fator": {
+      "verao": 0.627,
+      "outono": 0.716,
+      "inverno": 0.866,
+      "primavera": 0.712
+     },
+     "nEstacao": {
+      "verao": 238,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.11,
+     "maeDepois": 2.36,
+     "viesAntes": 3.33,
+     "viesDepois": 0.01,
+     "ganho": 0.425
+    },
+    "4": {
+     "usar": true,
+     "n": 937,
+     "fatorAnual": 0.704,
+     "fator": {
+      "verao": 0.629,
+      "outono": 0.701,
+      "inverno": 0.858,
+      "primavera": 0.692
+     },
+     "nEstacao": {
+      "verao": 237,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.39,
+     "maeDepois": 2.45,
+     "viesAntes": 3.48,
+     "viesDepois": 0,
+     "ganho": 0.442
+    },
+    "5": {
+     "usar": true,
+     "n": 936,
+     "fatorAnual": 0.752,
+     "fator": {
+      "verao": 0.7,
+      "outono": 0.731,
+      "inverno": 0.898,
+      "primavera": 0.733
+     },
+     "nEstacao": {
+      "verao": 236,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 3.75,
+     "maeDepois": 2.5,
+     "viesAntes": 2.73,
+     "viesDepois": 0,
+     "ganho": 0.332
+    }
+   },
+   "chuva": {
+    "1": {
+     "n": 891,
+     "mae": 4.23,
+     "vies": -0.1,
+     "razaoVolume": 0.978,
+     "acerto": 0.842,
+     "pod": 0.849,
+     "far": 0.302,
+     "viesFrequencia": 1.217,
+     "csi": 0.621
+    },
+    "2": {
+     "n": 890,
+     "mae": 4.05,
+     "vies": -0.4,
+     "razaoVolume": 0.917,
+     "acerto": 0.834,
+     "pod": 0.863,
+     "far": 0.322,
+     "viesFrequencia": 1.273,
+     "csi": 0.613
+    },
+    "3": {
+     "n": 889,
+     "mae": 4.6,
+     "vies": -0.4,
+     "razaoVolume": 0.916,
+     "acerto": 0.823,
+     "pod": 0.87,
+     "far": 0.342,
+     "viesFrequencia": 1.322,
+     "csi": 0.599
+    },
+    "4": {
+     "n": 888,
+     "mae": 4.88,
+     "vies": -0.35,
+     "razaoVolume": 0.927,
+     "acerto": 0.807,
+     "pod": 0.844,
+     "far": 0.361,
+     "viesFrequencia": 1.322,
+     "csi": 0.571
+    },
+    "5": {
+     "n": 887,
+     "mae": 4.67,
+     "vies": -2.06,
+     "razaoVolume": 0.572,
+     "acerto": 0.788,
+     "pod": 0.696,
+     "far": 0.361,
+     "viesFrequencia": 1.089,
+     "csi": 0.5
+    }
+   },
+   "chuvaQuantis": {
+    "usar": false,
+    "n": 4445,
+    "tabela": {
+     "verao": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.09,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.59,
+       0.7,
+       0.99,
+       1.2,
+       1.68,
+       2.08,
+       2.48,
+       2.88,
+       3.39,
+       3.99,
+       4.51,
+       5.12,
+       5.74,
+       6.95,
+       8.07,
+       9.96,
+       11.15,
+       13.74,
+       17.89,
+       23.63,
+       34.61,
+       107.94
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.02,
+       0.2,
+       0.2,
+       0.4,
+       0.58,
+       0.78,
+       1.18,
+       1.77,
+       2.36,
+       3.64,
+       4.32,
+       4.97,
+       5.7,
+       8.58,
+       9.91,
+       11.92,
+       15.71,
+       18.03,
+       22.57,
+       27.2,
+       35.74,
+       63.29
+      ],
+      "n": 1190
+     },
+     "outono": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.11,
+       0.21,
+       0.31,
+       0.35,
+       0.51,
+       0.71,
+       0.92,
+       1.16,
+       1.46,
+       1.83,
+       2.23,
+       2.74,
+       3.25,
+       3.86,
+       4.65,
+       5.36,
+       6.68,
+       8.33,
+       10.98,
+       13.37,
+       15.97,
+       20.47,
+       25.59,
+       37.12,
+       115.6
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.2,
+       0.2,
+       0.2,
+       0.21,
+       0.21,
+       0.41,
+       0.63,
+       0.84,
+       1.25,
+       1.48,
+       2.28,
+       3.52,
+       5.05,
+       6.34,
+       8.32,
+       9.5,
+       14.5,
+       21.2,
+       23.94,
+       41.67,
+       55.06,
+       104.8
+      ],
+      "n": 1350
+     },
+     "inverno": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.09,
+       0.1,
+       0.2,
+       0.3,
+       0.4,
+       0.59,
+       0.79,
+       1.08,
+       1.38,
+       1.75,
+       2.09,
+       2.55,
+       3.08,
+       3.9,
+       4.45,
+       5.13,
+       6.36,
+       7.23,
+       9.03,
+       10.93,
+       13.28,
+       15.7,
+       19.6,
+       23.47,
+       28.6,
+       40.78,
+       63.7
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.18,
+       0.18,
+       0.18,
+       0.2,
+       0.2,
+       0.2,
+       0.38,
+       0.58,
+       0.75,
+       1.13,
+       1.71,
+       2.64,
+       2.88,
+       3.66,
+       3.93,
+       7.43,
+       9.45,
+       12.11,
+       14.61,
+       17.78,
+       20.72,
+       25.98,
+       29.34,
+       43.12,
+       50.77,
+       75.57
+      ],
+      "n": 775
+     },
+     "primavera": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.09,
+       0.19,
+       0.29,
+       0.39,
+       0.49,
+       0.68,
+       0.88,
+       1.08,
+       1.29,
+       1.59,
+       1.89,
+       2.29,
+       2.98,
+       3.48,
+       4.27,
+       4.97,
+       5.76,
+       6.48,
+       7.78,
+       8.89,
+       10.56,
+       12.27,
+       14.37,
+       17.92,
+       23.21,
+       33.28,
+       91.53
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.2,
+       0.2,
+       0.2,
+       0.38,
+       0.4,
+       0.58,
+       0.78,
+       1,
+       1.4,
+       1.63,
+       2.05,
+       2.67,
+       3.5,
+       5.33,
+       8.21,
+       11.1,
+       12.11,
+       18.84,
+       21.57,
+       24.79,
+       32.56,
+       44.16,
+       77.97
+      ],
+      "n": 1130
+     }
+    },
+    "validacao": {
+     "total": {
+      "antes": {
+       "acerto": 0.819,
+       "pod": 0.825,
+       "far": 0.337,
+       "viesFrequencia": 1.245,
+       "mae": 4.487,
+       "razaoVolume": 0.862
+      },
+      "depois": {
+       "acerto": 0.828,
+       "pod": 0.713,
+       "far": 0.28,
+       "viesFrequencia": 0.991,
+       "mae": 4.909,
+       "razaoVolume": 0.998
+      }
+     },
+     "porLead": {
+      "1": {
+       "n": 891,
+       "antes": {
+        "acerto": 0.842,
+        "pod": 0.849,
+        "far": 0.302,
+        "viesFrequencia": 1.217,
+        "mae": 4.229,
+        "razaoVolume": 0.978
+       },
+       "depois": {
+        "acerto": 0.851,
+        "pod": 0.754,
+        "far": 0.244,
+        "viesFrequencia": 0.996,
+        "mae": 4.702,
+        "razaoVolume": 1.14
+       }
+      },
+      "2": {
+       "n": 890,
+       "antes": {
+        "acerto": 0.834,
+        "pod": 0.863,
+        "far": 0.322,
+        "viesFrequencia": 1.273,
+        "mae": 4.05,
+        "razaoVolume": 0.917
+       },
+       "depois": {
+        "acerto": 0.842,
+        "pod": 0.738,
+        "far": 0.259,
+        "viesFrequencia": 0.996,
+        "mae": 4.677,
+        "razaoVolume": 1.101
+       }
+      },
+      "3": {
+       "n": 889,
+       "antes": {
+        "acerto": 0.823,
+        "pod": 0.87,
+        "far": 0.342,
+        "viesFrequencia": 1.322,
+        "mae": 4.602,
+        "razaoVolume": 0.916
+       },
+       "depois": {
+        "acerto": 0.847,
+        "pod": 0.778,
+        "far": 0.266,
+        "viesFrequencia": 1.059,
+        "mae": 5.069,
+        "razaoVolume": 1.06
+       }
+      },
+      "4": {
+       "n": 888,
+       "antes": {
+        "acerto": 0.807,
+        "pod": 0.844,
+        "far": 0.361,
+        "viesFrequencia": 1.322,
+        "mae": 4.885,
+        "razaoVolume": 0.927
+       },
+       "depois": {
+        "acerto": 0.816,
+        "pod": 0.744,
+        "far": 0.319,
+        "viesFrequencia": 1.093,
+        "mae": 5.28,
+        "razaoVolume": 1.069
+       }
+      },
+      "5": {
+       "n": 887,
+       "antes": {
+        "acerto": 0.788,
+        "pod": 0.696,
+        "far": 0.361,
+        "viesFrequencia": 1.089,
+        "mae": 4.673,
+        "razaoVolume": 0.572
+       },
+       "depois": {
+        "acerto": 0.785,
+        "pod": 0.552,
+        "far": 0.32,
+        "viesFrequencia": 0.811,
+        "mae": 4.82,
+        "razaoVolume": 0.618
+       }
+      }
+     }
+    }
+   },
+   "rajadaCoerencia": 1.048,
+   "ventoCoerencia": 1.068,
+   "rajadaCurtoPrazo": {
+    "usar": true,
+    "n": 1688,
+    "fatorAnual": 0.904,
+    "fator": {
+     "verao": 0.925,
+     "outono": 0.876,
+     "inverno": 0.903,
+     "primavera": 0.908
+    },
+    "nEstacao": {
+     "verao": 439,
+     "outono": 459,
+     "inverno": 382,
+     "primavera": 408
+    },
+    "maeAntes": 7.13,
+    "maeDepois": 6.2,
+    "viesAntes": 2.6,
+    "viesDepois": 0,
+    "ganho": 0.13
+   }
+  },
+  "dwd_icon_global": {
+   "nome": "ICON",
+   "app": false,
+   "tmax": {
+    "1": {
+     "usar": true,
+     "n": 938,
+     "viesAnual": -0.82,
+     "vies": {
+      "verao": -0.868,
+      "outono": -0.873,
+      "inverno": -0.556,
+      "primavera": -0.94
+     },
+     "nEstacao": {
+      "verao": 240,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.71,
+     "maeDepois": 1.48,
+     "ganho": 0.13
+    },
+    "2": {
+     "usar": true,
+     "n": 940,
+     "viesAnual": -0.821,
+     "vies": {
+      "verao": -0.806,
+      "outono": -0.855,
+      "inverno": -0.654,
+      "primavera": -0.945
+     },
+     "nEstacao": {
+      "verao": 239,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.84,
+     "maeDepois": 1.64,
+     "ganho": 0.108
+    },
+    "3": {
+     "usar": true,
+     "n": 936,
+     "viesAnual": -0.719,
+     "vies": {
+      "verao": -0.791,
+      "outono": -0.751,
+      "inverno": -0.514,
+      "primavera": -0.786
+     },
+     "nEstacao": {
+      "verao": 238,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.92,
+     "maeDepois": 1.78,
+     "ganho": 0.075
+    },
+    "4": {
+     "usar": true,
+     "n": 935,
+     "viesAnual": -0.732,
+     "vies": {
+      "verao": -0.753,
+      "outono": -0.733,
+      "inverno": -0.528,
+      "primavera": -0.888
+     },
+     "nEstacao": {
+      "verao": 237,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 2.09,
+     "maeDepois": 1.96,
+     "ganho": 0.061
+    },
+    "5": {
+     "usar": true,
+     "n": 934,
+     "viesAnual": -1.008,
+     "vies": {
+      "verao": -1.069,
+      "outono": -1.072,
+      "inverno": -0.557,
+      "primavera": -1.268
+     },
+     "nEstacao": {
+      "verao": 236,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 2.45,
+     "maeDepois": 2.24,
+     "ganho": 0.086
+    }
+   },
+   "tmin": {
+    "1": {
+     "usar": true,
+     "n": 938,
+     "viesAnual": 0.96,
+     "vies": {
+      "verao": 0.61,
+      "outono": 0.905,
+      "inverno": 1.52,
+      "primavera": 0.898
+     },
+     "nEstacao": {
+      "verao": 240,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.44,
+     "maeDepois": 1.23,
+     "ganho": 0.147
+    },
+    "2": {
+     "usar": true,
+     "n": 940,
+     "viesAnual": 0.97,
+     "vies": {
+      "verao": 0.602,
+      "outono": 0.904,
+      "inverno": 1.492,
+      "primavera": 0.974
+     },
+     "nEstacao": {
+      "verao": 239,
+      "outono": 275,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.5,
+     "maeDepois": 1.29,
+     "ganho": 0.141
+    },
+    "3": {
+     "usar": true,
+     "n": 936,
+     "viesAnual": 0.966,
+     "vies": {
+      "verao": 0.705,
+      "outono": 0.887,
+      "inverno": 1.288,
+      "primavera": 1.047
+     },
+     "nEstacao": {
+      "verao": 238,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.54,
+     "maeDepois": 1.35,
+     "ganho": 0.125
+    },
+    "4": {
+     "usar": true,
+     "n": 935,
+     "viesAnual": 0.927,
+     "vies": {
+      "verao": 0.635,
+      "outono": 0.847,
+      "inverno": 1.267,
+      "primavera": 1.025
+     },
+     "nEstacao": {
+      "verao": 237,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.64,
+     "maeDepois": 1.47,
+     "ganho": 0.101
+    },
+    "5": {
+     "usar": true,
+     "n": 934,
+     "viesAnual": 0.893,
+     "vies": {
+      "verao": 0.494,
+      "outono": 0.771,
+      "inverno": 1.559,
+      "primavera": 0.864
+     },
+     "nEstacao": {
+      "verao": 236,
+      "outono": 272,
+      "inverno": 198,
+      "primavera": 228
+     },
+     "maeAntes": 1.85,
+     "maeDepois": 1.68,
+     "ganho": 0.094
+    }
+   },
+   "rajada": {
+    "1": {
+     "usar": true,
+     "n": 940,
+     "fatorAnual": 0.696,
+     "fator": {
+      "verao": 0.704,
+      "outono": 0.694,
+      "inverno": 0.69,
+      "primavera": 0.694
+     },
+     "nEstacao": {
+      "verao": 240,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 11.13,
+     "maeDepois": 5.24,
+     "viesAntes": 10.25,
+     "viesDepois": 0.01,
+     "ganho": 0.529
+    },
+    "2": {
+     "usar": true,
+     "n": 939,
+     "fatorAnual": 0.693,
+     "fator": {
+      "verao": 0.703,
+      "outono": 0.701,
+      "inverno": 0.684,
+      "primavera": 0.682
+     },
+     "nEstacao": {
+      "verao": 239,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 11.35,
+     "maeDepois": 5.49,
+     "viesAntes": 10.4,
+     "viesDepois": 0.02,
+     "ganho": 0.517
+    },
+    "3": {
+     "usar": true,
+     "n": 938,
+     "fatorAnual": 0.686,
+     "fator": {
+      "verao": 0.699,
+      "outono": 0.694,
+      "inverno": 0.678,
+      "primavera": 0.669
+     },
+     "nEstacao": {
+      "verao": 238,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 11.91,
+     "maeDepois": 5.67,
+     "viesAntes": 10.77,
+     "viesDepois": 0.02,
+     "ganho": 0.524
+    },
+    "4": {
+     "usar": true,
+     "n": 937,
+     "fatorAnual": 0.706,
+     "fator": {
+      "verao": 0.734,
+      "outono": 0.718,
+      "inverno": 0.7,
+      "primavera": 0.673
+     },
+     "nEstacao": {
+      "verao": 237,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 11.22,
+     "maeDepois": 5.88,
+     "viesAntes": 9.75,
+     "viesDepois": 0.03,
+     "ganho": 0.476
+    },
+    "5": {
+     "usar": true,
+     "n": 936,
+     "fatorAnual": 0.716,
+     "fator": {
+      "verao": 0.733,
+      "outono": 0.728,
+      "inverno": 0.696,
+      "primavera": 0.703
+     },
+     "nEstacao": {
+      "verao": 236,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 11.35,
+     "maeDepois": 6.45,
+     "viesAntes": 9.31,
+     "viesDepois": 0.03,
+     "ganho": 0.431
+    }
+   },
+   "vento": {
+    "1": {
+     "usar": true,
+     "n": 940,
+     "fatorAnual": 0.707,
+     "fator": {
+      "verao": 0.656,
+      "outono": 0.726,
+      "inverno": 0.799,
+      "primavera": 0.683
+     },
+     "nEstacao": {
+      "verao": 240,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.17,
+     "maeDepois": 2.37,
+     "viesAntes": 3.42,
+     "viesDepois": 0,
+     "ganho": 0.433
+    },
+    "2": {
+     "usar": true,
+     "n": 939,
+     "fatorAnual": 0.699,
+     "fator": {
+      "verao": 0.651,
+      "outono": 0.735,
+      "inverno": 0.785,
+      "primavera": 0.659
+     },
+     "nEstacao": {
+      "verao": 239,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.3,
+     "maeDepois": 2.4,
+     "viesAntes": 3.55,
+     "viesDepois": 0,
+     "ganho": 0.442
+    },
+    "3": {
+     "usar": true,
+     "n": 938,
+     "fatorAnual": 0.693,
+     "fator": {
+      "verao": 0.647,
+      "outono": 0.734,
+      "inverno": 0.772,
+      "primavera": 0.65
+     },
+     "nEstacao": {
+      "verao": 238,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.49,
+     "maeDepois": 2.47,
+     "viesAntes": 3.67,
+     "viesDepois": 0,
+     "ganho": 0.449
+    },
+    "4": {
+     "usar": true,
+     "n": 937,
+     "fatorAnual": 0.717,
+     "fator": {
+      "verao": 0.674,
+      "outono": 0.755,
+      "inverno": 0.813,
+      "primavera": 0.662
+     },
+     "nEstacao": {
+      "verao": 237,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.26,
+     "maeDepois": 2.57,
+     "viesAntes": 3.27,
+     "viesDepois": 0,
+     "ganho": 0.397
+    },
+    "5": {
+     "usar": true,
+     "n": 936,
+     "fatorAnual": 0.736,
+     "fator": {
+      "verao": 0.68,
+      "outono": 0.775,
+      "inverno": 0.819,
+      "primavera": 0.701
+     },
+     "nEstacao": {
+      "verao": 236,
+      "outono": 275,
+      "inverno": 199,
+      "primavera": 226
+     },
+     "maeAntes": 4.09,
+     "maeDepois": 2.64,
+     "viesAntes": 2.97,
+     "viesDepois": 0.01,
+     "ganho": 0.355
+    }
+   },
+   "chuva": {
+    "1": {
+     "n": 886,
+     "mae": 4.26,
+     "vies": 0.44,
+     "razaoVolume": 1.091,
+     "acerto": 0.839,
+     "pod": 0.863,
+     "far": 0.312,
+     "viesFrequencia": 1.255,
+     "csi": 0.621
+    },
+    "2": {
+     "n": 885,
+     "mae": 4.93,
+     "vies": 0.28,
+     "razaoVolume": 1.058,
+     "acerto": 0.831,
+     "pod": 0.833,
+     "far": 0.318,
+     "viesFrequencia": 1.222,
+     "csi": 0.6
+    },
+    "3": {
+     "n": 889,
+     "mae": 4.68,
+     "vies": -0.03,
+     "razaoVolume": 0.993,
+     "acerto": 0.805,
+     "pod": 0.807,
+     "far": 0.357,
+     "viesFrequencia": 1.256,
+     "csi": 0.558
+    },
+    "4": {
+     "n": 888,
+     "mae": 5.07,
+     "vies": 0.1,
+     "razaoVolume": 1.022,
+     "acerto": 0.796,
+     "pod": 0.811,
+     "far": 0.372,
+     "viesFrequencia": 1.293,
+     "csi": 0.548
+    },
+    "5": {
+     "n": 887,
+     "mae": 5.53,
+     "vies": 0.48,
+     "razaoVolume": 1.099,
+     "acerto": 0.769,
+     "pod": 0.774,
+     "far": 0.408,
+     "viesFrequencia": 1.307,
+     "csi": 0.505
+    }
+   },
+   "chuvaQuantis": {
+    "usar": true,
+    "n": 4435,
+    "tabela": {
+     "verao": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.1,
+       0.11,
+       0.2,
+       0.3,
+       0.41,
+       0.6,
+       0.8,
+       1.09,
+       1.48,
+       1.88,
+       2.38,
+       2.91,
+       3.58,
+       4.28,
+       5.28,
+       6.18,
+       7.28,
+       8.29,
+       9.97,
+       11.43,
+       14.05,
+       16.66,
+       19.76,
+       22.7,
+       26.04,
+       36.79,
+       78.88
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.02,
+       0.02,
+       0.2,
+       0.2,
+       0.4,
+       0.58,
+       0.78,
+       1.18,
+       1.77,
+       2.37,
+       3.64,
+       4.32,
+       4.97,
+       5.7,
+       8.58,
+       9.91,
+       11.92,
+       15.71,
+       18.03,
+       22.57,
+       27.2,
+       35.74,
+       63.29
+      ],
+      "n": 1190
+     },
+     "outono": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.09,
+       0.1,
+       0.2,
+       0.29,
+       0.39,
+       0.5,
+       0.6,
+       0.8,
+       1,
+       1.21,
+       1.51,
+       2.01,
+       2.51,
+       3.13,
+       3.82,
+       4.54,
+       5.67,
+       6.77,
+       8.85,
+       10.64,
+       12.83,
+       15.81,
+       19.11,
+       22.61,
+       28.05,
+       33.28,
+       42.31,
+       123.49
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.01,
+       0.2,
+       0.2,
+       0.2,
+       0.21,
+       0.21,
+       0.41,
+       0.63,
+       0.84,
+       1.26,
+       1.48,
+       2.28,
+       3.52,
+       5.05,
+       6.64,
+       8.33,
+       9.5,
+       15.42,
+       21.2,
+       23.94,
+       41.67,
+       55.06,
+       104.8
+      ],
+      "n": 1340
+     },
+     "inverno": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.1,
+       0.2,
+       0.2,
+       0.39,
+       0.59,
+       0.78,
+       0.98,
+       1.44,
+       1.77,
+       2.14,
+       2.63,
+       3.23,
+       3.93,
+       4.9,
+       5.74,
+       6.44,
+       7.37,
+       8.26,
+       9.38,
+       11.12,
+       14.83,
+       17.77,
+       21.03,
+       26.08,
+       33.77,
+       42.23,
+       109.09
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.18,
+       0.18,
+       0.18,
+       0.2,
+       0.2,
+       0.2,
+       0.38,
+       0.58,
+       0.75,
+       1.13,
+       1.71,
+       2.64,
+       2.89,
+       3.66,
+       3.93,
+       7.43,
+       9.45,
+       12.12,
+       14.61,
+       17.78,
+       20.72,
+       25.98,
+       29.34,
+       43.12,
+       50.77,
+       75.57
+      ],
+      "n": 775
+     },
+     "primavera": {
+      "p": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.1,
+       0.11,
+       0.2,
+       0.3,
+       0.41,
+       0.6,
+       0.71,
+       0.91,
+       1.12,
+       1.33,
+       1.73,
+       2.33,
+       2.94,
+       3.82,
+       4.64,
+       5.54,
+       6.57,
+       7.9,
+       9.29,
+       11.16,
+       13.33,
+       15.56,
+       18.11,
+       22.05,
+       27.45,
+       41.58,
+       150.1
+      ],
+      "o": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.18,
+       0.2,
+       0.2,
+       0.2,
+       0.38,
+       0.4,
+       0.58,
+       0.78,
+       1,
+       1.4,
+       1.63,
+       2.05,
+       2.67,
+       3.5,
+       5.33,
+       8.22,
+       11.11,
+       12.11,
+       18.84,
+       21.57,
+       24.79,
+       32.56,
+       44.16,
+       77.97
+      ],
+      "n": 1130
+     }
+    },
+    "validacao": {
+     "total": {
+      "antes": {
+       "acerto": 0.808,
+       "pod": 0.818,
+       "far": 0.354,
+       "viesFrequencia": 1.266,
+       "mae": 4.893,
+       "razaoVolume": 1.053
+      },
+      "depois": {
+       "acerto": 0.82,
+       "pod": 0.697,
+       "far": 0.292,
+       "viesFrequencia": 0.984,
+       "mae": 4.882,
+       "razaoVolume": 0.981
+      }
+     },
+     "porLead": {
+      "1": {
+       "n": 886,
+       "antes": {
+        "acerto": 0.839,
+        "pod": 0.863,
+        "far": 0.312,
+        "viesFrequencia": 1.255,
+        "mae": 4.256,
+        "razaoVolume": 1.091
+       },
+       "depois": {
+        "acerto": 0.853,
+        "pod": 0.745,
+        "far": 0.232,
+        "viesFrequencia": 0.97,
+        "mae": 4.229,
+        "razaoVolume": 1.016
+       }
+      },
+      "2": {
+       "n": 885,
+       "antes": {
+        "acerto": 0.831,
+        "pod": 0.833,
+        "far": 0.318,
+        "viesFrequencia": 1.222,
+        "mae": 4.929,
+        "razaoVolume": 1.058
+       },
+       "depois": {
+        "acerto": 0.829,
+        "pod": 0.715,
+        "far": 0.277,
+        "viesFrequencia": 0.989,
+        "mae": 4.943,
+        "razaoVolume": 0.981
+       }
+      },
+      "3": {
+       "n": 889,
+       "antes": {
+        "acerto": 0.805,
+        "pod": 0.807,
+        "far": 0.357,
+        "viesFrequencia": 1.256,
+        "mae": 4.684,
+        "razaoVolume": 0.993
+       },
+       "depois": {
+        "acerto": 0.825,
+        "pod": 0.707,
+        "far": 0.287,
+        "viesFrequencia": 0.993,
+        "mae": 4.786,
+        "razaoVolume": 0.936
+       }
+      },
+      "4": {
+       "n": 888,
+       "antes": {
+        "acerto": 0.796,
+        "pod": 0.811,
+        "far": 0.372,
+        "viesFrequencia": 1.293,
+        "mae": 5.067,
+        "razaoVolume": 1.022
+       },
+       "depois": {
+        "acerto": 0.804,
+        "pod": 0.667,
+        "far": 0.318,
+        "viesFrequencia": 0.978,
+        "mae": 5.032,
+        "razaoVolume": 0.947
+       }
+      },
+      "5": {
+       "n": 887,
+       "antes": {
+        "acerto": 0.769,
+        "pod": 0.774,
+        "far": 0.408,
+        "viesFrequencia": 1.307,
+        "mae": 5.53,
+        "razaoVolume": 1.099
+       },
+       "depois": {
+        "acerto": 0.79,
+        "pod": 0.652,
+        "far": 0.343,
+        "viesFrequencia": 0.993,
+        "mae": 5.422,
+        "razaoVolume": 1.026
+       }
+      }
+     }
+    }
+   },
+   "rajadaCoerencia": 1.044,
+   "ventoCoerencia": 1.062,
+   "rajadaCurtoPrazo": {
+    "usar": true,
+    "n": 1369,
+    "fatorAnual": 0.714,
+    "fator": {
+     "verao": 0.737,
+     "outono": 0.714,
+     "inverno": 0.681,
+     "primavera": 0.714
+    },
+    "nEstacao": {
+     "verao": 380,
+     "outono": 367,
+     "inverno": 291,
+     "primavera": 331
+    },
+    "maeAntes": 10.76,
+    "maeDepois": 5.09,
+    "viesAntes": 9.67,
+    "viesDepois": 0.01,
+    "ganho": 0.527
+   }
+  }
+ }
+}
